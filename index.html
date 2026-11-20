@@ -1,0 +1,3610 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nagpur Khabar • City ka scene, sabse pehle | Zero Mile Guide</title>
+<meta name="description" content="Discover live gigs, comedy, food trails, exhibitions and offline things to do in Nagpur. An independent city discovery calendar by Nagpur Khabar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF6B1A'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='38' font-weight='800' fill='%230D0B14'%3E0%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --k: #0D0B14;
+  --k-alt: #161224;
+  --k-card: #1B162B;
+  --o: #FF6B1A;
+  --p: #FF3D8B;
+  --l: #C6FF3D;
+  --v: #B9A6FF;
+  --y: #FFD23F;
+  --c: #5CE1FF;
+  --w: #FFFFFF;
+  --muted: #A5A1B8;
+  --border: #ffffff2d;
+  box-sizing: border-box;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--k); scroll-behavior: smooth; }
+body {
+  background: var(--k);
+  color: var(--w);
+  font: 17px/1.55 'Hind', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+h1, h2, h3, h4, .brand, .btn, .chip, .tag, .dt, .badge-txt, .stat-num {
+  font-family: 'Baloo 2', 'Hind', sans-serif;
+}
+.mono { font-family: 'Space Grotesk', monospace; }
+
+/* Interactive Cursor Ambient Glow */
+#cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 61, 139, 0.28) 0%, rgba(198, 255, 61, 0.15) 38%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.1s cubic-bezier(0.2, 0, 0.2, 1);
+  filter: blur(25px);
+}
+
+/* Scroll Progress Bar */
+#bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--o), var(--p), var(--l), var(--c));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 100;
+}
+
+/* Container - Fluid Modern Expansive Layout */
+.w {
+  max-width: min(1680px, 96vw);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.5vw, 40px);
+  position: relative;
+}
+
+/* Navigation Bar */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  background: rgba(13, 11, 20, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 2px solid rgba(255,255,255,0.08);
+  z-index: 90;
+  transition: background 0.3s;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+}
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--w);
+}
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--o), var(--p));
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font: 800 20px 'Baloo 2';
+  color: var(--k);
+  border: 2px solid var(--w);
+  box-shadow: 2px 2px 0 var(--l);
+  animation: pulseLogo 4s ease-in-out infinite alternate;
+}
+@keyframes pulseLogo {
+  0% { transform: rotate(-3deg) scale(1); }
+  100% { transform: rotate(5deg) scale(1.06); }
+}
+
+.brand-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand-title span { color: var(--o); }
+.brand-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  display: block;
+  line-height: 1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nav-links a, .nav-btn {
+  color: var(--w);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 6px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 99px;
+  transition: all 0.22s cubic-bezier(0.3, 1.8, 0.5, 1);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-links a:hover, .nav-btn:hover {
+  background: var(--l);
+  color: var(--k);
+  border-color: var(--l);
+  transform: translateY(-2px) scale(1.05) rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--p);
+}
+.nav-btn.admin-nav {
+  background: linear-gradient(90deg, #b9a6ff22, #5ce1ff22);
+  border-color: var(--c);
+  color: var(--c);
+}
+.nav-btn.admin-nav:hover {
+  background: var(--c);
+  color: var(--k);
+  border-color: var(--c);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 42px 0 34px;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.5;
+  pointer-events: none;
+  animation: blobMotion 16s ease-in-out infinite alternate;
+}
+.b1 { width: 440px; height: 440px; background: var(--o); left: -140px; top: -70px; }
+.b2 { width: 400px; height: 400px; background: var(--v); right: -120px; top: 110px; animation-delay: -5s; }
+.b3 { width: 320px; height: 320px; background: var(--p); left: 35%; top: 40%; animation-delay: -9s; opacity: 0.35; }
+
+@keyframes blobMotion {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 45px) scale(1.15); }
+  100% { transform: translate(-45px, 70px) scale(0.92); }
+}
+
+/* Floating animated city icons */
+.fl {
+  position: absolute;
+  z-index: 1;
+  user-select: none;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+  animation: floatEmoji 6s ease-in-out infinite;
+}
+.f1 { right: 8%; top: 14%; font-size: clamp(65px, 10vw, 130px); animation-duration: 7s; }
+.f2 { right: 28%; top: 58%; font-size: clamp(38px, 6vw, 75px); animation-delay: -2s; animation-duration: 8.5s; }
+.f3 { right: 5%; top: 62%; font-size: clamp(36px, 5.5vw, 68px); animation-delay: -4s; animation-duration: 6.8s; }
+.f4 { right: 23%; top: 8%; font-size: clamp(40px, 6vw, 78px); animation-delay: -1.2s; animation-duration: 7.2s; }
+.f5 { left: 4%; top: 70%; font-size: clamp(34px, 5vw, 64px); animation-delay: -3s; animation-duration: 9s; }
+
+@keyframes floatEmoji {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-26px) rotate(10deg) scale(1.05); }
+}
+
+/* Zero Mile Badge */
+.zero-mile-badge {
+  position: absolute;
+  right: clamp(16px, 12vw, 190px);
+  bottom: 8%;
+  width: 140px;
+  height: 140px;
+  z-index: 2;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+  animation: badgeSpin 20s linear infinite;
+}
+.zero-mile-badge:hover {
+  animation-play-state: paused;
+  transform: scale(1.15) rotate(15deg);
+}
+@keyframes badgeSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hero Typography */
+.hd {
+  position: relative;
+  z-index: 2;
+  max-width: min(1200px, 100%);
+}
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 16px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--l);
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  animation: popIn 0.6s backwards;
+}
+.badge-pill span.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--l);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--l);
+  animation: blink 1.4s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+h1 {
+  line-height: 0.95;
+  font-weight: 800;
+}
+.dv {
+  display: block;
+  font-size: clamp(86px, 18vw, 240px);
+  line-height: 1.05;
+  background: linear-gradient(90deg, var(--o), var(--p), var(--l), var(--c), var(--o));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 8s linear infinite, popIn 0.8s backwards cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+@keyframes gradientShift { to { background-position: 300% 0; } }
+
+.en {
+  display: block;
+  font-size: clamp(52px, 12vw, 150px);
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 3px var(--w);
+  color: transparent;
+  margin-top: -0.1em;
+}
+.en span {
+  display: inline-block;
+  cursor: default;
+  transition: all 0.25s cubic-bezier(0.3, 2, 0.5, 1);
+  animation: letterDrop 0.8s backwards cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.en span:nth-child(1) { animation-delay: 0.1s; }
+.en span:nth-child(2) { animation-delay: 0.18s; }
+.en span:nth-child(3) { animation-delay: 0.26s; }
+.en span:nth-child(4) { animation-delay: 0.34s; }
+.en span:nth-child(5) { animation-delay: 0.42s; }
+.en span:nth-child(6) { animation-delay: 0.50s; }
+
+.en span:hover {
+  color: var(--l);
+  -webkit-text-stroke-color: var(--l);
+  transform: translateY(-16px) rotate(-10deg) scale(1.15);
+  text-shadow: 0 10px 25px rgba(198, 255, 61, 0.5);
+}
+
+@keyframes letterDrop {
+  from { opacity: 0; transform: translateY(-70px) rotate(15deg); }
+}
+
+.lead {
+  font-size: clamp(18px, 2.3vw, 24px);
+  max-width: 36ch;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 18px 0 24px;
+  color: #EDE8F5;
+  animation: popIn 0.8s 0.3s backwards;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  animation: popIn 0.8s 0.45s backwards;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 26px;
+  border: 3px solid var(--w);
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--w);
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.3, 1.8, 0.5, 1);
+  box-shadow: 4px 4px 0 rgba(255,255,255,0.15);
+}
+.btn:hover {
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 6px 6px 0 var(--p);
+}
+.btn.f {
+  background: var(--l);
+  border-color: var(--l);
+  color: var(--k);
+  box-shadow: 4px 4px 0 var(--p);
+}
+.btn.f:hover {
+  background: #d8ff66;
+  border-color: #d8ff66;
+  color: var(--k);
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 7px 7px 0 var(--c);
+}
+.btn.admin-callout {
+  background: linear-gradient(90deg, #FF6B1A, #FF3D8B);
+  border-color: var(--y);
+  color: var(--w);
+  box-shadow: 4px 4px 0 var(--y);
+}
+.btn.admin-callout:hover {
+  box-shadow: 6px 6px 0 var(--w);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  animation: popIn 0.8s 0.6s backwards;
+}
+.stats span {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  padding: 4px 18px;
+  font: 700 16px 'Baloo 2';
+  display: flex;
+  align-items: center;
+}
+.stats b {
+  color: var(--l);
+  font-size: 24px;
+  margin-right: 6px;
+}
+
+/* Marquee / Ribbon */
+.mqw {
+  transform: rotate(-2deg);
+  margin: 34px -30px 14px;
+  position: relative;
+  z-index: 3;
+}
+.mq {
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: clamp(20px, 3.2vw, 36px);
+  padding: 8px 0;
+  color: var(--k);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+.mq .t {
+  display: inline-block;
+  animation: marqueeRun 32s linear infinite;
+  white-space: nowrap;
+}
+.m1 { background: var(--o); }
+.m2 { background: var(--l); transform: rotate(3.5deg); margin-top: -12px; }
+.m2 .t { animation-direction: reverse; animation-duration: 28s; }
+
+@keyframes marqueeRun {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+
+/* Hazard Caution Tape */
+.tape {
+  height: 18px;
+  background: repeating-linear-gradient(-45deg, var(--k) 0 12px, var(--y) 12px 24px);
+  background-size: 34px 34px;
+  animation: tapeShift 1.2s linear infinite;
+  position: relative;
+  z-index: 3;
+}
+@keyframes tapeShift { to { background-position: 34px 0; } }
+
+/* Sections */
+.s {
+  padding: clamp(52px, 8vw, 92px) 0;
+  position: relative;
+  z-index: 2;
+}
+.ev-s { background: var(--k); }
+.fd-s { background: #20132B; color: var(--w); }
+.pl-s { background: #132433; color: var(--w); }
+
+h2 {
+  font-weight: 800;
+  font-size: clamp(38px, 6.5vw, 84px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+h2 em {
+  font-style: normal;
+  display: inline-block;
+  animation: wiggle 3.2s ease-in-out infinite;
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(-10deg) scale(1.15); }
+}
+
+.sh {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.sh p {
+  max-width: 48ch;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.when {
+  font: 700 18px 'Baloo 2';
+  color: var(--l);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Search bar */
+.search-box {
+  position: relative;
+  width: min(100%, 340px);
+}
+.search-box input {
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--w);
+  padding: 10px 18px 10px 42px;
+  border-radius: 99px;
+  font: inherit;
+  width: 100%;
+  transition: all 0.25s;
+}
+.search-box input:focus {
+  border-color: var(--l);
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  box-shadow: 0 0 16px rgba(198, 255, 61, 0.4);
+}
+.search-box input::placeholder { color: var(--muted); }
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Pager & Month Selector */
+.pager {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.months {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  padding: 4px 0;
+}
+.months::-webkit-scrollbar { display: none; }
+.months .chip { white-space: nowrap; }
+
+/* Filter Chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.chip {
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--w);
+  border-radius: 99px;
+  padding: 4px 18px;
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.chip:hover {
+  transform: scale(1.08) rotate(-2deg);
+  border-color: var(--w);
+}
+.chip[aria-pressed=true] {
+  background: var(--w);
+  color: var(--k);
+  border-color: var(--w);
+  transform: rotate(-2deg) scale(1.04);
+  box-shadow: 3px 3px 0 var(--p);
+}
+.chip:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Event Grid & Neo-brutalist Animated Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 26px;
+  width: 100%;
+}
+.r {
+  opacity: 0;
+}
+.r.in {
+  opacity: 1;
+  animation: cardEntrance 0.6s backwards cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(40px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@property --a {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes borderRotate {
+  to { --a: 360deg; }
+}
+
+.card {
+  background: var(--cc, #FF6B1A);
+  color: var(--k);
+  border: 3px solid var(--k);
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: 6px 6px 0 var(--sh, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.25s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 28px;
+  padding: 3px;
+  background: conic-gradient(from var(--a), var(--k), var(--w), var(--l), var(--p), var(--k) 80%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderRotate 4s linear infinite;
+  pointer-events: none;
+}
+.card:hover {
+  transform: translate(-5px, -8px) rotate(var(--t, 0deg)) scale(1.02);
+  box-shadow: 12px 14px 0 var(--sh, #ffffff);
+}
+.card:hover::before {
+  animation-duration: 1.2s;
+}
+
+.fd-s .card, .pl-s .card { --sh: #0D0B14; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.dt {
+  background: var(--k);
+  color: var(--w);
+  border-radius: 18px;
+  padding: 4px 14px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 700;
+  transform: rotate(-3deg);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+}
+.dt b {
+  display: block;
+  font-size: 32px;
+  color: var(--cc);
+  line-height: 1;
+}
+.tag {
+  border: 2px solid var(--k);
+  background: rgba(255,255,255,0.4);
+  border-radius: 99px;
+  padding: 2px 12px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.card h3 {
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.card p {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.meta-info span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.pr {
+  background: var(--k);
+  color: var(--w);
+  border-radius: 99px;
+  padding: 3px 14px;
+  font: 700 14px 'Baloo 2';
+}
+.card a.map-link {
+  color: var(--k);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-size: 15px;
+}
+
+.card .tk {
+  display: block;
+  text-align: center;
+  background: var(--k);
+  color: var(--w);
+  border-radius: 99px;
+  padding: 7px 16px;
+  text-decoration: none;
+  font: 700 16px 'Baloo 2';
+  margin-top: 8px;
+  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+.card .tk:hover {
+  transform: scale(1.05) rotate(-1deg);
+  background: #252033;
+}
+.card .tk.ghost {
+  background: transparent;
+  border: 2px solid var(--k);
+  color: var(--k);
+}
+
+/* Enhanced Share Action Bar on each Card */
+.sr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 2px dashed rgba(13, 11, 20, 0.35);
+}
+.sb {
+  border: 2px solid var(--k);
+  background: #ffffffdd;
+  color: var(--k);
+  border-radius: 99px;
+  padding: 5px 10px;
+  font: 700 14px 'Baloo 2';
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.sb:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: var(--w);
+  box-shadow: 3px 3px 0 var(--k);
+}
+.sb.wa-btn {
+  background: #25D366;
+  color: #0b3416;
+  border-color: #0b3416;
+}
+.sb.wa-btn:hover {
+  background: #39e378;
+}
+.sb.ig-btn {
+  background: #FF3D8B;
+  color: #fff;
+  border-color: #560424;
+}
+.sb.ig-btn:hover {
+  background: #ff5c9e;
+}
+
+/* Must Eat Highlights */
+.must {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin: 10px 0 44px;
+}
+.must div {
+  background: var(--k);
+  color: var(--w);
+  border: 3px solid rgba(255,255,255,0.15);
+  border-radius: 28px;
+  padding: 24px;
+  transform: rotate(var(--t, 0deg));
+  transition: all 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+}
+.must div:hover {
+  transform: rotate(0deg) scale(1.06);
+  border-color: var(--l);
+  box-shadow: 8px 8px 0 var(--p);
+}
+.must b {
+  font-size: 52px;
+  display: block;
+  animation: floatEmoji 4s ease-in-out infinite;
+}
+.must h3 {
+  font-size: 28px;
+  color: var(--l);
+  line-height: 1.1;
+  margin: 8px 0 4px;
+}
+.must p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* =========================================================================
+   "CITY APNI. SCENE APNA." SECTION (Exact match to user's favorite design)
+   ========================================================================= */
+.apni-section {
+  background: var(--l); /* vibrant neon lime #C6FF3D */
+  color: var(--k);
+  padding: clamp(60px, 8vw, 100px) 0;
+  position: relative;
+  z-index: 2;
+  border-top: 4px solid var(--k);
+  border-bottom: 4px solid var(--k);
+}
+.apni-tag {
+  font: 800 13px 'Space Grotesk', monospace;
+  letter-spacing: 0.1em;
+  color: var(--k);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+.apni-top-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+  margin-bottom: clamp(36px, 6vw, 56px);
+}
+@media (max-width: 860px) {
+  .apni-top-grid { grid-template-columns: 1fr; gap: 20px; }
+}
+.apni-headline {
+  font-family: 'Baloo 2', Hind, sans-serif;
+  font-weight: 800;
+  font-size: clamp(52px, 8.5vw, 110px);
+  line-height: 0.95;
+  color: var(--k);
+  letter-spacing: -0.03em;
+}
+.scene-apna-text {
+  display: block;
+  color: var(--p);
+  -webkit-text-stroke: clamp(2.5px, 0.35vw, 4px) var(--k);
+  text-shadow: 6px 6px 0 var(--k);
+  margin-top: 4px;
+}
+.apni-lead {
+  font-size: clamp(19px, 2.2vw, 25px);
+  line-height: 1.45;
+  font-weight: 600;
+  color: #171224;
+  max-width: 34ch;
+}
+
+/* 3 Dark Neo-Brutalist Cards */
+.apni-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+@media (max-width: 960px) {
+  .apni-cards-grid { grid-template-columns: 1fr; }
+}
+.apni-card {
+  background: #110D1D;
+  color: #EDE8F5;
+  border: 3.5px solid var(--k);
+  border-radius: 28px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.25s;
+}
+.apni-card.c1 { box-shadow: 7px 7px 0 var(--p); }
+.apni-card.c2 { box-shadow: 7px 7px 0 var(--v); }
+.apni-card.c3 { box-shadow: 7px 7px 0 var(--o); }
+.apni-card:hover {
+  transform: translate(-4px, -6px) scale(1.02);
+  box-shadow: 12px 14px 0 var(--k);
+}
+.apni-card-num {
+  font: 800 12.5px 'Space Grotesk', monospace;
+  color: var(--l);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.apni-card h3 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+.apni-card p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #C3BFD4;
+}
+.apni-card-link {
+  font: 800 16px 'Baloo 2';
+  color: var(--l);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: auto;
+  display: inline-block;
+  transition: color 0.2s;
+}
+.apni-card-link:hover { color: var(--w); }
+
+/* Disclaimer Banner & Admin pill side-by-side (matching user screenshot) */
+.apni-bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .apni-bottom-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+}
+.apni-admin-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--v);
+  color: var(--k);
+  border: 3px solid var(--k);
+  border-radius: 99px;
+  padding: 10px 24px;
+  font: 800 16px 'Baloo 2';
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--k);
+  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+  text-decoration: none;
+}
+.apni-admin-pill:hover {
+  transform: translate(-2px, -3px) scale(1.03);
+  background: #d8cdff;
+  box-shadow: 6px 6px 0 var(--k);
+}
+.apni-disclaimer-box {
+  flex: 1;
+  background: rgba(13, 11, 20, 0.08);
+  border: 2px solid var(--k);
+  border-radius: 18px;
+  padding: 14px 22px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #171224;
+  margin-top: 0;
+}
+.apni-disclaimer-box strong {
+  font-weight: 800;
+  color: var(--k);
+}
+
+/* Floating Action Buttons */
+.fab-container {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.fab {
+  background: var(--l);
+  color: var(--k);
+  border: 3px solid var(--k);
+  border-radius: 99px;
+  padding: 12px 24px;
+  font: 800 17px 'Baloo 2';
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--p);
+  animation: pulseFab 3s ease-in-out infinite;
+  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.fab:hover {
+  transform: scale(1.08) rotate(-3deg);
+  animation: none;
+  box-shadow: 6px 6px 0 var(--c);
+}
+.fab.admin-fab {
+  background: var(--v);
+  box-shadow: 4px 4px 0 var(--o);
+  animation-delay: -1.5s;
+}
+.fab.admin-fab:hover {
+  background: #d4c8ff;
+  box-shadow: 6px 6px 0 var(--l);
+}
+
+@keyframes pulseFab {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.05) rotate(-2deg); }
+}
+
+/* Public Admin Banner Callout */
+.public-admin-ribbon {
+  background: linear-gradient(90deg, #1B152B, #261633);
+  border: 2px dashed var(--c);
+  border-radius: 20px;
+  padding: 14px 22px;
+  margin: 24px 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.admin-badge-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.admin-badge-label span.badge-pill {
+  background: var(--c);
+  color: var(--k);
+  font-weight: 800;
+  margin: 0;
+}
+
+/* Dialog & Modals */
+dialog {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  border: 3px solid var(--l);
+  border-radius: 28px;
+  background: var(--k-card);
+  color: var(--w);
+  padding: 28px;
+  width: min(780px, calc(100vw - 28px));
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.9), 8px 8px 0 var(--p);
+  border: 3px solid transparent;
+  background: linear-gradient(var(--k-card), var(--k-card)) padding-box,
+              conic-gradient(from var(--a), var(--l), var(--p), var(--o), var(--c), var(--l)) border-box;
+  animation: borderRotate 4s linear infinite;
+  z-index: 1000;
+}
+dialog:not([open]) {
+  display: none !important;
+}
+dialog[open] {
+  display: block !important;
+}
+dialog::backdrop {
+  background: rgba(8, 6, 14, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+dialog h2 {
+  font-size: clamp(28px, 4vw, 38px);
+  margin-bottom: 6px;
+}
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+  padding-bottom: 12px;
+}
+.dialog-close {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: var(--w);
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s, background 0.2s;
+}
+.dialog-close:hover {
+  background: var(--p);
+  transform: rotate(90deg);
+}
+
+/* =========================================================================
+   NAGPUR KHABAR EXCLUSIVE CITY SCENE DOSSIER (Bespoke Brand Identity)
+   ========================================================================= */
+.scene-dossier-dialog {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: min(940px, calc(100vw - 32px)) !important;
+  max-height: calc(100dvh - 36px) !important;
+  padding: 0 !important;
+  border-radius: 28px !important;
+  background: #110D1E !important;
+  color: #EDE8F5 !important;
+  overflow: hidden !important;
+  border: 3px solid transparent !important;
+  background: linear-gradient(#110D1E, #110D1E) padding-box,
+              conic-gradient(from var(--a), var(--o), var(--p), var(--l), var(--c), var(--o)) border-box !important;
+  animation: borderRotate 5s linear infinite !important;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.95), 8px 8px 0 var(--o) !important;
+  z-index: 1000 !important;
+}
+.dossier-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.dossier-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 800;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+  z-index: 30;
+}
+.dossier-close-btn:hover {
+  background: var(--p);
+  border-color: var(--p);
+  transform: rotate(90deg) scale(1.1);
+}
+
+.dossier-header-bar {
+  background: linear-gradient(90deg, #1C1330 0%, #2A163B 100%);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.dossier-brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dossier-logo-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--o), var(--p));
+  color: #0D0B14;
+  font: 800 20px 'Baloo 2';
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--w);
+  box-shadow: 2px 2px 0 var(--l);
+}
+.dossier-title-main {
+  font: 800 18px 'Baloo 2';
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  display: block;
+  line-height: 1.1;
+}
+.dossier-title-sub {
+  font: 700 11px 'Space Grotesk', monospace;
+  color: var(--l);
+  letter-spacing: 0.08em;
+  display: block;
+}
+.dossier-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 48px;
+}
+.dossier-live-pill {
+  background: rgba(198, 255, 61, 0.15);
+  border: 1px solid var(--l);
+  color: var(--l);
+  font: 800 12px 'Baloo 2';
+  padding: 3px 12px;
+  border-radius: 99px;
+  letter-spacing: 0.04em;
+}
+.dossier-cat-pill {
+  background: rgba(255, 107, 26, 0.2);
+  border: 1px solid var(--o);
+  color: var(--o);
+  font: 800 12px 'Baloo 2';
+  padding: 3px 12px;
+  border-radius: 99px;
+}
+
+.dossier-body {
+  padding: 26px clamp(18px, 4vw, 32px);
+  overflow-y: auto;
+  max-height: calc(100dvh - 100px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dossier-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.dossier-date-badge {
+  background: var(--o);
+  color: var(--k);
+  font: 800 14px 'Baloo 2';
+  padding: 4px 14px;
+  border-radius: 99px;
+  letter-spacing: 0.03em;
+}
+.dossier-time-badge {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #EDE8F5;
+  font: 700 14px 'Baloo 2';
+  padding: 4px 14px;
+  border-radius: 99px;
+}
+.dossier-price-badge {
+  background: var(--l);
+  color: var(--k);
+  font: 800 14px 'Baloo 2';
+  padding: 4px 14px;
+  border-radius: 99px;
+}
+
+.dossier-title {
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.dossier-subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Scene Matrix Grid (4 Neo-Brutalist Info Cards) */
+.dossier-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.matrix-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  transition: all 0.2s;
+}
+.matrix-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--c);
+  transform: translateY(-2px);
+}
+.matrix-label {
+  font: 800 11.5px 'Space Grotesk', monospace;
+  color: var(--l);
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+}
+.matrix-val {
+  font: 800 18px 'Baloo 2';
+  color: #FFFFFF;
+  line-height: 1.25;
+  margin-top: 2px;
+}
+.matrix-sub {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.matrix-link {
+  font: 700 13px 'Baloo 2';
+  color: var(--o);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-top: 4px;
+}
+.matrix-link:hover { color: var(--l); }
+.matrix-verified-tag {
+  font: 800 10.5px 'Space Grotesk', monospace;
+  color: #5CE1FF;
+  margin-top: 4px;
+  display: inline-block;
+}
+
+/* Action Command Center */
+.dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+}
+.dossier-primary-btn {
+  background: var(--l);
+  color: var(--k);
+  border: 3px solid var(--k);
+  border-radius: 99px;
+  padding: 10px 24px;
+  font: 800 17px 'Baloo 2';
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 4px 4px 0 var(--p);
+  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.dossier-primary-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 6px 6px 0 var(--c);
+  background: #d8ff66;
+}
+.dossier-secondary-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  border-radius: 99px;
+  padding: 10px 20px;
+  font: 700 15px 'Baloo 2';
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.dossier-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--w);
+  transform: translateY(-2px);
+}
+
+.cal-dropdown-wrap {
+  position: relative;
+  display: inline-block;
+}
+.cal-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #201933;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+  min-width: 240px;
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cal-menu.show { display: flex; }
+.cal-menu button {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 18px;
+  color: #EDE8F5;
+  text-align: left;
+  font: 700 14px 'Hind', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cal-menu button:last-child { border-bottom: none; }
+.cal-menu button:hover {
+  background: var(--l);
+  color: var(--k);
+}
+
+/* Nagpur Khabar Curated Intel (The Lowdown) */
+.dossier-intel-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.intel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.intel-icon {
+  font-size: 22px;
+}
+.intel-header h3 {
+  font: 800 22px 'Baloo 2';
+  color: var(--l);
+  letter-spacing: -0.01em;
+}
+.intel-content {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #EDE8F5;
+  white-space: pre-line;
+}
+.intel-tips-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+@media (max-width: 600px) {
+  .intel-tips-grid { grid-template-columns: 1fr; }
+}
+.tip-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.tip-card strong {
+  display: block;
+  font: 800 14px 'Baloo 2';
+  color: var(--y);
+  margin-bottom: 2px;
+}
+.tip-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Community Hotline & Notice */
+.dossier-footer-note {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hotline-card {
+  background: linear-gradient(90deg, rgba(255, 107, 26, 0.12), rgba(255, 61, 139, 0.12));
+  border: 2px solid rgba(255, 107, 26, 0.35);
+  border-radius: 18px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hotline-card strong {
+  display: block;
+  font: 800 16px 'Baloo 2';
+  color: #FFD2A8;
+}
+.hotline-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.hotline-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hotline-btn {
+  border-radius: 99px;
+  padding: 6px 16px;
+  font: 700 13.5px 'Baloo 2';
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.hotline-btn.wa {
+  background: #25D366;
+  color: #082b12;
+}
+.hotline-btn.wa:hover { background: #3fe87d; transform: translateY(-2px); }
+.hotline-btn.ig {
+  background: #FF3D8B;
+  color: #FFFFFF;
+}
+.hotline-btn.ig:hover { background: #ff5c9e; transform: translateY(-2px); }
+.hotline-btn.mail {
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.hotline-btn.mail:hover { background: var(--w); color: var(--k); transform: translateY(-2px); }
+
+.dossier-legal {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border-left: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Forms */
+#fm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+.full { grid-column: 1 / -1; }
+#fm label, .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 15px;
+}
+#fm input, #fm select, #fm textarea, .admin-filter-input {
+  width: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--w);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font: inherit;
+  transition: border-color 0.2s;
+}
+#fm input:focus, #fm select:focus, #fm textarea:focus, .admin-filter-input:focus {
+  border-color: var(--l);
+  outline: none;
+  background: rgba(255, 255, 255, 0.12);
+}
+#fm option { background: var(--k); color: var(--w); }
+@media (max-width: 580px) { #fm { grid-template-columns: 1fr; } }
+
+/* Admin Panel Table & Row View */
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+  align-items: center;
+}
+.admin-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 6px;
+  margin-top: 14px;
+}
+.ar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  font-size: 15px;
+  transition: all 0.2s;
+}
+.ar:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--c);
+}
+.ar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+.ar-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--w);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ar-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.ar-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ar-actions .sb {
+  font-size: 13px;
+  padding: 3px 12px;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%) translateY(30px);
+  background: var(--l);
+  color: var(--k);
+  padding: 10px 24px;
+  border-radius: 99px;
+  font: 800 17px 'Baloo 2';
+  z-index: 120;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5), 3px 3px 0 var(--p);
+  max-width: 90vw;
+  text-align: center;
+}
+#toast.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Share Preview Modal */
+#shareDialog .preview-img-container {
+  text-align: center;
+  background: #000;
+  border-radius: 18px;
+  padding: 12px;
+  margin: 16px 0;
+  border: 2px solid rgba(255,255,255,0.2);
+}
+#shareDialog img {
+  max-width: 100%;
+  max-height: 380px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+.share-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .share-action-grid { grid-template-columns: 1fr; }
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 150;
+}
+
+/* Footer */
+.foot {
+  background: var(--k);
+  padding: 0 0 60px;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.foot .brand {
+  font-size: 28px;
+  margin-top: 32px;
+  display: block;
+}
+.foot-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.foot-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+.foot-links a:hover {
+  color: var(--l);
+}
+.disclaimer-text {
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+  .nav-links a:not(.k) { display: none; }
+  .zero-mile-badge { width: 100px; height: 100px; top: 30%; bottom: auto; }
+  .f2, .f4 { display: none; }
+  .card:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="bar"></div>
+<div id="cur"></div>
+
+<!-- Sticky Navigation -->
+<header class="nav-wrap">
+  <div class="w">
+    <nav class="nav">
+      <a href="#" class="brand-link">
+        <div class="logo-icon">0</div>
+        <div>
+          <span class="brand-title">Nagpur<span>Khabar</span></span>
+          <span class="brand-sub">nagpurkhabar.in • Zero Mile</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#events" class="k">🔥 Events</a>
+        <a href="#food" class="k">🍜 Food</a>
+        <a href="#places">🧭 Places</a>
+        <a href="#about">ℹ️ About</a>
+        <button class="nav-btn admin-nav" id="topAdminBtn">⚙ Admin Panel</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section with Animated Typography and Floating Elements -->
+<section class="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- Animated Floating City Emojis -->
+  <span class="fl f1" title="Nagpur Santra">🍊</span>
+  <span class="fl f2" title="Live Standup & Gigs">🎤</span>
+  <span class="fl f3" title="Specialty Coffee">☕</span>
+  <span class="fl f4" title="Tigers of Vidarbha">🐅</span>
+  <span class="fl f5" title="Tarri Poha">🌶</span>
+
+  <!-- Rotating Zero Mile Interactive Badge -->
+  <svg class="zero-mile-badge" viewBox="0 0 130 130" role="img" aria-label="Zero Mile Nagpur">
+    <defs>
+      <path id="ci" d="M65 65m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/>
+    </defs>
+    <circle cx="65" cy="65" r="62" fill="#0D0B14" stroke="#C6FF3D" stroke-width="3"/>
+    <text><textPath href="#ci" textLength="305">ZERO MILE ✦ NAGPUR ✦ SCENE ON ✦</textPath></text>
+    <text x="65" y="78" text-anchor="middle" style="font-size:38px;fill:#fff;font-family:'Baloo 2';font-weight:800;">0</text>
+  </svg>
+
+  <div class="w">
+    <div class="hd">
+      <div class="badge-pill">
+        <span class="pulse-dot"></span>
+        <span>Independent City Discovery Guide • Zero Mile Nagpur</span>
+      </div>
+      
+      <h1>
+        <span class="dv" lang="mr">नागपूर</span>
+        <span class="en" aria-label="KHABAR">
+          <span>K</span><span>H</span><span>A</span><span>B</span><span>A</span><span>R</span>
+        </span>
+      </h1>
+
+      <p class="lead">City ka scene, sabse pehle. Events, cafes, food trails and places, curated for your mood.</p>
+
+      <div class="hero-actions">
+        <a class="btn f" href="#events">⚡ See what’s on</a>
+        <button class="btn" id="heroShareBtn">📢 Send to Group Chat</button>
+        <button class="btn admin-callout" id="heroAdminBtn">⚙ Open Public Admin</button>
+      </div>
+
+      <div class="stats" id="st"></div>
+    </div>
+  </div>
+
+  <!-- Infinite Running Marquee -->
+  <div class="mqw">
+    <div class="mq m1"><div class="t"></div></div>
+    <div class="mq m2"><div class="t"></div></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"></div>
+
+<!-- Events Section -->
+<section class="s ev-s" id="events">
+  <div class="w">
+    
+    <!-- Public Admin Banner Callout -->
+    <div class="public-admin-ribbon">
+      <div class="admin-badge-label">
+        <span class="badge-pill">PUBLIC ADMIN READY</span>
+        <div>
+          <strong style="display:block;font-size:16px;">Community-Managed Calendar</strong>
+          <span style="font-size:13.5px;color:var(--muted);">Anyone can list an event or edit details right now without login.</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn f" style="font-size:15px;padding:6px 18px;" id="bannerAddBtn">＋ Add Event</button>
+        <button class="btn" style="font-size:15px;padding:6px 18px;" id="bannerAdminBtn">⚙ Manage Listings</button>
+      </div>
+    </div>
+
+    <div class="sh">
+      <div>
+        <p class="when" id="when"></p>
+        <h2 id="mo"></h2>
+        <p id="cnt"></p>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="q" type="search" placeholder="Search events, venues..." aria-label="Search events">
+      </div>
+    </div>
+
+    <!-- Month Picker -->
+    <div class="pager">
+      <button class="chip" id="pv" aria-label="Previous month">‹ Prev</button>
+      <div class="months" id="mt"></div>
+      <button class="chip" id="nx" aria-label="Next month">Next ›</button>
+    </div>
+
+    <!-- Category Filter Chips -->
+    <div class="chips" id="ec"></div>
+
+    <!-- Events Grid -->
+    <div class="grid" id="el"></div>
+
+    <div style="text-align:center;margin-top:36px;">
+      <button class="btn f" id="nx2" style="font-size:17px;"></button>
+    </div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"></div>
+
+<!-- Food Section -->
+<section class="s fd-s" id="food">
+  <div class="w">
+    <div class="sh">
+      <div>
+        <h2>What to eat <em>🍜</em></h2>
+        <p>Coffee, thalis, street chaat and the flavours only Nagpur does.</p>
+      </div>
+    </div>
+
+    <div class="must">
+      <div style="--t:-2deg">
+        <b>🌶</b>
+        <h3>Tarri poha</h3>
+        <p>Spicy chana tarri poured over soft kanda poha.</p>
+      </div>
+      <div style="--t:2deg">
+        <b>🍛</b>
+        <h3>Saoji</h3>
+        <p>Vidarbha’s legendary, fire-roasted black masala curries.</p>
+      </div>
+      <div style="--t:-1.5deg">
+        <b>🥣</b>
+        <h3>Patodi rassa</h3>
+        <p>Steamed gram-flour rolls immersed in fiery rassa.</p>
+      </div>
+      <div style="--t:3deg">
+        <b>🍊</b>
+        <h3>Santra barfi</h3>
+        <p>Velvety fudge crafted from Nagpur’s signature oranges.</p>
+      </div>
+    </div>
+
+    <div class="chips" id="fc"></div>
+    <div class="grid" id="fl"></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"></div>
+
+<!-- Places Section -->
+<section class="s pl-s" id="places">
+  <div class="w">
+    <div class="sh">
+      <div>
+        <h2>Where to go <em>🧭</em></h2>
+        <p>Forts, serene lakes, architectural gems and nature trails.</p>
+      </div>
+    </div>
+
+    <div class="chips" id="pc"></div>
+    <div class="grid" id="pl"></div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"></div>
+
+<!-- "City apni. Scene apna." Section (Exact Match to User's Favorite Design) -->
+<section class="apni-section" id="about">
+  <div class="w">
+    <div class="apni-tag">
+      <span>🍊</span> MADE OF NAGPUR • ZERO MILE
+    </div>
+
+    <div class="apni-top-grid">
+      <h2 class="apni-headline">
+        City apni.<br>
+        <span class="scene-apna-text">Scene<br>apna.</span>
+      </h2>
+      <p class="apni-lead">
+        Nagpur Khabar is an independent city-discovery guide for the things happening around us — gigs, open mics, meetups, food trails, cafes and places worth stepping out for.
+      </p>
+    </div>
+
+    <!-- 3 Dark Neo-Brutalist Cards -->
+    <div class="apni-cards-grid">
+      <div class="apni-card c1">
+        <span class="apni-card-num">01 / WHAT WE DO</span>
+        <h3>Find your next plan.</h3>
+        <p>We bring public event and venue information into one easy place, so you spend less time searching and more time being out there.</p>
+      </div>
+
+      <div class="apni-card c2">
+        <span class="apni-card-num">02 / WHAT GETS LISTED</span>
+        <h3>Real plans, in real places.</h3>
+        <p>Events with a date and a place, from music and comedy to workshops, markets, walks and community meetups. Food and city guides help you discover the rest.</p>
+      </div>
+
+      <div class="apni-card c3">
+        <span class="apni-card-num">03 / COMMUNITY FIRST</span>
+        <h3>Got something happening?</h3>
+        <p>Send it in. Event submissions are reviewed before listing. Organisers remain responsible for their event, tickets, changes and cancellations.</p>
+        <a href="#events" class="apni-card-link">Explore events ↗</a>
+      </div>
+    </div>
+
+    <div class="apni-bottom-bar">
+      <button type="button" class="apni-admin-pill" id="apniAdminBtn">⚙ Admin</button>
+      <div class="apni-disclaimer-box">
+        <strong>Before you head out:</strong> Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules can change. Confirm details with the organiser or venue before travelling or paying. Nagpur Khabar is an independent discovery platform, not the event organiser or ticket seller.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="foot">
+  <div class="mq"><div class="t"></div></div>
+  <div class="w">
+    <span class="brand">Nagpur Khabar • <span style="color:var(--o);">Zero Mile Scene</span></span>
+    <div class="foot-links">
+      <a href="#events">All Events</a>
+      <a href="#food">Food Trails</a>
+      <a href="#places">City Attractions</a>
+      <a href="#about">About Nagpur Khabar</a>
+      <a href="javascript:void(0)" id="footerAdminTrigger">Public Admin Manager</a>
+      <a href="javascript:void(0)" id="footerResetTrigger">Reset Events</a>
+    </div>
+    <p class="disclaimer-text">
+      Nagpur Khabar: Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules change, so check with the organiser or venue before you go.
+    </p>
+    <p style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:12px;">
+      Zero Mile City • Nagpur, Maharashtra • Made for the love of the city scene.
+    </p>
+  </div>
+</footer>
+
+<!-- Floating Action Buttons -->
+<div class="fab-container">
+  <button class="fab admin-fab" id="floatingAdminBtn">⚙ Public Admin</button>
+  <button class="fab" id="addBtn">＋ Add Your Event</button>
+</div>
+
+<!-- Admin Panel Dialog (VISIBLE TO GENERAL PUBLIC) -->
+<dialog id="adminDialog">
+  <div class="dialog-header">
+    <div>
+      <h2>⚙ Public Admin Panel</h2>
+      <p style="color:var(--muted);font-size:14px;">Edit or create events live. Saves automatically to your browser and exports JSON.</p>
+    </div>
+    <button class="dialog-close" id="adminCloseBtn" aria-label="Close">✕</button>
+  </div>
+
+  <div class="admin-toolbar">
+    <button class="btn f" id="adminNewBtn" style="font-size:15px;padding:6px 18px;">＋ New Event</button>
+    <button class="btn" id="adminExportBtn" style="font-size:15px;padding:6px 18px;">📋 Copy JSON</button>
+    <button class="btn" id="adminDownloadJsonBtn" style="font-size:15px;padding:6px 18px;">💾 Export File</button>
+    <label class="btn" style="font-size:15px;padding:6px 18px;margin:0;cursor:pointer;">
+      📤 Import JSON
+      <input type="file" id="adminImportFile" accept=".json" style="display:none;">
+    </label>
+    <button class="btn" id="adminResetBtn" style="font-size:15px;padding:6px 18px;border-color:var(--p);color:var(--p);">↺ Reset Data</button>
+  </div>
+
+  <div style="margin: 12px 0;">
+    <input type="text" id="adminFilterInput" class="admin-filter-input" placeholder="Filter admin listings by name or venue...">
+  </div>
+
+  <p id="adminStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
+  <div class="admin-list-container" id="adminList"></div>
+</dialog>
+
+<!-- Nagpur Khabar Exclusive City Scene Dossier Modal -->
+<dialog id="eventDetailDialog" class="scene-dossier-dialog">
+  <button type="button" class="dossier-close-btn" id="detailCloseBtn" aria-label="Close Dossier">✕</button>
+
+  <div class="dossier-wrapper">
+    <!-- Top Brand Ribbon -->
+    <div class="dossier-header-bar">
+      <div class="dossier-brand-badge">
+        <span class="dossier-logo-circle">0</span>
+        <div>
+          <span class="dossier-title-main">NAGPUR KHABAR</span>
+          <span class="dossier-title-sub">EXCLUSIVE CITY SCENE DOSSIER • ZERO MILE</span>
+        </div>
+      </div>
+      <div class="dossier-tags">
+        <span class="dossier-live-pill" id="detStatusBadge">⚡ LIVE SCENE</span>
+        <span class="dossier-cat-pill" id="detCategoryPill">🎸 LIVE GIG</span>
+      </div>
+    </div>
+
+    <!-- Main Dossier Content -->
+    <div class="dossier-body">
+      <!-- Hero Event Title Block -->
+      <div class="dossier-hero">
+        <div class="dossier-badge-row">
+          <span class="dossier-date-badge" id="detDateBadge">📅 20 NOV • FRIDAY</span>
+          <span class="dossier-time-badge" id="detTimeBadge">🕖 8:00 PM</span>
+          <span class="dossier-price-badge" id="detPriceBadge">₹499 ONWARDS</span>
+        </div>
+        <h2 id="detTitle" class="dossier-title">Event Title</h2>
+        <p id="detSubtitle" class="dossier-subtitle"></p>
+      </div>
+
+      <!-- Quick Scene Intel Matrix (Ticket-stub / dossier cards) -->
+      <div class="dossier-matrix">
+        <div class="matrix-card">
+          <span class="matrix-label">📍 VENUE & NEIGHBORHOOD</span>
+          <div class="matrix-val" id="detVenue">Chitnavis Centre</div>
+          <div class="matrix-sub" id="detAreaSub">Civil Lines, Nagpur</div>
+          <a id="detMapLink" class="matrix-link" href="javascript:void(0)" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        </div>
+
+        <div class="matrix-card">
+          <span class="matrix-label">🎟 ENTRY & BOOKING</span>
+          <div class="matrix-val" id="detPrice">Free Entry</div>
+          <div class="matrix-sub" id="detTicketProvider">Direct Entry / Registration</div>
+          <span class="matrix-verified-tag">✓ VERIFIED BY CITY DESK</span>
+        </div>
+
+        <div class="matrix-card">
+          <span class="matrix-label">👤 HOST & CURATOR</span>
+          <div class="matrix-val" id="detOrgName">Orange City Lit Fest</div>
+          <div id="detOrgLinkWrap" class="matrix-sub"></div>
+        </div>
+
+        <div class="matrix-card">
+          <span class="matrix-label">⚡ SCENE VIBE CHECK</span>
+          <div class="matrix-val" id="detVibeVal">Indie Cultural & Lit Gathering</div>
+          <div class="matrix-sub">Nagpur City Center</div>
+        </div>
+      </div>
+
+      <!-- Action Command Center -->
+      <div class="dossier-actions">
+        <a id="detRegisterBtn" class="dossier-primary-btn" href="javascript:void(0)" target="_blank" rel="noopener">
+          ⚡ Book Passes / Check Official Tickets ↗
+        </a>
+        <button type="button" id="detShareBtn" class="dossier-secondary-btn">
+          📸 Share Flyer (WhatsApp & Insta)
+        </button>
+        <div class="cal-dropdown-wrap">
+          <button type="button" id="detCalendarBtn" class="dossier-secondary-btn">
+            📅 Add to Calendar ▾
+          </button>
+          <div class="cal-menu" id="calMenu">
+            <button type="button" id="calGoogleBtn">Google Calendar ↗</button>
+            <button type="button" id="calIcsBtn">Download .ICS (Apple/Outlook)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nagpur Khabar Curated Intel: The Lowdown & Pro Tips -->
+      <div class="dossier-intel-box">
+        <div class="intel-header">
+          <span class="intel-icon">📝</span>
+          <h3>The City Lowdown</h3>
+        </div>
+        <p id="detDescription" class="intel-content"></p>
+
+        <div class="intel-tips-grid">
+          <div class="tip-card">
+            <strong>🚗 Parking & Access</strong>
+            <p>Parking available at or near venue. For peak evening gigs, arriving 15–20 mins early is advised.</p>
+          </div>
+          <div class="tip-card">
+            <strong>👥 Crowd & Entry</strong>
+            <p>Keep your digital pass, BookMyShow/District QR ready on your phone for prompt check-in at the gate.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Hotline & Notice -->
+      <div class="dossier-footer-note">
+        <div class="hotline-card">
+          <div>
+            <strong>Got an update or spot a change for this event?</strong>
+            <p>Nagpur Khabar's community hotline is open 24/7. Ping the city desk:</p>
+          </div>
+          <div class="hotline-buttons">
+            <a id="detWaMsgBtn" class="hotline-btn wa" href="javascript:void(0)" target="_blank" rel="noopener">💬 WhatsApp City Desk</a>
+            <a id="detIgMsgBtn" class="hotline-btn ig" href="https://instagram.com/" target="_blank" rel="noopener">📸 Instagram DM</a>
+            <a id="detEmailBtn" class="hotline-btn mail" href="mailto:desk@nagpurkhabar.in">✉️ Email</a>
+          </div>
+        </div>
+        <p class="dossier-legal">
+          <strong>Nagpur Khabar Dispatch Notice:</strong> Listings are compiled from public announcements, venue schedules, and community submissions. Timings, rules, and entry fees may change without prior notice — always verify with the organiser or venue before you go.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</dialog>
+
+<!-- Add / Edit Event Dialog -->
+<dialog id="eventFormDialog">
+  <div class="dialog-header">
+    <div>
+      <h2 id="formHeader">Add Your Event</h2>
+      <p style="color:var(--muted);font-size:14px;">Free to list for organizers and communities.</p>
+    </div>
+    <button class="dialog-close" id="formCloseBtn" aria-label="Close">✕</button>
+  </div>
+
+  <form id="fm">
+    <label class="full">
+      Event Name *
+      <input name="name" required placeholder="e.g. Nagpur Indie Acoustic Night">
+    </label>
+    <label>
+      Category *
+      <select name="cat" id="formCatSelect" required></select>
+    </label>
+    <label>
+      Date *
+      <input type="date" name="date" required>
+    </label>
+    <label>
+      Time
+      <input name="time" placeholder="e.g. 7:00 pm">
+    </label>
+    <label>
+      Price
+      <input name="price" placeholder="Free or ₹299 onwards">
+    </label>
+    <label class="full">
+      Venue & Area *
+      <input name="venue" required placeholder="e.g. Chitnavis Centre, Civil Lines">
+    </label>
+    <label>
+      Organiser / Host
+      <input name="org" placeholder="e.g. Nagpur Jam Club">
+    </label>
+    <label>
+      WhatsApp / Phone
+      <input name="phone" type="tel" placeholder="+91 9876543210">
+    </label>
+    <label class="full">
+      Ticket / Registration Link
+      <input name="link" type="url" placeholder="https://district.in/... or https://in.bookmyshow.com/...">
+    </label>
+    <label class="full">
+      Description / Extra Details
+      <textarea name="det" rows="3" placeholder="Brief note on what to expect, age limits, parking, etc."></textarea>
+    </label>
+
+    <div class="full" style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+      <button class="btn f" type="submit" id="formSubmitBtn">Save Event</button>
+      <button class="btn" type="button" id="formWhatsAppSubmitBtn" style="border-color:#25D366;color:#25D366;">Send to WhatsApp Review</button>
+      <button class="btn" type="button" id="formCancelBtn">Cancel</button>
+    </div>
+    <p class="full" id="formFeedbackMsg" role="status" style="margin-top:8px;font-weight:700;"></p>
+  </form>
+</dialog>
+
+<!-- Share Preview Dialog (WhatsApp & Instagram with Image and Text) -->
+<dialog id="shareDialog">
+  <div class="dialog-header">
+    <div>
+      <h2 id="shareTitle">Share Event</h2>
+      <p style="color:var(--muted);font-size:14px;">Branded flyer + details • Nagpur Khabar</p>
+    </div>
+    <button class="dialog-close" id="shareCloseBtn" aria-label="Close">✕</button>
+  </div>
+
+  <div class="preview-img-container">
+    <img id="sharePreviewImg" alt="Event Flyer">
+  </div>
+
+  <div class="share-action-grid">
+    <button class="btn f" id="shareNativeBtn" style="background:#25D366;border-color:#25D366;color:#0b3416;">
+      📲 Share Image & Text
+    </button>
+    <button class="btn" id="shareDownloadImgBtn">
+      📥 Download Flyer
+    </button>
+    <button class="btn" id="shareWhatsAppWebBtn" style="border-color:#25D366;">
+      💬 Open WhatsApp Chat
+    </button>
+    <button class="btn" id="shareCopyTextBtn">
+      📋 Copy Caption Text
+    </button>
+  </div>
+</dialog>
+
+<!-- Toast Message -->
+<div id="toast" role="status"></div>
+
+<!-- Raw Embedded Initial Dataset -->
+<script type="application/json" id="rawEventsData">[
+  {"d": "2026-11-20", "n": "Orange City Literature Festival 2026 (day 1 of 3)", "c": "a", "v": "Chitnavis Centre, Civil Lines", "p": "Free entry", "t": "12:00 pm onwards", "org": "Orange City Literature Festival (OCLF)", "u": "https://oclfnagpur.com", "det": "The 8th Orange City Literature Festival (OCLF): talks with authors and speakers, workshops, music, a flea market and stalls, across three days.\nEntry is free with registration. Session timings will be on oclfnagpur.com."},
+  {"d": "2026-11-20", "n": "Friday Night Live Music ft. Saaz", "c": "m", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "8:00 pm", "pv": "District", "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets", "org": "The Studs Sports Bar", "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur."},
+  {"d": "2026-11-20", "n": "Kamp Kirvah", "c": "k", "v": "New Life Christian", "p": "Free", "t": "5:00 pm", "org": "New Life Youth Community", "det": "Youth community gathering featuring acoustic worship, fellowship, snacks, and inspirational discussions."},
+  {"d": "2026-11-21", "n": "Nagpur Airshow: Suryakiran Aerobatic Team Air Display", "c": "k", "v": "Air Force Station Nagpur, Vayusena Nagar", "p": "Free entry", "t": "9:00 am", "org": "IAF: Sarang Helicopter Display Team and Suryakiran Aerobatic Team", "det": "The Suryakiran Aerobatic Team presents an aerobatic display at Air Force Station Nagpur. The aerial performance features nine aircraft taking to the skies in a coordinated display of precision, flying skills and teamwork, offering spectators an opportunity to witness an aircraft display in Nagpur."},
+  {"d": "2026-11-21", "n": "PAPER CRAFT FUN! Create, Cut, Fold & Decorate", "c": "a", "v": "Reading Keeda Library, Rahate Colony", "p": "Paid, ₹120", "t": "10:30 am – 11:30 am", "org": "Reading Keeda Library", "det": "Fun hands-on creative crafting workshop for kids and creative minds. Create, cut, fold and decorate unique paper craft souvenirs."},
+  {"d": "2026-11-21", "n": "Farewell: An Entropy of Separation (18+)", "c": "a", "v": "Rangmandap, Bajaj Nagar", "p": "Paid, ₹1,000", "t": "12:00 pm", "org": "Rangmandap Theatre Guild", "det": "An evocative, intense experimental theatrical production exploring separation, memory, and entropy in contemporary lives."},
+  {"d": "2026-11-21", "n": "Marathi Film Festival (मराठी फिल्म फेस्टिव्हल)", "c": "a", "v": "Vanamati Hall, Gorepeth", "p": "Free entry", "t": "12:30 pm – 2:45 pm", "org": "Vidarbha Cine Parishad", "det": "Special curation of award-winning Marathi cinema, documentary shorts, and discussions with regional filmmakers."},
+  {"d": "2026-11-21", "n": "Chelsea vs Leeds screening", "c": "s", "v": "The Studs Sports Bar & Grill", "p": "₹199 onwards", "t": "8:30 pm", "pv": "District", "u": "https://www.district.in/events/live-screening-of-chelsea-vs-leeds-at-the-studs-nagpur-nov21-2026-buy-tickets", "org": "Nagpur Chelsea Supporters Club", "det": "Watch the Premier League battle on stadium-sized screens with full stadium audio and food deals."},
+  {"d": "2026-11-21", "n": "Newcastle United vs Arsenal screening", "c": "s", "v": "The Studs Sports Bar & Grill", "p": "₹199 onwards", "t": "11:00 pm", "pv": "District", "u": "https://www.district.in/events/live-screening-of-newcastle-united-vs-arsenal-at-the-studs-nagpur-nov21-2026-buy-tickets", "org": "Arsenal Nagpur Supporters Club", "det": "Midnight clash between Newcastle and Arsenal. High voltage EPL screening with fellow fans."},
+  {"d": "2026-11-21", "n": "Orator of the Month", "c": "k", "v": "Amrut Bhavan", "p": "Free", "t": "9:00 am–1:00 pm", "org": "Nagpur Toastmasters & Debating Society", "det": "Public speaking competition and speech showcase featuring local youth orators and debate rounds."},
+  {"d": "2026-11-21", "n": "Once Upon a Time: adventure night out", "c": "f", "v": "Kamptee Road, near 11 km milestone", "p": "Check organiser", "t": "4:00 pm Sat to 9:30 am Sun", "org": "Nagpur Outdoor Campers", "det": "Overnight stargazing, bonfire stories, acoustic guitar circles, and morning nature trek."},
+  {"d": "2026-11-22", "n": "Kavya Drishti: All India Kavi Sammelan", "c": "a", "v": "Suresh Bhatt Sabhagruh, Reshimbag", "p": "Donor passes ₹1,000–5,000", "t": "6:00 pm onwards", "org": "Rashtriya Kavi Sangam", "det": "Prestigious national poetry conference bringing India’s acclaimed poets, hasya kavis, and shayars on one grand stage."},
+  {"d": "2026-11-22", "n": "Liverpool vs Manchester United screening", "c": "s", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "10:00 pm", "pv": "District", "u": "https://www.district.in/events/live-screening-of-liverpool-vs-manchester-united-at-the-studs-nagpur-nov22-2026-buy-tickets", "org": "Nagpur Football Fans", "det": "The biggest rivalry in English football on massive projection with chants, food, and beverage combos."},
+  {"d": "2026-11-22", "n": "Bhumika (performance)", "c": "a", "v": "Vasantrao Deshpande Hall", "p": "Check organiser", "t": "1:30 pm", "org": "Deshpande Hall Trust", "det": "Dramatic classical dance and acting rendition of historical and mythological narratives."},
+  {"d": "2026-11-26", "n": "Walk for Sanvidhan 2026", "c": "k", "v": "Annabhau Sathe Square, Deekshabhoomi", "p": "Free", "t": "7:00–10:00 am", "org": "Sanvidhan Foundation", "det": "Annual commemorative morning walk upholding constitutional values and unity, ending at Deekshabhoomi."},
+  {"d": "2026-11-26", "n": "Agrovision 2026 (26–29 Nov)", "c": "e", "v": "RTMNU Campus Ground", "p": "Free registration", "t": "10:00 am – 6:00 pm", "org": "Agrovision Advisory Council", "det": "Central India's premier agricultural expo with 300+ stalls, modern farming workshops, dairy tech, and farmer symposiums."},
+  {"d": "2026-11-27", "n": "Tree lighting & cake mixing", "c": "f", "v": "VR Nagpur", "p": "Free", "t": "4:00–6:00 pm", "org": "VR Mall Management", "det": "Festive season kick-off with celebrity chefs, traditional Christmas fruit cake mixing, carols, and tree lighting."},
+  {"d": "2026-11-27", "n": "Treak Ninja Community Meetup", "c": "k", "v": "Urban Nukkad", "p": "Free", "t": "7:00 pm", "org": "Treak Ninja Explorers", "det": "Catch-up for hikers and trekkers planning winter weekend expeditions to Satpura and Chikhaldara."},
+  {"d": "2026-11-29", "n": "Open Mic by Arz Kiya Hai", "c": "c", "v": "West Coast Cafe", "p": "₹149 onwards", "t": "5:00–7:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/open-mic-nagpur-by-arz-kiya-hai/ET00455359", "org": "Arz Kiya Hai", "det": "Cozy open mic evening for poetry, storytelling, stand-up comedy, and acoustic music."},
+  {"d": "2026-11-29", "n": "Vipul Goyal live in Nagpur", "c": "c", "v": "Chitnavis Center", "p": "₹1,099", "t": "6:15 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/vipul-goyal-live-in-nagpur/ET00391343", "org": "The Viral Fever & Live Comedy Club", "det": "The star of 'Humorously Yours' brings his brand new stand-up special to Chitnavis Centre."},
+  {"d": "2026-11-29", "n": "Arogya Classic: bodybuilding & fitness expo", "c": "s", "v": "Parwana Bhawan", "p": "₹300 onwards", "t": "9:00 am–10:00 pm", "pv": "District", "u": "https://www.district.in/events/arogya-classic-season-5-bodybuilding-championship-fitness-expo-2026-nov29-2026-buy-tickets", "org": "Arogya Fitness Federation", "det": "Season 5 bodybuilding championships, powerlifting demos, health supplements exhibition, and athlete seminars."},
+  {"d": "2026-12-04", "n": "Destination Wedding Exhibition", "c": "e", "v": "Center Point Hotel, Ramdaspeth", "p": "Check organiser", "t": "6:00 pm onwards", "org": "Wedding Sutra Exhibitions", "det": "Luxury wedding curators, bridal fashion couturiers, and destination planners showcase the latest trends."},
+  {"d": "2026-12-06", "n": "Harshit Mahawar stand-up", "c": "c", "v": "The Comedy Remedy Club", "p": "₹399 onwards", "t": "6:00 pm", "org": "Comedy Remedy Club", "det": "Sharp observational humor and witty crowd banter in an intimate club setup."},
+  {"d": "2026-12-11", "n": "Namaste Trump: Avinash Agarwal", "c": "c", "v": "The Buty House", "p": "₹799 onwards", "t": "8:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/namaste-trump-a-comedy-show-by-avinash-agarwal/ET00515824", "org": "The Buty House Cultural Space", "det": "Avinash Agarwal's solo satirical standup on modern politics, corporate life, and cultural quirks."},
+  {"d": "2026-12-11", "n": "The Yellow Diary India Tour", "c": "m", "v": "Two Joes Coliseum, Panjari Farm", "p": "₹799 onwards", "t": "9:00 pm", "org": "Two Joes Live Events", "det": "Alt-rock sensations The Yellow Diary perform 'Roz Roz', 'Marz', 'Rab Raakha' and fresh tracks under the stars."},
+  {"d": "2026-12-11", "n": "Indomach Nagpur 2026 (11–14 Dec)", "c": "e", "v": "RTMNU campus", "p": "Verify with organiser", "t": "10:00 am onwards", "org": "Indomach Industrial Exhibitions", "det": "Central India's leading B2B industrial machinery and engineering expo."},
+  {"d": "2026-12-12", "n": "Fashionista Nagpur Exhibition (12–13 Dec)", "c": "e", "v": "Hotel Centre Point", "p": "Free entry", "t": "11:00 am–9:00 pm", "org": "Fashionista Fashion Exhibitions", "det": "Designer wear, festive kurtis, lifestyle accessories, and jewellery from top designers across India."},
+  {"d": "2026-12-17", "n": "Ghazal Ki Mehfil: Ranjeet Rajwada", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "Check organiser", "t": "8:30 pm", "org": "Swar Sanjeevani Trust", "det": "An enchanting night of classical ghazals and nazms by the acclaimed vocalist Ranjeet Rajwada."},
+  {"d": "2026-12-18", "n": "Gaurav Gupta live in Nagpur", "c": "c", "v": "Suresh Bhat Auditorium", "p": "₹1,099 onwards", "t": "9:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/gaurav-gupta-live-in-nagpur/ET00523435", "org": "Red Line Productions", "det": "Baniya comedy King Gaurav Gupta takes over Suresh Bhat Sabhagruh with his hilarious take on Punjabi/Baniya families."},
+  {"d": "2026-12-19", "n": "Kahanibaaz by Ashish Vidyarthi", "c": "a", "v": "Raisoni Auditorium", "p": "₹499 onwards", "t": "7:30 pm", "pv": "District", "u": "https://www.district.in/events/kahanibaaz-by-ashish-vidyarthi-nagpur-dec19-2026-buy-tickets", "org": "Avid Miner & Raisoni Group", "det": "National Award-winning actor Ashish Vidyarthi shares captivating life stories, laughter, and wisdom."},
+  {"d": "2026-12-19", "n": "Chirag Panjwani live", "c": "c", "v": "Rangmandap", "p": "₹699", "t": "7:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/chirag-panjwani-live/ET00420747", "org": "Punchliners Comedy", "det": "Fresh punchlines, witty stories, and lively relatable humor live on stage."},
+  {"d": "2026-12-20", "n": "Alzheimer’s Awareness Walk", "c": "k", "v": "Officer’s Club, Civil Lines", "p": "Free", "t": "7:00 am", "org": "Nagpur Neurological Society", "det": "Community walk and awareness meet promoting brain health and dementia support."},
+  {"d": "2026-12-20", "n": "Mere Yaar Ki Shaadi: Aakash Mehta", "c": "c", "v": "Rangmandap", "p": "₹499", "t": "7:30 pm", "org": "Laughter Therapy", "det": "Aakash Mehta's hit special about friendship, growing up, and chaotic Indian weddings."},
+  {"d": "2026-12-25", "n": "Classically Pure: Rahul Deshpande", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "₹499 onwards", "t": "6:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/classically-pure-rahul-deshpande/etq8762897", "org": "Deshpande Music Academy", "det": "Renowned classical maestro Rahul Deshpande presents Natyasangeet, abhangas, and bandishes in tribute to Vasantrao Deshpande."},
+  {"d": "2026-12-27", "n": "Aawaz-e-Ishq", "c": "m", "v": "Shri Sai Sabhagruha", "p": "₹249 onwards", "t": "6:30 pm", "org": "Mehfil Events", "det": "Musical evening dedicated to classic romantic melodies and acoustic tributes."},
+  {"d": "2027-01-23", "n": "Bharat Brands Conclave 2027", "c": "e", "v": "IIM Nagpur, Dahegaon", "p": "₹1,230 onwards", "t": "9:30 am onwards", "pv": "District", "u": "https://www.district.in/events/bharat-brands-conclave-2027-3rd-edition-jan16-2027-buy-tickets", "org": "IIM Nagpur E-Cell", "det": "Third edition of Central India's premier leadership and branding summit uniting founders and CXOs."},
+  {"d": "2027-01-30", "n": "Papon live in concert", "c": "m", "v": "Venue to be announced", "p": "₹999 onwards", "t": "7:00 pm", "pv": "District", "u": "https://www.district.in/events/papon-live-in-concert-nagpur-2027-buy-tickets", "org": "Orange Wave Events", "det": "Papon and his band perform their soul-stirring hits: Moh Moh Ke Dhaage, Kyon, Kaun Mera, and folk anthems."},
+  {"d": "2027-02-06", "n": "Osho Jain: Mere Ghar Chalo tour", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "Check organiser", "t": "7:00–9:00 pm", "org": "Indie Music Season", "det": "Indie singer-songwriter Osho Jain performs heartfelt acoustic poetry and soulful songs."},
+  {"d": "2027-02-13", "n": "Roohani Safar: Shujaat Khan", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "₹299 onwards", "t": "6:00 pm", "org": "Sangeet Kala Kendra", "det": "Sitar maestro and vocalist Ustad Shujaat Khan weaves Hindustani classical mastery with Sufiana poetry."},
+  {"d": "2027-02-20", "n": "Going Nowhere by Sahil Shah", "c": "c", "v": "Rangmandap", "p": "Check organiser", "t": "8:30 pm", "org": "East India Comedy", "det": "Sahil Shah returns to Nagpur with high-energy silliness, puns, and existential hilarity."},
+  {"d": "2027-03-22", "n": "Holi Special Celebration", "c": "f", "v": "Gorewada Vishakha Society", "p": "Free", "t": "12:30 pm", "org": "Gorewada Community Trust", "det": "Organic gulal celebration, dhol tasha beats, rain dance setup, and traditional puran poli feasts."}
+]</script>
+
+<script>
+/* =========================================================================
+   Nagpur Khabar • Core Application Logic & Public Admin
+   City discovery guide for Nagpur
+   ========================================================================= */
+
+const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v3';
+const DEFAULT_EVENTS = JSON.parse(document.getElementById('rawEventsData').textContent);
+
+// Persistent LocalStorage loader with fallback
+let EV = (() => {
+  try {
+    const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (err) {
+    console.warn('LocalStorage error:', err);
+  }
+  return [...DEFAULT_EVENTS];
+})();
+
+function saveEventsToStorage() {
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(EV));
+  } catch (e) {
+    console.error('Failed to save to localStorage:', e);
+  }
+}
+
+// Food & Places Data
+const FD = `Soro Café|c|Ram Nagar Square, Dharampeth|Calm coffee-and-comfort spot
+Velvora Cafe|c|Hill Road, Ravi Nagar|Iced coffee with Delhi-6 street food, ₹200–400
+Vedvamm Cafe|c|Orange City Square, Wardha Road|Filter coffee, dosa and idli
+Classmate Cafe|c|Nandanvan|Boho decor, manual-brew coffee
+Cafe Holics|c|Mata Mandir Road, Dharampeth|Opened August 2026, pizza and Chinese
+Godwit Cafe|c|Civil Lines|About ₹500–1,000 for two
+The Lab 93 Cafe & Roasters|c|Abhyankar Nagar|Roastery, specialty coffees open late
+Corridor Seven Coffee Roasters|c|Sitabuldi|Nagpur's pioneer in artisanal roast coffee
+Wild Cup Roasters|c|Pardi Road|Cozy roasters and dessert bar
+Taprii: Chai and Snacks|c|Sadar|Lively midnight chai stop
+Sarja’s Brew|c|Kalmana|Aesthetic cafe with artisan brew
+Coffee Mandate|c|East Nagpur|Cold brew and pista affogato
+Jagat Restaurant|r|Sitabuldi|Iconic veg South Indian dishes and thalis
+Nanking Restaurant|r|Civil Lines|Decades of authentic Chindian flavours
+Barbeque Nation|r|Eternity Mall, Sitabuldi|Live-grill buffet for large groups
+Alberto The Kitchen|r|Nandanvan|Japanese & Pan-Asian plates
+Pani Puri & Chaat Corners|b|Dharampeth, Sadar, Itwari|Spicy ragda and water shots
+Samosa & Kachori Stops|b|Sitabuldi, Itwari, Sadar|Crisp snacks fried piping hot
+Haldiram’s Planet Food|s|Multiple outlets across city|Classic santra barfi, sweets & namkeen
+Dinshaw’s Ice Cream Factory Parlours|s|Civil Lines, Dharampeth|City heritage scoops and sundaes
+Santra Barfi Trail|s|Sitabuldi, Itwari|The iconic citrus mithai boxes
+Tarri Poha Trail|l|Mohan Nagar, Ram Nagar, Sitabuldi|Breakfast fuel with hot spiced chana
+Saoji Mutton & Veg Curries|l|Hingna, Sadar, Itwari|Bold black masala curries`.split('\n').map(l => {
+  const [n, c, a, d] = l.split('|');
+  return { n, c, a, d };
+});
+
+const PL = `Deekshabhoomi|h|Abhyankar Nagar|Sacred Buddhist stupa where Dr. B.R. Ambedkar embraced Buddhism
+Zero Mile Stone|h|Civil Lines|Historic sandstone pillar marking the geographical centre of India
+Central Museum (Ajab Bangla)|h|Civil Lines|160+ year old treasure house of regional fossils & art
+Sitabuldi Fort|h|Sitabuldi|British-era hilltop fortress overseeing the twin city
+Kasturchand Park|h|Mohan Nagar|Vast historic ground for mega cultural fairs and sports
+Tekdi Ganesh Mandir|t|Sitabuldi Station|Nagpur’s beloved hill temple, buzzing on Tuesdays
+Dragon Palace Temple|t|Kamptee|Sprawling serene lotus Buddhist complex just outside city
+ISKCON Nagpur|t|Near VCA Ground, Sadar|Peaceful temple with spiritual gatherings and prasadam
+Maharajbagh Zoo & Garden|w|Sitabuldi|City-centre colonial zoo and lush botanical collection
+Gorewada International Zoo & Safari|w|Gorewada|Jungle safaris, leopard trails and twilight tours
+Futala Lake Promenade|p|Futala|Iconic sunset lakefront with food stalls and chill breezes
+Ambazari Lake & Biodiversity Park|p|Ambazari|Boating, lush trails and migratory bird watching
+Japanese Rose Garden|p|Civil Lines|Serene walkway surrounded by towering trees
+Raman Science Centre & Planetarium|m|Gandhibagh|Interactive physics exhibits and celestial sky shows
+VR Nagpur Mall|m|Wardha Road|Retail paradise with cinema and dining hub
+Eternity Mall|m|Sitabuldi|Heart of town shopping and hangout arena`.split('\n').map(l => {
+  const [n, c, a, d] = l.split('|');
+  return { n, c, a, d };
+});
+
+const EC = {
+  m: '🎸 Music',
+  c: '😂 Comedy',
+  a: '🎨 Arts & Books',
+  k: '🫶 Community',
+  s: '⚽ Sports',
+  e: '🛍 Expos & Fairs',
+  f: '🎉 Family & Festive'
+};
+
+const FC = {
+  c: '☕ Cafes',
+  r: '🍽 Restaurants',
+  b: '🌶 Street Food',
+  s: '🍬 Sweets & Mithai',
+  l: '🥞 Local Saoji & Poha'
+};
+
+const PC = {
+  h: '🏛 Heritage',
+  t: '🛕 Temples & Stupas',
+  w: '🐅 Wildlife & Zoo',
+  p: '🌳 Lakes & Nature',
+  m: '🎡 Science & Malls'
+};
+
+const CC = {
+  m: '#FF3D8B', c: '#C6FF3D', a: '#B9A6FF', k: '#FF6B1A',
+  s: '#5CE1FF', e: '#FFD23F', f: '#FF3D8B', h: '#FFD23F',
+  t: '#FF6B1A', w: '#C6FF3D', p: '#5CE1FF', r: '#B9A6FF',
+  b: '#FFD23F', l: '#C6FF3D'
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const maps = s => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s + ' Nagpur');
+
+const now = new Date();
+const todayIso = now.toISOString().slice(0, 10);
+
+let baseEvents = [], months = [], currentMonthIdx = 0;
+let eventFilter = '', foodFilter = '', placeFilter = '';
+
+function recalculateMonths() {
+  const upcoming = EV.filter(e => e.d >= todayIso);
+  baseEvents = upcoming.length ? upcoming : EV;
+  months = [...new Set(baseEvents.map(e => e.d.slice(0, 7)))].sort();
+  if (months.length === 0) months = [todayIso.slice(0, 7)];
+  currentMonthIdx = Math.max(0, Math.min(currentMonthIdx, months.length - 1));
+}
+recalculateMonths();
+
+// Format helpers
+const parseDate = d => {
+  const x = new Date(d + 'T00:00:00');
+  return {
+    day: x.getDate(),
+    mon: x.toLocaleDateString('en-IN', { weekday: 'short', month: 'short' })
+  };
+};
+const fullDateStr = d => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', {
+  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+});
+const formatMonthTitle = m => new Date(m + '-01T00:00:00').toLocaleDateString('en-IN', {
+  month: 'long', year: 'numeric'
+});
+const getTilt = i => ((i % 2 === 0 ? 1 : -1) * (0.8 + (i % 3) * 0.5)) + 'deg';
+
+// Intersection Observer for card pop-in animation
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+const observeCards = () => document.querySelectorAll('.r:not(.in)').forEach(el => io.observe(el));
+
+// Render Stats
+function renderStats() {
+  const activeEventsCount = EV.filter(e => e.d >= todayIso).length;
+  $('st').innerHTML = `
+    <span><b>${activeEventsCount}</b> Upcoming Events</span>
+    <span><b>${FD.length}</b> Food Stops</span>
+    <span><b>${PL.length}</b> Places</span>
+    <span><b>0</b> Cost to Discover</span>
+  `;
+}
+renderStats();
+
+// Render Marquee
+function renderMarquee() {
+  const phrases = [
+    '🍊 NAGPUR KHABAR', '✦ ZERO MILE SCENE', '☕ SPECIALTY ROASTS', '🍛 SAOJI HEAT',
+    '🎭 THEATRE & COMEDY', '🐅 WILDLIFE SAFARIS', '🎸 INDIE GIGS', 'nagpurkhabar.in',
+    '🌶 TARRI POHA MORNINGS', '🏛 DEEKSHABHOOMI'
+  ];
+  const fullText = phrases.join(' ✦ ') + ' ✦ ' + phrases.join(' ✦ ');
+  document.querySelectorAll('.mq .t').forEach(el => el.textContent = fullText);
+}
+renderMarquee();
+
+// Chips renderer
+function renderChips(containerId, map, getActive, onSelect) {
+  const container = $(containerId);
+  container.innerHTML = '';
+  [['', '✨ All'], ...Object.entries(map)].forEach(([k, label]) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', getActive() === k);
+    btn.onclick = () => {
+      onSelect(k);
+      container.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === btn));
+    };
+    container.appendChild(btn);
+  });
+}
+
+// Render Event Listings
+function renderEvents() {
+  const query = $('q').value.toLowerCase().trim();
+  const activeMonth = months[currentMonthIdx] || todayIso.slice(0, 7);
+
+  const filtered = baseEvents.filter(e => {
+    const matchesMonth = query ? true : e.d.slice(0, 7) === activeMonth;
+    const matchesCat = !eventFilter || e.c === eventFilter;
+    const matchesQuery = (e.n + ' ' + e.v + ' ' + (e.p || '')).toLowerCase().includes(query);
+    return matchesMonth && matchesCat && matchesQuery;
+  });
+
+  $('when').textContent = query ? 'Filtered Search Results' : (activeMonth === todayIso.slice(0, 7) ? 'Happening This Month' : 'Coming Up in Nagpur');
+  $('mo').textContent = query ? 'All Upcoming Listings' : formatMonthTitle(activeMonth);
+  $('cnt').textContent = `${filtered.length} listings found • Powered by community updates`;
+
+  // Render month pager
+  $('mt').innerHTML = months.map((m, i) => {
+    const label = new Date(m + '-01T00:00:00').toLocaleDateString('en-IN', { month: 'short', year: '2-digit' });
+    return `<button class="chip" data-month-idx="${i}" aria-pressed="${i === currentMonthIdx && !query}">${label}</button>`;
+  }).join('');
+
+  $('pv').disabled = currentMonthIdx === 0 || !!query;
+  $('nx').disabled = currentMonthIdx === months.length - 1 || !!query;
+  $('nx2').hidden = !!query || currentMonthIdx === months.length - 1;
+  if (!$('nx2').hidden && months[currentMonthIdx + 1]) {
+    $('nx2').textContent = `Next Month: ${formatMonthTitle(months[currentMonthIdx + 1])} ›`;
+  }
+
+  // Render cards
+  if (!filtered.length) {
+    $('el').innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:40px 10px;background:rgba(255,255,255,0.03);border-radius:24px;border:2px dashed rgba(255,255,255,0.15)">
+        <p style="font-size:36px;margin-bottom:8px;">🏜️</p>
+        <h3 style="font-size:24px;color:var(--l);">No events found for this filter</h3>
+        <p style="color:var(--muted);max-width:40ch;margin:6px auto 18px;">Got an upcoming event in Nagpur? Add it to the public calendar right now!</p>
+        <button class="btn f" onclick="openEventForm(null)">＋ Add Your Event Here</button>
+      </div>
+    `;
+    return;
+  }
+
+  $('el').innerHTML = filtered.map((e, idx) => {
+    const p = parseDate(e.d);
+    const catName = (EC[e.c] || 'Event').split(' ').slice(1).join(' ');
+    const ticketButton = e.u
+      ? `<a class="tk" href="${e.u}" target="_blank" rel="noopener">Book on ${e.pv || 'Official Site'} ↗</a>`
+      : `<a class="tk ghost" href="https://www.google.com/search?q=${encodeURIComponent(e.n + ' Nagpur tickets')}" target="_blank" rel="noopener">Find Info & Tickets ↗</a>`;
+
+    return `
+      <article class="card r" data-event-idx="${EV.indexOf(e)}" style="--cc:${CC[e.c] || '#FF6B1A'};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 60}ms;cursor:pointer;">
+        <div class="top">
+          <span class="dt"><b>${p.day}</b>${p.mon}</span>
+          <span class="tag">${catName}</span>
+        </div>
+        <h3 style="cursor:pointer;">${esc(e.n)}</h3>
+        <div class="meta-info">
+          <span>📍 ${esc(e.v)}</span>
+          <span>🕖 ${esc(e.t || 'Time TBA')}</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
+          <button type="button" class="sb" data-open-detail="${EV.indexOf(e)}" style="flex:1;background:var(--k);color:var(--w);border-color:var(--k);padding:6px 12px;font-size:14px;">
+            ℹ️ Event Details
+          </button>
+        </div>
+        ${ticketButton}
+        <div class="bot">
+          <span class="pr">${esc(e.p || 'Free Entry')}</span>
+          <a class="map-link" href="${maps(e.v)}" target="_blank" rel="noopener">Map Directions ↗</a>
+        </div>
+        <div class="sr">
+          <button class="sb wa-btn" data-share-wa="${EV.indexOf(e)}">
+            💬 WhatsApp
+          </button>
+          <button class="sb ig-btn" data-share-ig="${EV.indexOf(e)}">
+            📸 Insta Flyer
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  observeCards();
+}
+
+// Render Food & Places Directory
+function renderDirectory(containerId, data, categoryFilter) {
+  const container = $(containerId);
+  const filtered = data.filter(item => !categoryFilter || item.c === categoryFilter);
+
+  container.innerHTML = filtered.map((item, idx) => `
+    <article class="card r" style="--cc:${CC[item.c] || '#C6FF3D'};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 60}ms">
+      <h3>${esc(item.n)}</h3>
+      <p><b>📍 ${esc(item.a)}</b></p>
+      <p>${esc(item.d)}</p>
+      <div class="bot" style="margin-top:auto;padding-top:10px;">
+        <span class="tag">Nagpur Curated</span>
+        <a class="map-link" href="${maps(item.n + ' ' + item.a)}" target="_blank" rel="noopener">View on Maps ↗</a>
+      </div>
+    </article>
+  `).join('');
+
+  observeCards();
+}
+
+// Month Selector interactions
+$('pv').onclick = () => { if (currentMonthIdx > 0) { currentMonthIdx--; renderEvents(); } };
+$('nx').onclick = () => { if (currentMonthIdx < months.length - 1) { currentMonthIdx++; renderEvents(); } };
+$('nx2').onclick = () => {
+  if (currentMonthIdx < months.length - 1) {
+    currentMonthIdx++;
+    renderEvents();
+    $('events').scrollIntoView({ behavior: 'smooth' });
+  }
+};
+$('mt').onclick = e => {
+  const btn = e.target.closest('[data-month-idx]');
+  if (btn) {
+    $('q').value = '';
+    currentMonthIdx = +btn.dataset.monthIdx;
+    renderEvents();
+  }
+};
+$('q').oninput = () => renderEvents();
+
+// Filter Chips Setup
+renderChips('ec', EC, () => eventFilter, k => { eventFilter = k; renderEvents(); });
+renderChips('fc', FC, () => foodFilter, k => { foodFilter = k; renderDirectory('fl', FD, foodFilter); });
+renderChips('pc', PC, () => placeFilter, k => { placeFilter = k; renderDirectory('pl', PL, placeFilter); });
+
+renderEvents();
+renderDirectory('fl', FD, '');
+renderDirectory('pl', PL, '');
+
+/* =========================================================================
+   PUBLIC ADMIN PANEL (VISIBLE & ACCESSIBLE TO EVERYONE)
+   ========================================================================= */
+
+const adminDialog = $('adminDialog');
+const eventFormDialog = $('eventFormDialog');
+const formEl = $('fm');
+
+function openAdminPanel(ev) {
+  if (ev) {
+    if (ev.preventDefault) ev.preventDefault();
+    if (ev.stopPropagation) ev.stopPropagation();
+  }
+  savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  renderAdminList();
+  if (!adminDialog.open) adminDialog.showModal();
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+}
+
+function closeAdminDialog() {
+  if (!adminDialog || !adminDialog.open) return;
+  const targetY = savedScrollY;
+  adminDialog.close();
+  window.scrollTo({ top: targetY, behavior: 'instant' });
+  requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: 'instant' }));
+}
+
+function renderAdminList(filterQuery = '') {
+  const q = filterQuery.toLowerCase();
+  const listEl = $('adminList');
+  const filtered = EV.filter(e => (e.n + ' ' + e.v + ' ' + e.d).toLowerCase().includes(q));
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<p style="padding:20px;text-align:center;color:var(--muted)">No events match your filter query.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(e => {
+    const origIndex = EV.indexOf(e);
+    return `
+      <div class="ar">
+        <div class="ar-info">
+          <div class="ar-title">${esc(e.n)}</div>
+          <div class="ar-sub">📅 ${e.d} • 📍 ${esc(e.v)} • 🎟 ${esc(e.p || 'Free')}</div>
+        </div>
+        <div class="ar-actions">
+          <button class="sb" onclick="openEventForm(${origIndex}, event)">✏ Edit</button>
+          <button class="sb" style="color:#ff6b6b;border-color:#ff6b6b" onclick="deleteEvent(${origIndex})">🗑 Delete</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+$('adminFilterInput').oninput = e => renderAdminList(e.target.value);
+$('topAdminBtn').onclick = openAdminPanel;
+$('heroAdminBtn').onclick = openAdminPanel;
+$('bannerAdminBtn').onclick = openAdminPanel;
+$('floatingAdminBtn').onclick = openAdminPanel;
+$('footerAdminTrigger').onclick = openAdminPanel;
+if ($('apniAdminBtn')) $('apniAdminBtn').onclick = openAdminPanel;
+$('adminCloseBtn').onclick = ev => {
+  ev.preventDefault();
+  ev.stopPropagation();
+  closeAdminDialog();
+};
+adminDialog.addEventListener('cancel', ev => {
+  ev.preventDefault();
+  closeAdminDialog();
+});
+
+$('adminNewBtn').onclick = e => {
+  openEventForm(null, e);
+};
+
+// Copy JSON
+$('adminExportBtn').onclick = () => {
+  const jsonStr = JSON.stringify(EV, null, 2);
+  navigator.clipboard.writeText(jsonStr).then(() => {
+    triggerToast('All events copied to clipboard as JSON!');
+  }).catch(() => {
+    triggerToast('Failed to copy. Try downloading the file.');
+  });
+};
+
+// Download JSON file
+$('adminDownloadJsonBtn').onclick = () => {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(EV, null, 2));
+  const dlAnchorElem = document.createElement('a');
+  dlAnchorElem.setAttribute("href", dataStr);
+  dlAnchorElem.setAttribute("download", `nagpur-khabar-events-${todayIso}.json`);
+  dlAnchorElem.click();
+  triggerToast('Events JSON file downloaded!');
+};
+
+// Import JSON file
+$('adminImportFile').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const imported = JSON.parse(ev.target.result);
+      if (Array.isArray(imported)) {
+        EV = imported;
+        EV.sort((a, b) => a.d.localeCompare(b.d));
+        saveEventsToStorage();
+        recalculateMonths();
+        renderEvents();
+        renderStats();
+        renderAdminList();
+        triggerToast(`Imported ${imported.length} events successfully!`);
+        burstConfetti();
+      } else {
+        triggerToast('Invalid JSON structure. Array expected.');
+      }
+    } catch (err) {
+      triggerToast('Error reading JSON file.');
+    }
+  };
+  reader.readAsText(file);
+};
+
+// Reset Events
+function resetToDefaults() {
+  if (confirm('Reset event listings to the default curated list? Any custom additions will be cleared.')) {
+    EV = [...DEFAULT_EVENTS];
+    saveEventsToStorage();
+    recalculateMonths();
+    renderEvents();
+    renderStats();
+    renderAdminList();
+    triggerToast('Listings reset to default curated list.');
+  }
+}
+$('adminResetBtn').onclick = resetToDefaults;
+$('footerResetTrigger').onclick = resetToDefaults;
+
+function deleteEvent(idx) {
+  const event = EV[idx];
+  if (!event) return;
+  if (confirm(`Are you sure you want to delete "${event.n}"?`)) {
+    EV.splice(idx, 1);
+    saveEventsToStorage();
+    recalculateMonths();
+    renderEvents();
+    renderStats();
+    renderAdminList($('adminFilterInput').value);
+    triggerToast('Event deleted.');
+  }
+}
+
+function closeEventFormDialog() {
+  if (!eventFormDialog || !eventFormDialog.open) return;
+  const targetY = savedScrollY;
+  eventFormDialog.close();
+  window.scrollTo({ top: targetY, behavior: 'instant' });
+  requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: 'instant' }));
+}
+
+// Add / Edit Event Form handling
+$('addBtn').onclick = e => openEventForm(null, e);
+$('bannerAddBtn').onclick = e => openEventForm(null, e);
+$('formCloseBtn').onclick = ev => { ev.preventDefault(); ev.stopPropagation(); closeEventFormDialog(); };
+$('formCancelBtn').onclick = ev => { ev.preventDefault(); ev.stopPropagation(); closeEventFormDialog(); };
+eventFormDialog.addEventListener('cancel', ev => { ev.preventDefault(); closeEventFormDialog(); });
+
+// Populate Category dropdown
+$('formCatSelect').innerHTML = Object.entries(EC).map(([k, v]) => `
+  <option value="${k}">${v}</option>
+`).join('');
+
+let currentEditingIndex = null;
+
+function openEventForm(indexToEdit = null, ev) {
+  if (ev) {
+    if (ev.preventDefault) ev.preventDefault();
+    if (ev.stopPropagation) ev.stopPropagation();
+  }
+  savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  currentEditingIndex = indexToEdit;
+  formEl.reset();
+  $('formFeedbackMsg').textContent = '';
+
+  const isEditing = indexToEdit !== null;
+  $('formHeader').textContent = isEditing ? 'Edit Event Details' : 'Add New Event';
+  $('formSubmitBtn').textContent = isEditing ? 'Save Changes' : 'Publish to Calendar';
+
+  if (isEditing && EV[indexToEdit]) {
+    const e = EV[indexToEdit];
+    formEl.name.value = e.n || '';
+    formEl.cat.value = e.c || 'm';
+    formEl.date.value = e.d || todayIso;
+    formEl.time.value = e.t || '';
+    formEl.price.value = e.p || '';
+    formEl.venue.value = e.v || '';
+    formEl.link.value = e.u || '';
+    formEl.det.value = e.det || '';
+    formEl.org.value = e.org || '';
+    formEl.phone.value = e.phone || '';
+  } else {
+    formEl.date.value = todayIso;
+  }
+
+  if (!eventFormDialog.open) eventFormDialog.showModal();
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+}
+
+formEl.onsubmit = e => {
+  e.preventDefault();
+  const formData = new FormData(formEl);
+  const data = Object.fromEntries(formData.entries());
+
+  const eventObj = {
+    d: data.date,
+    n: data.name.trim(),
+    c: data.cat,
+    v: data.venue.trim(),
+    p: data.price ? data.price.trim() : 'Free Entry',
+    t: data.time ? data.time.trim() : 'Time TBA',
+    det: data.det ? data.det.trim() : undefined,
+    org: data.org ? data.org.trim() : undefined,
+    phone: data.phone ? data.phone.trim() : undefined
+  };
+
+  if (data.link && data.link.trim()) {
+    eventObj.u = data.link.trim();
+    if (/district\.in/i.test(data.link)) eventObj.pv = 'District';
+    else if (/bookmyshow\.in|bookmyshow\.com/i.test(data.link)) eventObj.pv = 'BookMyShow';
+    else if (/insider\.in|paytm/i.test(data.link)) eventObj.pv = 'Paytm Insider';
+    else eventObj.pv = 'Official Website';
+  }
+
+  if (currentEditingIndex !== null) {
+    EV[currentEditingIndex] = eventObj;
+    triggerToast('Event updated successfully!');
+  } else {
+    EV.push(eventObj);
+    triggerToast('New event added to calendar!');
+    burstConfetti();
+  }
+
+  EV.sort((a, b) => a.d.localeCompare(b.d));
+  saveEventsToStorage();
+  recalculateMonths();
+  renderEvents();
+  renderStats();
+  renderAdminList();
+  eventFormDialog.close();
+};
+
+// Send event to WhatsApp for verification review
+$('formWhatsAppSubmitBtn').onclick = () => {
+  const formData = new FormData(formEl);
+  const data = Object.fromEntries(formData.entries());
+  if (!data.name || !data.venue || !data.date) {
+    alert('Please fill out at least Event Name, Date, and Venue.');
+    return;
+  }
+
+  const message = [
+    '🔥 *New Event Submission for Nagpur Khabar*',
+    '🌐 *nagpurkhabar.in*',
+    '',
+    `📌 *Event:* ${data.name}`,
+    `📅 *Date:* ${data.date} (${data.time || 'TBA'})`,
+    `📍 *Venue:* ${data.venue}`,
+    `🎟 *Price:* ${data.price || 'Free'}`,
+    `🏷 *Category:* ${EC[data.cat] || data.cat}`,
+    `👤 *Organiser:* ${data.org || 'Not stated'} (${data.phone || 'No phone'})`,
+    data.link ? `🔗 *Tickets:* ${data.link}` : '',
+    data.det ? `📝 *Details:* ${data.det}` : '',
+    '',
+    'Found via Nagpur Khabar community calendar.'
+  ].filter(Boolean).join('\n');
+
+  const waUrl = 'https://wa.me/?text=' + encodeURIComponent(message);
+  window.open(waUrl, '_blank');
+};
+
+/* =========================================================================
+   FLYER GENERATOR & SOCIAL SHARE (WHATSAPP & INSTAGRAM AS IMAGE + TEXT)
+   SHOWS WEBSITE NAME & NAGPUR KHABAR BRANDING
+   ========================================================================= */
+
+let activeShareEvent = null;
+let generatedFlyerBlob = null;
+let generatedFlyerFile = null;
+
+async function generateEventFlyer(event) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1350; // Optimized 4:5 vertical feed/story flyer
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#0D0B14';
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  // Gradient Ambient Lights
+  const g1 = ctx.createRadialGradient(200, 200, 0, 200, 200, 600);
+  g1.addColorStop(0, '#FF6B1A88');
+  g1.addColorStop(1, '#FF6B1A00');
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  const g2 = ctx.createRadialGradient(900, 1100, 0, 900, 1100, 700);
+  g2.addColorStop(0, '#FF3D8B88');
+  g2.addColorStop(1, '#FF3D8B00');
+  ctx.fillStyle = g2;
+  ctx.fillRect(0, 0, 1080, 1350);
+
+  // Outer Border & Hazard Stripes Accent
+  ctx.lineWidth = 12;
+  ctx.strokeStyle = '#C6FF3D';
+  ctx.strokeRect(36, 36, 1008, 1278);
+
+  // Top Header - Website Name & Domain
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = "800 64px 'Baloo 2', sans-serif";
+  ctx.fillText('NAGPUR KHABAR', 70, 130);
+
+  ctx.fillStyle = '#C6FF3D';
+  ctx.font = "700 32px 'Baloo 2', sans-serif";
+  ctx.fillText('nagpurkhabar.in • City ka scene, sabse pehle', 70, 180);
+
+  // Zero Mile Stamp Top Right
+  ctx.fillStyle = '#FF6B1A';
+  ctx.beginPath();
+  ctx.arc(970, 140, 48, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#0D0B14';
+  ctx.font = "800 42px 'Baloo 2', sans-serif";
+  ctx.textAlign = 'center';
+  ctx.fillText('0', 970, 155);
+  ctx.textAlign = 'left';
+
+  // Card Box Container
+  const cardColor = CC[event.c] || '#FF6B1A';
+  ctx.fillStyle = cardColor;
+  ctx.beginPath();
+  ctx.roundRect(70, 230, 940, 880, 40);
+  ctx.fill();
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#0D0B14';
+  ctx.stroke();
+
+  // Category Tag inside Card
+  ctx.fillStyle = '#0D0B14';
+  ctx.beginPath();
+  ctx.roundRect(110, 270, 240, 54, 27);
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = "700 24px 'Baloo 2', sans-serif";
+  ctx.fillText(EC[event.c] || 'Event', 135, 306);
+
+  // Big Bold Calendar Block
+  const p = parseDate(event.d);
+  ctx.fillStyle = '#0D0B14';
+  ctx.font = "800 180px 'Baloo 2', sans-serif";
+  ctx.fillText(String(p.day), 110, 510);
+  ctx.font = "800 54px 'Baloo 2', sans-serif";
+  ctx.fillText(p.mon.toUpperCase(), 115, 570);
+
+  // Event Name with text wrapping
+  ctx.fillStyle = '#0D0B14';
+  ctx.font = "800 68px 'Baloo 2', sans-serif";
+  let currentY = wrapText(ctx, event.n, 110, 680, 850, 78, 3);
+
+  // Divider Line
+  ctx.strokeStyle = '#0D0B14';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(110, currentY + 15);
+  ctx.lineTo(950, currentY + 15);
+  ctx.stroke();
+  currentY += 65;
+
+  // Metadata Details
+  ctx.font = "700 38px 'Baloo 2', sans-serif";
+  currentY = wrapText(ctx, '📍 ' + event.v, 110, currentY, 850, 48, 2);
+  currentY = wrapText(ctx, '🕖 ' + (event.t || 'Time TBA'), 110, currentY + 8, 850, 48, 1);
+  currentY = wrapText(ctx, '🎟 ' + (event.p || 'Free Entry'), 110, currentY + 8, 850, 48, 1);
+
+  // Bottom Footer Bar on Flyer
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = "700 30px 'Baloo 2', sans-serif";
+  ctx.fillText('Discover more events, food & places on Nagpur Khabar', 70, 1180);
+
+  ctx.fillStyle = '#FFD23F';
+  ctx.font = "700 28px 'Space Grotesk', monospace";
+  ctx.fillText('🔗 nagpurkhabar.in • Zero Mile Scene', 70, 1225);
+
+  return new Promise(resolve => {
+    canvas.toBlob(blob => {
+      const fileName = `nagpur-khabar-${event.n.toLowerCase().replace(/[^a-z0-9]/g, '-')}.png`;
+      const file = new File([blob], fileName, { type: 'image/png' });
+      resolve({ canvas, blob, file });
+    }, 'image/png');
+  });
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const words = text.split(' ');
+  let line = '';
+  let linesDrawn = 0;
+
+  for (let n = 0; n < words.length; n++) {
+    const testLine = line + words[n] + ' ';
+    const metrics = ctx.measureText(testLine);
+    if (metrics.width > maxWidth && n > 0) {
+      ctx.fillText(line, x, y);
+      line = words[n] + ' ';
+      y += lineHeight;
+      linesDrawn++;
+      if (linesDrawn >= maxLines) {
+        ctx.fillText(line.trim() + '...', x, y);
+        return y + lineHeight;
+      }
+    } else {
+      line = testLine;
+    }
+  }
+  ctx.fillText(line, x, y);
+  return y + lineHeight;
+}
+
+function createEventShareText(e) {
+  return [
+    `🔥 *${e.n}*`,
+    `📅 ${fullDateStr(e.d)} (${e.t || 'Time TBA'})`,
+    `📍 ${e.v}`,
+    `🎟 ${e.p || 'Free Entry'}`,
+    e.u ? `🔗 Tickets: ${e.u}` : '',
+    '',
+    `🌆 Discovered on *Nagpur Khabar*`,
+    `City ka scene, sabse pehle! Check it out: ${window.location.href}`
+  ].filter(Boolean).join('\n');
+}
+
+function closeShareDialog() {
+  const dlg = $('shareDialog');
+  if (!dlg || !dlg.open) return;
+  const targetY = savedScrollY;
+  dlg.close();
+  window.scrollTo({ top: targetY, behavior: 'instant' });
+  requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: 'instant' }));
+}
+
+// Trigger Share Flow
+async function triggerShareFlow(event, preferWhatsAppDirect = false, ev = null) {
+  if (ev) {
+    if (ev.preventDefault) ev.preventDefault();
+    if (ev.stopPropagation) ev.stopPropagation();
+  }
+  savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  activeShareEvent = event;
+  const shareText = createEventShareText(event);
+
+  // If directly clicking WhatsApp and native file sharing isn't available, we prepare both!
+  const { blob, file } = await generateEventFlyer(event);
+  generatedFlyerBlob = blob;
+  generatedFlyerFile = file;
+
+  const previewUrl = URL.createObjectURL(blob);
+  $('sharePreviewImg').src = previewUrl;
+  $('shareTitle').textContent = event.n;
+
+  // Try direct WebShare with Image & Text if available and user requested
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: `${event.n} • Nagpur Khabar`,
+        text: shareText,
+        url: window.location.href
+      });
+      triggerToast('Shared successfully!');
+      burstConfetti();
+      return;
+    } catch (shareErr) {
+      if (shareErr.name !== 'AbortError') {
+        console.log('Share error or canceled:', shareErr);
+      }
+    }
+  }
+
+  // Open Preview Dialog with easy 1-click actions
+  const shareDlg = $('shareDialog');
+  if (!shareDlg.open) shareDlg.showModal();
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+}
+
+// Share Dialog Action Handlers
+$('shareCloseBtn').onclick = ev => {
+  ev.preventDefault();
+  ev.stopPropagation();
+  closeShareDialog();
+};
+$('shareDialog').addEventListener('cancel', ev => {
+  ev.preventDefault();
+  closeShareDialog();
+});
+
+$('shareNativeBtn').onclick = async () => {
+  if (!activeShareEvent || !generatedFlyerFile) return;
+  const shareText = createEventShareText(activeShareEvent);
+
+  if (navigator.canShare && navigator.canShare({ files: [generatedFlyerFile] })) {
+    try {
+      await navigator.share({
+        files: [generatedFlyerFile],
+        title: `${activeShareEvent.n} • Nagpur Khabar`,
+        text: shareText,
+        url: window.location.href
+      });
+      triggerToast('Shared flyer and message!');
+      burstConfetti();
+      $('shareDialog').close();
+    } catch (e) {
+      triggerToast('Share was canceled or not supported on this browser.');
+    }
+  } else {
+    // Download image and copy text automatically!
+    downloadGeneratedFlyer();
+    copyShareTextToClipboard();
+    triggerToast('Flyer downloaded & message copied! Paste into WhatsApp or Insta.');
+  }
+};
+
+$('shareDownloadImgBtn').onclick = () => {
+  downloadGeneratedFlyer();
+  triggerToast('Flyer image saved to your device!');
+};
+
+function downloadGeneratedFlyer() {
+  if (!generatedFlyerBlob || !activeShareEvent) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(generatedFlyerBlob);
+  a.download = `nagpur-khabar-${activeShareEvent.n.toLowerCase().replace(/[^a-z0-9]/g, '-')}.png`;
+  a.click();
+}
+
+function copyShareTextToClipboard() {
+  if (!activeShareEvent) return;
+  const text = createEventShareText(activeShareEvent);
+  navigator.clipboard.writeText(text).then(() => {
+    triggerToast('Event text & website link copied to clipboard!');
+  });
+}
+
+$('shareCopyTextBtn').onclick = copyShareTextToClipboard;
+
+$('shareWhatsAppWebBtn').onclick = () => {
+  if (!activeShareEvent) return;
+  const text = createEventShareText(activeShareEvent);
+  // Also auto-download image so they can easily attach it
+  downloadGeneratedFlyer();
+  const url = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+  triggerToast('Flyer downloaded & WhatsApp opened!');
+};
+
+// =========================================================================
+// NAGPUR KHABAR EXCLUSIVE SCENE DOSSIER CONTROLLER
+// Zero-jump scroll retention + Custom Nagpur Khabar curation
+// =========================================================================
+let activeDetailEvent = null;
+let savedScrollY = 0;
+
+function openEventDetails(e, triggerEl, ev = null) {
+  if (ev) {
+    if (ev.preventDefault) ev.preventDefault();
+    if (ev.stopPropagation) ev.stopPropagation();
+  }
+  // Save current exact scroll position to prevent ANY jumping to top
+  savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  activeDetailEvent = e;
+
+  const p = parseDate(e.d);
+  const weekday = new Date(e.d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase();
+
+  // Badges & Categories
+  $('detDateBadge').textContent = `📅 ${p.day} ${p.mon.toUpperCase()} • ${weekday}`;
+  $('detTimeBadge').textContent = `🕖 ${e.t || 'TIME TBA'}`;
+  
+  const isFree = (e.p || '').toLowerCase().includes('free') || !e.p;
+  $('detPriceBadge').textContent = isFree ? 'FREE ENTRY' : (e.p || 'ENTRY PASS').toUpperCase();
+  $('detPriceBadge').style.background = isFree ? 'var(--l)' : 'var(--y)';
+  $('detPriceBadge').style.color = '#0D0B14';
+
+  $('detCategoryPill').textContent = EC[e.c] || '⚡ CITY SCENE';
+
+  // Title & Subtitle
+  $('detTitle').textContent = e.n;
+  $('detSubtitle').textContent = e.det
+    ? e.det.split('\n')[0].replace(/^The\s+/i, '').slice(0, 120)
+    : `Curated ${EC[e.c] || 'event'} happening in the heart of Nagpur.`;
+
+  // Matrix Card 1: Venue & Area
+  $('detVenue').textContent = e.v;
+  const areaMatch = e.v.split(',');
+  $('detAreaSub').textContent = areaMatch.length > 1 ? areaMatch.slice(1).join(',').trim() : 'Nagpur, Maharashtra';
+  $('detMapLink').href = maps(e.v);
+
+  // Matrix Card 2: Entry & Provider
+  $('detPrice').textContent = e.p || 'Free Entry';
+  $('detTicketProvider').textContent = e.pv ? `Official ticketing on ${e.pv}` : (isFree ? 'Open Walk-in / RSVP' : 'Check Venue / Organiser');
+
+  // Matrix Card 3: Host / Organiser
+  const orgName = e.org || 'Nagpur Community Organisers';
+  $('detOrgName').textContent = orgName;
+  if (e.u && (e.u.includes('oclf') || (!e.u.includes('district') && !e.u.includes('bookmyshow')))) {
+    $('detOrgLinkWrap').innerHTML = `<a href="${e.u}" target="_blank" rel="noopener" style="color:var(--o);font-size:13px;text-decoration:underline;">${e.u.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a>`;
+  } else {
+    $('detOrgLinkWrap').innerHTML = '<span style="color:var(--muted);font-size:13px;">Curated for Nagpur Khabar</span>';
+  }
+
+  // Matrix Card 4: Vibe Check
+  const vibeMap = {
+    m: '🎸 High-Voltage Sonic & Live Beats',
+    c: '😂 Pure Laughs & Crowd Banter',
+    a: '🎨 Deep Conversations & Literature',
+    k: '🫶 Grassroots Community Gathering',
+    s: '⚽ Roaring Fan Matchday Energy',
+    e: '🛍️ Shopping Trails & Big Exhibits',
+    f: '🎉 Festive City Celebrations'
+  };
+  $('detVibeVal').textContent = vibeMap[e.c] || '✨ Central India Vibes';
+
+  // Booking / Registration Button
+  const regBtn = $('detRegisterBtn');
+  if (e.u) {
+    regBtn.href = e.u;
+    regBtn.textContent = e.pv ? `⚡ Book Passes on ${e.pv} ↗` : '⚡ Register on Official Site ↗';
+    regBtn.style.display = 'inline-flex';
+  } else {
+    regBtn.href = `https://www.google.com/search?q=${encodeURIComponent(e.n + ' Nagpur tickets info')}`;
+    regBtn.textContent = '⚡ Search Passes & Timings ↗';
+    regBtn.style.display = 'inline-flex';
+  }
+
+  // The Lowdown (Description)
+  const fullDesc = e.det
+    ? e.det
+    : `${e.n} is scheduled to take place at ${e.v}, Nagpur on ${fullDateStr(e.d)} (${e.t || 'Time TBA'}).\n\nNagpur Khabar curates this listing to keep you ahead of what's buzzing offline. Make sure to check with the venue for final door timings and entry guidelines.`;
+  $('detDescription').textContent = fullDesc;
+
+  // Hotline Pre-filled Messages
+  const deskQuery = `Hi Nagpur Khabar City Desk! I have an inquiry/update regarding "${e.n}" (${e.d} at ${e.v}):`;
+  $('detWaMsgBtn').href = `https://wa.me/?text=${encodeURIComponent(deskQuery)}`;
+  $('detEmailBtn').href = `mailto:desk@nagpurkhabar.in?subject=${encodeURIComponent('Nagpur Khabar Dispatch: ' + e.n)}&body=${encodeURIComponent(deskQuery)}`;
+
+  $('calMenu').classList.remove('show');
+
+  // Open Modal with zero scroll jumping
+  const dlg = $('eventDetailDialog');
+  if (!dlg.open) dlg.showModal();
+
+  // Enforce staying at the exact card position
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+}
+
+function closeDetailDialog() {
+  const dlg = $('eventDetailDialog');
+  if (!dlg || !dlg.open) return;
+  const targetY = savedScrollY;
+  dlg.close();
+
+  // Instant scroll lock to the clicked card
+  window.scrollTo({ top: targetY, behavior: 'instant' });
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: targetY, behavior: 'instant' });
+  });
+}
+
+// Close button event
+$('detailCloseBtn').onclick = ev => {
+  ev.preventDefault();
+  ev.stopPropagation();
+  closeDetailDialog();
+};
+
+// Escape key closes dialog smoothly
+$('eventDetailDialog').addEventListener('cancel', ev => {
+  ev.preventDefault();
+  closeDetailDialog();
+});
+
+// Robust coordinate-based backdrop close for all dialogs
+function attachBackdropClose(dialogEl, closeFn) {
+  if (!dialogEl) return;
+  dialogEl.addEventListener('click', ev => {
+    const rect = dialogEl.getBoundingClientRect();
+    const isInDialog = (
+      rect.top <= ev.clientY &&
+      ev.clientY <= rect.top + rect.height &&
+      rect.left <= ev.clientX &&
+      ev.clientX <= rect.left + rect.width
+    );
+    if (!isInDialog) {
+      closeFn();
+    }
+  });
+}
+
+attachBackdropClose($('eventDetailDialog'), closeDetailDialog);
+attachBackdropClose($('adminDialog'), closeAdminDialog);
+attachBackdropClose($('eventFormDialog'), closeEventFormDialog);
+attachBackdropClose($('shareDialog'), closeShareDialog);
+
+// Share action from Dossier Modal
+$('detShareBtn').onclick = () => {
+  if (activeDetailEvent) {
+    triggerShareFlow(activeDetailEvent);
+  }
+};
+
+// Add to Calendar Toggle & Functions
+$('detCalendarBtn').onclick = ev => {
+  ev.stopPropagation();
+  $('calMenu').classList.toggle('show');
+};
+
+document.addEventListener('click', ev => {
+  if (!ev.target.closest('.cal-dropdown-wrap')) {
+    $('calMenu').classList.remove('show');
+  }
+});
+
+function addToGoogleCalendar(e) {
+  const dClean = e.d.replace(/-/g, '');
+  let startHour = 18, startMin = 0;
+  if (e.t) {
+    const match = e.t.match(/(\d+):?(\d*)\s*(am|pm)/i);
+    if (match) {
+      let h = parseInt(match[1]);
+      const m = parseInt(match[2] || '0');
+      const isPm = match[3].toLowerCase() === 'pm';
+      if (isPm && h < 12) h += 12;
+      if (!isPm && h === 12) h = 0;
+      startHour = h;
+      startMin = m;
+    }
+  }
+  const sH = String(startHour).padStart(2, '0');
+  const sM = String(startMin).padStart(2, '0');
+  const eH = String((startHour + 2) % 24).padStart(2, '0');
+
+  const startStr = `${dClean}T${sH}${sM}00`;
+  const endStr = `${dClean}T${eH}${sM}00`;
+
+  const details = `${e.n}\n\nVenue: ${e.v}\nPrice: ${e.p || 'Free Entry'}\nTickets: ${e.u || 'Nagpur Khabar'}\n\nDiscovered on Nagpur Khabar • City ka scene, sabse pehle.`;
+  const gUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.n)}&dates=${startStr}/${endStr}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(e.v + ', Nagpur')}`;
+  window.open(gUrl, '_blank');
+}
+
+function downloadIcsFile(e) {
+  const dClean = e.d.replace(/-/g, '');
+  let startHour = 18, startMin = 0;
+  if (e.t) {
+    const match = e.t.match(/(\d+):?(\d*)\s*(am|pm)/i);
+    if (match) {
+      let h = parseInt(match[1]);
+      const m = parseInt(match[2] || '0');
+      const isPm = match[3].toLowerCase() === 'pm';
+      if (isPm && h < 12) h += 12;
+      if (!isPm && h === 12) h = 0;
+      startHour = h;
+      startMin = m;
+    }
+  }
+  const sH = String(startHour).padStart(2, '0');
+  const sM = String(startMin).padStart(2, '0');
+  const eH = String((startHour + 2) % 24).padStart(2, '0');
+
+  const startStr = `${dClean}T${sH}${sM}00`;
+  const endStr = `${dClean}T${eH}${sM}00`;
+
+  const icsContent = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Nagpur Khabar//City Dossier//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    `SUMMARY:${e.n}`,
+    `DESCRIPTION:${(e.det || e.n).replace(/\n/g, '\\n')} - Nagpur Khabar City Dispatch`,
+    `LOCATION:${e.v}, Nagpur`,
+    `DTSTART:${startStr}`,
+    `DTEND:${endStr}`,
+    'STATUS:CONFIRMED',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `nagpur-khabar-${e.n.toLowerCase().replace(/[^a-z0-9]/g, '-')}.ics`;
+  a.click();
+  triggerToast('Calendar .ICS file downloaded!');
+}
+
+$('calGoogleBtn').onclick = () => {
+  if (activeDetailEvent) {
+    addToGoogleCalendar(activeDetailEvent);
+    $('calMenu').classList.remove('show');
+  }
+};
+
+$('calIcsBtn').onclick = () => {
+  if (activeDetailEvent) {
+    downloadIcsFile(activeDetailEvent);
+    $('calMenu').classList.remove('show');
+  }
+};
+
+// Event Delegation for Card Clicks & Details Modal
+$('el').addEventListener('click', e => {
+  const waBtn = e.target.closest('[data-share-wa]');
+  if (waBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const idx = +waBtn.dataset.shareWa;
+    if (EV[idx]) triggerShareFlow(EV[idx], true, e);
+    return;
+  }
+
+  const igBtn = e.target.closest('[data-share-ig]');
+  if (igBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const idx = +igBtn.dataset.shareIg;
+    if (EV[idx]) triggerShareFlow(EV[idx], false, e);
+    return;
+  }
+
+  const detailBtn = e.target.closest('[data-open-detail]');
+  if (detailBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const idx = +detailBtn.dataset.openDetail;
+    if (EV[idx]) openEventDetails(EV[idx], detailBtn, e);
+    return;
+  }
+
+  const directLink = e.target.closest('.tk, .map-link');
+  if (directLink) return;
+
+  const card = e.target.closest('[data-event-idx]');
+  if (card) {
+    e.preventDefault();
+    e.stopPropagation();
+    const idx = +card.dataset.eventIdx;
+    if (EV[idx]) openEventDetails(EV[idx], card, e);
+  }
+});
+
+// Hero Section Share
+$('heroShareBtn').onclick = () => {
+  const sampleEvent = EV[0] || {
+    n: "Discover Nagpur's Offline Scene",
+    d: todayIso,
+    v: "Across Nagpur",
+    t: "All Day",
+    c: "m",
+    p: "Free & Ticketed"
+  };
+  triggerShareFlow(sampleEvent);
+};
+
+/* =========================================================================
+   ANIMATIONS & VISUAL POLISH
+   ========================================================================= */
+
+// Smooth Mouse Ambient Glow
+const cur = $('cur');
+window.addEventListener('pointermove', e => {
+  cur.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+}, { passive: true });
+
+// Top Scroll Progress Bar
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const progress = scrollHeight > 0 ? scrollTop / scrollHeight : 0;
+  $('bar').style.transform = `scaleX(${progress})`;
+}, { passive: true });
+
+// Toast notification helper
+let toastTimer;
+function triggerToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 3500);
+}
+
+// Confetti burst animation on celebratory actions
+function burstConfetti() {
+  const canvas = $('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = [];
+  const colors = ['#FF6B1A', '#FF3D8B', '#C6FF3D', '#5CE1FF', '#FFD23F', '#FFFFFF'];
+
+  for (let i = 0; i < 90; i++) {
+    particles.push({
+      x: window.innerWidth / 2,
+      y: window.innerHeight / 2,
+      w: Math.random() * 10 + 6,
+      h: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: (Math.random() - 0.5) * 18,
+      vy: (Math.random() - 0.7) * 22,
+      rotation: Math.random() * 360,
+      vRotation: (Math.random() - 0.5) * 12,
+      life: 1
+    });
+  }
+
+  let animationFrame;
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = 0;
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.5; // gravity
+      p.rotation += p.vRotation;
+      p.life -= 0.015;
+
+      if (p.life > 0) {
+        alive++;
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+    });
+
+    if (alive > 0) {
+      animationFrame = requestAnimationFrame(render);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      cancelAnimationFrame(animationFrame);
+    }
+  }
+  render();
+}
+</script>
+</body>
+</html>
