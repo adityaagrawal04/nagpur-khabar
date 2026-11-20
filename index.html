@@ -3814,7 +3814,7 @@ formEl.onsubmit = e => {
           Thanks for submitting "<strong>${esc(eventObj.n)}</strong>". An email notification has been dispatched to the editorial desk.
         </p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <a href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="btn f" style="background:#25D366;border-color:#25D366;color:#0b3416;font-size:13.5px;padding:8px 16px;">
+          <a href="https://wa.me/919420519047?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="btn f" style="background:#25D366;border-color:#25D366;color:#0b3416;font-size:13.5px;padding:8px 16px;">
             📲 Forward to Admin on WhatsApp
           </a>
           <button type="button" class="btn" onclick="closeEventFormDialog()" style="font-size:13.5px;padding:8px 16px;">Close</button>
@@ -3850,7 +3850,7 @@ $('formWhatsAppSubmitBtn').onclick = () => {
     'Submitted for review on Nagpur Khabar.'
   ].filter(Boolean).join('\n');
 
-  const waUrl = 'https://wa.me/?text=' + encodeURIComponent(message);
+  const waUrl = 'https://wa.me/919420519047?text=' + encodeURIComponent(message);
   window.open(waUrl, '_blank');
 };
 
@@ -4309,7 +4309,7 @@ function openEventDetails(e, triggerEl, ev = null) {
 
   // Hotline Pre-filled Messages
   const deskQuery = `Hi Nagpur Khabar City Desk! I have an inquiry/update regarding "${e.n}" (${e.d} at ${e.v}):`;
-  $('detWaMsgBtn').href = `https://wa.me/?text=${encodeURIComponent(deskQuery)}`;
+  $('detWaMsgBtn').href = `https://wa.me/919420519047?text=${encodeURIComponent(deskQuery)}`;
   $('detEmailBtn').href = `mailto:desk@nagpurkhabar.in?subject=${encodeURIComponent('Nagpur Khabar Dispatch: ' + e.n)}&body=${encodeURIComponent(deskQuery)}`;
 
   $('calMenu').classList.remove('show');
