@@ -47,7 +47,15 @@ def init_db():
         created_at TEXT
     )
     """)
-    # Submissions queue table
+    # Add poster column if not exists
+    try:
+        c.execute("ALTER TABLE events ADD COLUMN poster TEXT")
+    except Exception:
+        pass
+    try:
+        c.execute("ALTER TABLE submissions ADD COLUMN poster TEXT")
+    except Exception:
+        pass
     c.execute("""
     CREATE TABLE IF NOT EXISTS submissions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
