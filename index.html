@@ -891,7 +891,13 @@ h2 em {
     animation-duration: 1.2s;
   }
 
-  /* Performance & Core Web Vitals Optimizations */
+  /* Smooth anchor offset for sticky header */
+#events, #food, #places, #about, section[id] {
+  scroll-margin-top: 76px;
+}
+.nav-submit-short { display: none; }
+
+/* Performance & Core Web Vitals Optimizations */
 #food {
   content-visibility: auto;
   contain-intrinsic-size: 1px 1100px;
@@ -2367,12 +2373,70 @@ dialog h2 {
 }
 
 @media (max-width: 768px) {
-  .nav { height: 56px; padding: 0 8px; }
-  .brand-title { font-size: 19px; }
-  .brand-sub { display: none; }
-  .nav-links { gap: 6px; }
-  .nav-links a:not(.k), .nav-links button#navSubmitBtn { display: none !important; }
-  .nav-links a.k { font-size: 12.5px; padding: 5px 9px; border-width: 1.5px; }
+  .nav-wrap {
+    background: rgba(13, 11, 20, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .nav {
+    min-height: 52px;
+    height: auto;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-link {
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    border-radius: 9px;
+  }
+  .brand-title {
+    font-size: 17.5px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    display: none !important;
+  }
+  .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none !important;
+    padding: 2px 2px 2px 0 !important;
+    max-width: calc(100vw - 165px);
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none !important;
+  }
+  .nav-links a, .nav-btn {
+    font-size: 12px !important;
+    padding: 5px 10px !important;
+    border-width: 1.5px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    gap: 4px !important;
+  }
+  .nav-links a:not(.k) {
+    display: inline-flex !important;
+  }
+  #navSubmitBtn {
+    display: inline-flex !important;
+    font-size: 12px !important;
+    padding: 5px 11px !important;
+  }
+  .nav-submit-full { display: none !important; }
+  .nav-submit-short { display: inline !important; }
   .zero-mile-badge { display: none !important; }
   .f1 { font-size: 32px; top: 12%; right: 12%; }
   .f2, .f3, .f4, .f5 { display: none; }
@@ -2602,7 +2666,10 @@ dialog h2 {
         <a href="#food" class="k">🍜 Food</a>
         <a href="#places">🧭 Places</a>
         <a href="#about">ℹ️ About</a>
-        <button class="nav-btn" id="navSubmitBtn" style="background:var(--v);color:#0D0B14;font-weight:800;border:2px solid #0D0B14;box-shadow:3px 3px 0 #0D0B14;">＋ Submit Event</button>
+        <button class="nav-btn" id="navSubmitBtn" style="background:var(--v);color:#0D0B14;font-weight:800;border:2px solid #0D0B14;box-shadow:3px 3px 0 #0D0B14;">
+          <span class="nav-submit-full">＋ Submit Event</span>
+          <span class="nav-submit-short">＋ Add</span>
+        </button>
       </div>
     </nav>
   </div>
