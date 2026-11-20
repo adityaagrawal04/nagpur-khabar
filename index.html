@@ -664,9 +664,24 @@ h1 {
   position: relative;
   z-index: 2;
 }
-.ev-s { background: var(--k); }
-.fd-s { background: #20132B; color: var(--w); }
-.pl-s { background: #132433; color: var(--w); }
+.ev-s {
+  background: #08060F;
+  background-image: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.08), transparent 70%);
+}
+.fd-s {
+  background: #0D0A16;
+  background-image: radial-gradient(circle at 15% 0%, rgba(255, 107, 43, 0.1), transparent 65%),
+                    radial-gradient(circle at 85% 100%, rgba(255, 61, 139, 0.08), transparent 60%);
+  color: var(--w);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pl-s {
+  background: #080B15;
+  background-image: radial-gradient(circle at 80% 0%, rgba(0, 229, 255, 0.09), transparent 65%),
+                    radial-gradient(circle at 20% 100%, rgba(132, 204, 22, 0.06), transparent 60%);
+  color: var(--w);
+}
 
 h2 {
   font-weight: 800;
@@ -810,27 +825,111 @@ h2 em {
 }
 
 .card {
-  background: #181424;
+  background: linear-gradient(180deg, #1A162B 0%, #110E1D 100%);
   color: #FFFFFF;
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
-  border-top: 4px solid var(--cc, #FF6B1A);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top: 3.5px solid var(--cc, #FF6B1A);
   border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
   display: flex;
   flex-direction: column;
   gap: 8px;
   position: relative;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   overflow: hidden;
 }
 .card:hover {
-  transform: translateY(-6px);
-  border-color: var(--cc, #FF6B1A);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 255, 255, 0.04);
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 20px 45px -6px rgba(0, 0, 0, 0.8), 0 0 24px -4px var(--cc, rgba(255, 107, 43, 0.3));
 }
 
-.fd-s .card, .pl-s .card { --sh: #0D0B14; }
+/* Directory Cards (Food & Places) - Classy Gen-Z Elevated Look */
+.card-dir {
+  padding: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-dir-banner {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dir-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dir-banner-icon {
+  font-size: 19px;
+}
+.dir-banner-label {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.card-dir-body {
+  padding: 18px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-dir-body h3 {
+  color: #FFFFFF;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+.dir-loc {
+  color: #A5A1B8;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.dir-desc {
+  color: #D1CDDF;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0 0 16px;
+}
+.tag-cat {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.map-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-family: 'Baloo 2', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.map-link-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
 
 .card-poster-thumb {
   width: 100%;
@@ -859,30 +958,31 @@ h2 em {
   gap: 8px;
 }
 .dt {
-  background: #231D33;
+  background: rgba(255, 255, 255, 0.07);
   color: var(--w);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 5px 14px;
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.1;
   font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .dt b {
   display: block;
-  font-size: 28px;
-  color: var(--cc);
+  font-size: 24px;
+  color: #FFFFFF;
   line-height: 1;
 }
 .tag {
-  border: 1.5px solid var(--cc);
+  border: 1px solid var(--cc);
   background: rgba(255, 255, 255, 0.06);
   color: var(--cc);
   border-radius: 99px;
-  padding: 3px 12px;
+  padding: 4px 12px;
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: 12px;
+  letter-spacing: 0.3px;
 }
 .card h3 {
   color: #FFFFFF;
@@ -921,46 +1021,78 @@ h2 em {
 }
 .pr {
   background: rgba(255, 255, 255, 0.08);
-  color: var(--y);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 99px;
   padding: 4px 14px;
-  font: 700 13px 'Baloo 2';
+  font: 700 12.5px 'Baloo 2';
 }
 .card a.map-link {
+  color: #A5A1B8;
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+.card a.map-link:hover {
   color: var(--l);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+}
+
+.btn-event-detail {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  color: #EDE8F5;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 99px;
+  padding: 8px 14px;
+  font-family: 'Baloo 2', sans-serif;
   font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+.btn-event-detail:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  transform: translateY(-1px);
 }
 
 .card .tk {
   display: block;
   text-align: center;
-  background: var(--l);
-  color: #0D0B14;
+  background: linear-gradient(135deg, #FF6B1A, #FF3D8B);
+  color: #FFFFFF;
   border-radius: 99px;
-  padding: 8px 16px;
+  padding: 9px 18px;
   text-decoration: none;
   font: 800 15px 'Baloo 2';
-  margin-top: 8px;
-  transition: all 0.2s ease;
+  margin-top: 6px;
+  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
   border: none;
+  box-shadow: 0 4px 16px rgba(255, 61, 139, 0.35);
 }
 .card .tk:hover {
   transform: translateY(-2px);
-  filter: brightness(1.1);
+  box-shadow: 0 6px 22px rgba(255, 61, 139, 0.5);
+  filter: brightness(1.08);
 }
 .card .tk.ghost {
   background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
-  color: #EDE8F5;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  box-shadow: none;
 }
 .card .tk.ghost:hover {
   background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 /* Enhanced Share Action Bar on each Card */
@@ -973,11 +1105,11 @@ h2 em {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 .sb {
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(255, 255, 255, 0.06);
-  color: #EDE8F5;
+  color: #E2DFEC;
   border-radius: 99px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   font: 700 13px 'Baloo 2';
   cursor: pointer;
   text-decoration: none;
@@ -985,11 +1117,11 @@ h2 em {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   transition: all 0.2s ease;
 }
 .sb:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   background: rgba(255, 255, 255, 0.12);
   color: #FFF;
 }
@@ -1012,7 +1144,7 @@ h2 em {
   color: #FFFFFF;
 }
 
-/* Must Eat Highlights */
+/* Must Eat Highlights - Differentiated & Classy */
 .must {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1020,43 +1152,75 @@ h2 em {
   width: 100%;
   margin: 10px 0 28px;
 }
-.must div {
-  background: rgba(18, 14, 26, 0.7);
+.must-item {
   color: var(--w);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 16px 18px;
-  transform: none;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  transition: all 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+  box-shadow: 0 8px 24px -4px rgba(0,0,0,0.5);
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow: hidden;
 }
-.must div:hover {
-  transform: translateY(-3px);
-  border-color: var(--l);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 16px rgba(198, 255, 61, 0.15);
+.must-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--mi-accent);
 }
-.must b {
+.mi-tarri {
+  --mi-accent: #FF6B1A;
+  background: linear-gradient(145deg, rgba(42, 22, 14, 0.8), rgba(20, 12, 10, 0.9));
+  border: 1px solid rgba(255, 107, 43, 0.25);
+}
+.mi-tarri h3 { color: #FFA066; }
+
+.mi-saoji {
+  --mi-accent: #FF2E93;
+  background: linear-gradient(145deg, rgba(44, 14, 30, 0.8), rgba(22, 10, 18, 0.9));
+  border: 1px solid rgba(255, 46, 147, 0.25);
+}
+.mi-saoji h3 { color: #FF70B8; }
+
+.mi-patodi {
+  --mi-accent: #FFB800;
+  background: linear-gradient(145deg, rgba(44, 32, 10, 0.8), rgba(22, 17, 8, 0.9));
+  border: 1px solid rgba(255, 184, 0, 0.25);
+}
+.mi-patodi h3 { color: #FFD25E; }
+
+.mi-barfi {
+  --mi-accent: #FFA012;
+  background: linear-gradient(145deg, rgba(42, 28, 12, 0.8), rgba(20, 14, 8, 0.9));
+  border: 1px solid rgba(255, 160, 18, 0.25);
+}
+.mi-barfi h3 { color: #FFBE59; }
+
+.must-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -6px rgba(0,0,0,0.7), 0 0 20px -4px var(--mi-accent);
+  border-color: var(--mi-accent);
+}
+.must-item b {
   font-size: 26px;
   display: inline-block;
   margin-bottom: 6px;
-  animation: none;
   transition: transform 0.2s ease;
 }
-.must div:hover b {
-  transform: scale(1.15);
+.must-item:hover b {
+  transform: scale(1.15) rotate(6deg);
 }
-.must h3 {
+.must-item h3 {
   font-size: 18px;
-  color: var(--l);
   line-height: 1.2;
   margin: 0 0 4px;
+  font-weight: 800;
 }
-.must p {
-  font-size: 13.5px;
+.must-item p {
+  font-size: 13px;
   line-height: 1.4;
-  color: var(--muted);
+  color: #D1CDDF;
   margin: 0;
 }
 
@@ -2360,22 +2524,22 @@ dialog h2 {
     </div>
 
     <div class="must">
-      <div>
-        <b>🌶</b>
+      <div class="must-item mi-tarri">
+        <b>🌶️</b>
         <h3>Tarri poha</h3>
         <p>Spicy chana tarri poured over soft kanda poha.</p>
       </div>
-      <div>
+      <div class="must-item mi-saoji">
         <b>🍛</b>
         <h3>Saoji</h3>
         <p>Vidarbha’s legendary, fire-roasted black masala curries.</p>
       </div>
-      <div>
+      <div class="must-item mi-patodi">
         <b>🥣</b>
         <h3>Patodi rassa</h3>
         <p>Steamed gram-flour rolls immersed in fiery rassa.</p>
       </div>
-      <div>
+      <div class="must-item mi-barfi">
         <b>🍊</b>
         <h3>Santra barfi</h3>
         <p>Velvety fudge crafted from Nagpur’s signature oranges.</p>
@@ -2905,7 +3069,7 @@ dialog h2 {
   {"d": "2026-11-20", "n": "Orange City Literature Festival 2026 (day 1 of 3)", "c": "a", "v": "Chitnavis Centre, Civil Lines", "p": "Free entry", "t": "12:00 pm onwards", "org": "Orange City Literature Festival (OCLF)", "u": "https://oclfnagpur.com", "det": "The 8th Orange City Literature Festival (OCLF): talks with authors and speakers, workshops, music, a flea market and stalls, across three days.\nEntry is free with registration. Session timings will be on oclfnagpur.com.", "poster": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&auto=format&fit=crop&q=80"},
   {"d": "2026-11-20", "n": "Friday Night Live Music ft. Saaz", "c": "m", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "8:00 pm", "pv": "District", "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets", "org": "The Studs Sports Bar", "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur.", "poster": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=80"},
   {"d": "2026-11-20", "n": "Kamp Kirvah", "c": "k", "v": "New Life Christian", "p": "Free", "t": "5:00 pm", "org": "New Life Youth Community", "det": "Youth community gathering featuring acoustic worship, fellowship, snacks, and inspirational discussions.", "poster": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&auto=format&fit=crop&q=80"},
-  {"d": "2026-11-21", "n": "Nagpur Airshow: Suryakiran Aerobatic Team Air Display", "c": "k", "v": "Air Force Station Nagpur, Vayusena Nagar", "p": "Free entry", "t": "9:00 am", "org": "IAF: Sarang Helicopter Display Team and Suryakiran Aerobatic Team", "det": "The Suryakiran Aerobatic Team presents an aerobatic display at Air Force Station Nagpur. The aerial performance features nine aircraft taking to the skies in a coordinated display of precision, flying skills and teamwork, offering spectators an opportunity to witness an aircraft display in Nagpur.", "poster": "https://images.unsplash.com/photo-1519074069444-1ba4fff16def?w=800&auto=format&fit=crop&q=80"},
+  {"d": "2026-11-21", "n": "Nagpur Airshow: Suryakiran Aerobatic Team Air Display", "c": "k", "v": "Air Force Station Nagpur, Vayusena Nagar", "p": "Free entry", "t": "9:00 am", "org": "IAF: Sarang Helicopter Display Team and Suryakiran Aerobatic Team", "det": "The Suryakiran Aerobatic Team presents an aerobatic display at Air Force Station Nagpur. The aerial performance features nine aircraft taking to the skies in a coordinated display of precision, flying skills and teamwork, offering spectators an opportunity to witness an aircraft display in Nagpur.", "poster": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&auto=format&fit=crop&q=80"},
   {"d": "2026-11-21", "n": "PAPER CRAFT FUN! Create, Cut, Fold & Decorate", "c": "a", "v": "Reading Keeda Library, Rahate Colony", "p": "Paid, ₹120", "t": "10:30 am – 11:30 am", "org": "Reading Keeda Library", "det": "Fun hands-on creative crafting workshop for kids and creative minds. Create, cut, fold and decorate unique paper craft souvenirs.", "poster": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&auto=format&fit=crop&q=80"},
   {"d": "2026-11-21", "n": "Farewell: An Entropy of Separation (18+)", "c": "a", "v": "Rangmandap, Bajaj Nagar", "p": "Paid, ₹1,000", "t": "12:00 pm", "org": "Rangmandap Theatre Guild", "det": "An evocative, intense experimental theatrical production exploring separation, memory, and entropy in contemporary lives."},
   {"d": "2026-11-21", "n": "Marathi Film Festival (मराठी फिल्म फेस्टिव्हल)", "c": "a", "v": "Vanamati Hall, Gorepeth", "p": "Free entry", "t": "12:30 pm – 2:45 pm", "org": "Vidarbha Cine Parishad", "det": "Special curation of award-winning Marathi cinema, documentary shorts, and discussions with regional filmmakers."},
@@ -2951,7 +3115,7 @@ dialog h2 {
    City discovery guide for Nagpur
    ========================================================================= */
 
-const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v5';
+const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v6';
 const DEFAULT_EVENTS = JSON.parse(document.getElementById('rawEventsData').textContent);
 
 // Persistent LocalStorage loader with fallback
@@ -3061,10 +3225,40 @@ const PC = {
 };
 
 const CC = {
-  m: '#FF3D8B', c: '#C6FF3D', a: '#B9A6FF', k: '#FF6B1A',
-  s: '#5CE1FF', e: '#FFD23F', f: '#FF3D8B', h: '#FFD23F',
-  t: '#FF6B1A', w: '#C6FF3D', p: '#5CE1FF', r: '#B9A6FF',
-  b: '#FFD23F', l: '#C6FF3D'
+  // Events
+  m: '#FF4D94', // Electric Pink (Music)
+  c: '#FFC043', // Warm Amber (Comedy)
+  a: '#A78BFA', // Soft Lavender (Arts & Books)
+  k: '#FF7034', // Radiant Coral (Community)
+  s: '#38BDF8', // Vivid Sky (Sports)
+  e: '#34D399', // Mint Emerald (Expos & Fairs)
+  f: '#FB7185', // Rose Festive (Family)
+  // Places
+  h: '#FBBF24', // Golden Sandstone (Heritage)
+  t: '#FB923C', // Sacred Amber (Temples & Stupas)
+  w: '#4ADE80', // Forest Green (Wildlife & Zoo)
+  p: '#06B6D4', // Lakeside Cyan (Lakes & Nature)
+  m: '#A855F7', // Deep Violet (Science & Malls)
+  // Food
+  r: '#F43F5E', // Dining Coral (Restaurants)
+  b: '#FB923C', // Street Orange (Street Food)
+  s: '#EAB308', // Citrus Saffron (Sweets & Mithai)
+  l: '#84CC16'  // Spiced Vidarbha Lime (Local Saoji & Poha)
+};
+
+const DIR_VISUALS = {
+  // Food
+  c: { icon: '☕', label: 'Artisan Cafe', grad: 'linear-gradient(135deg, rgba(60, 36, 20, 0.7), rgba(24, 15, 10, 0.9))', color: '#F59E0B', border: 'rgba(245, 158, 11, 0.25)' },
+  r: { icon: '🍽️', label: 'Dining & Kitchen', grad: 'linear-gradient(135deg, rgba(64, 20, 35, 0.7), rgba(24, 10, 18, 0.9))', color: '#F43F5E', border: 'rgba(244, 63, 94, 0.25)' },
+  b: { icon: '🌶️', label: 'Street Legend', grad: 'linear-gradient(135deg, rgba(64, 32, 10, 0.7), rgba(26, 14, 8, 0.9))', color: '#FB923C', border: 'rgba(251, 146, 60, 0.25)' },
+  s: { icon: '🍬', label: 'Citrus & Mithai', grad: 'linear-gradient(135deg, rgba(60, 44, 10, 0.7), rgba(25, 18, 7, 0.9))', color: '#EAB308', border: 'rgba(234, 179, 8, 0.25)' },
+  l: { icon: '🥞', label: 'Saoji & Tarri Poha', grad: 'linear-gradient(135deg, rgba(40, 50, 14, 0.7), rgba(18, 22, 8, 0.9))', color: '#84CC16', border: 'rgba(132, 204, 22, 0.25)' },
+  // Places
+  h: { icon: '🏛️', label: 'Historic Landmark', grad: 'linear-gradient(135deg, rgba(56, 42, 16, 0.7), rgba(24, 18, 8, 0.9))', color: '#FBBF24', border: 'rgba(251, 191, 36, 0.25)' },
+  t: { icon: '🛕', label: 'Sacred Heritage', grad: 'linear-gradient(135deg, rgba(60, 32, 14, 0.7), rgba(25, 14, 8, 0.9))', color: '#FB923C', border: 'rgba(251, 146, 60, 0.25)' },
+  w: { icon: '🐅', label: 'Wildlife & Safari', grad: 'linear-gradient(135deg, rgba(16, 50, 32, 0.7), rgba(8, 24, 16, 0.9))', color: '#4ADE80', border: 'rgba(74, 222, 128, 0.25)' },
+  p: { icon: '🌳', label: 'Scenic Waterfront', grad: 'linear-gradient(135deg, rgba(14, 44, 56, 0.7), rgba(8, 22, 28, 0.9))', color: '#06B6D4', border: 'rgba(6, 182, 212, 0.25)' },
+  m: { icon: '🎡', label: 'Cinema & Social Hub', grad: 'linear-gradient(135deg, rgba(42, 22, 60, 0.7), rgba(20, 11, 30, 0.9))', color: '#A855F7', border: 'rgba(168, 85, 247, 0.25)' }
 };
 
 const $ = id => document.getElementById(id);
@@ -3231,37 +3425,36 @@ function renderEvents() {
   $('el').innerHTML = filtered.map((e, idx) => {
     const p = parseDate(e.d);
     const catName = (EC[e.c] || 'Event').split(' ').slice(1).join(' ');
+    const catColor = CC[e.c] || '#FF7034';
     const ticketButton = e.u
       ? `<a class="tk" href="${e.u}" target="_blank" rel="noopener">Book on ${e.pv || 'Official Site'} ↗</a>`
       : `<a class="tk ghost" href="https://www.google.com/search?q=${encodeURIComponent(e.n + ' Nagpur tickets')}" target="_blank" rel="noopener">Find Info & Tickets ↗</a>`;
 
     return `
-      <article class="card r" data-event-idx="${EV.indexOf(e)}" style="--cc:${CC[e.c] || '#FF6B1A'};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 60}ms;cursor:pointer;">
+      <article class="card r card-event" data-event-idx="${EV.indexOf(e)}" style="--cc:${catColor};animation-delay:${(idx % 6) * 50}ms;">
         ${e.poster ? `
           <div class="card-poster-thumb">
-            <img src="${esc(e.poster)}" alt="${esc(e.n)}" loading="lazy">
+            <img src="${esc(e.poster)}" alt="${esc(e.n)}" loading="lazy" onerror="this.onerror=null;this.parentElement.style.display='none';">
           </div>
         ` : ''}
         <div class="top">
           <span class="dt"><b>${p.day}</b>${p.mon}</span>
-          <span class="tag">${catName}</span>
+          <span class="tag" style="border-color:${catColor};color:${catColor};background:rgba(255,255,255,0.06);">${catName}</span>
         </div>
-        <h3 style="cursor:pointer;">${esc(e.n)}</h3>
+        <h3 style="cursor:pointer;" data-open-detail="${EV.indexOf(e)}">${esc(e.n)}</h3>
         <div class="meta-info">
           <span>📍 ${esc(e.v)}</span>
           <span>🕖 ${esc(e.t || 'Time TBA')}</span>
         </div>
         ${e.promo ? `
-          <div class="card-promo-tag" style="background:rgba(255,210,63,0.14);border:1px dashed var(--y);color:var(--y);padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;margin:6px 0;">
+          <div class="card-promo-tag" style="background:rgba(255,210,63,0.1);border:1px dashed #FFD23F;color:#FFD23F;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px;">
             <span>🏷 Code: <b style="color:#fff;letter-spacing:0.5px;">${esc(e.promo)}</b></span>
-            <span style="color:var(--l);font-size:11.5px;">${esc(e.discount || 'Special Offer')}</span>
+            <span style="color:#C6FF3D;font-size:11.5px;">${esc(e.discount || 'Special Offer')}</span>
           </div>
         ` : ''}
-        <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
-          <button type="button" class="sb" data-open-detail="${EV.indexOf(e)}" style="flex:1;background:rgba(255,255,255,0.08);color:#FFF;border:1px solid rgba(255,255,255,0.2);padding:7px 12px;font-size:13.5px;">
-            ℹ️ Event Details
-          </button>
-        </div>
+        <button type="button" class="btn-event-detail" data-open-detail="${EV.indexOf(e)}">
+          ℹ️ View Details
+        </button>
         ${ticketButton}
         <div class="bot">
           <span class="pr">${esc(e.p || 'Free Entry')}</span>
@@ -3287,17 +3480,34 @@ function renderDirectory(containerId, data, categoryFilter) {
   const container = $(containerId);
   const filtered = data.filter(item => !categoryFilter || item.c === categoryFilter);
 
-  container.innerHTML = filtered.map((item, idx) => `
-    <article class="card r" style="--cc:${CC[item.c] || '#C6FF3D'};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 60}ms">
-      <h3>${esc(item.n)}</h3>
-      <p><b>📍 ${esc(item.a)}</b></p>
-      <p>${esc(item.d)}</p>
-      <div class="bot" style="margin-top:auto;padding-top:10px;">
-        <span class="tag">Nagpur Curated</span>
-        <a class="map-link" href="${maps(item.n + ' ' + item.a)}" target="_blank" rel="noopener">View on Maps ↗</a>
-      </div>
-    </article>
-  `).join('');
+  container.innerHTML = filtered.map((item, idx) => {
+    const vis = DIR_VISUALS[item.c] || { icon: '📍', label: 'Nagpur Curated', grad: 'linear-gradient(135deg, rgba(40,30,60,0.7), rgba(18,14,28,0.9))', color: '#C6FF3D', border: 'rgba(255,255,255,0.15)' };
+    const catMap = containerId === 'fl' ? FC : PC;
+    const catName = catMap[item.c] || 'Curated';
+
+    return `
+      <article class="card r card-dir" style="--cc:${vis.color};animation-delay:${(idx % 6) * 50}ms">
+        <div class="card-dir-banner" style="background:${vis.grad};border-bottom:1px solid ${vis.border};">
+          <div class="dir-banner-left">
+            <span class="dir-banner-icon">${vis.icon}</span>
+            <span class="dir-banner-label" style="color:${vis.color};">${vis.label}</span>
+          </div>
+          <span class="tag-cat" style="color:${vis.color};">${catName}</span>
+        </div>
+        <div class="card-dir-body">
+          <h3>${esc(item.n)}</h3>
+          <p class="dir-loc"><span>📍</span> ${esc(item.a)}</p>
+          <p class="dir-desc">${esc(item.d)}</p>
+          <div class="bot" style="margin-top:auto;padding-top:12px;">
+            <span class="pr" style="color:#FFF;">Nagpur Curated</span>
+            <a class="map-link-btn" href="${maps(item.n + ' ' + item.a)}" target="_blank" rel="noopener">
+              <span>View on Maps</span> ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
 
   observeCards();
 }
