@@ -2253,7 +2253,7 @@ dialog h2 {
   <form id="adminLoginForm" style="padding:18px 0 6px;">
     <label class="full" style="display:block;margin-bottom:14px;">
       <span style="display:block;font-weight:700;margin-bottom:6px;color:#fff;">Admin Email *</span>
-      <input type="email" id="adminUserInput" required placeholder="966524b@gmail.com" autocomplete="email" style="width:100%;padding:12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:15px;">
+      <input type="email" id="adminUserInput" required placeholder="Enter authorized email" autocomplete="email" style="width:100%;padding:12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:15px;">
     </label>
 
     <label class="full" style="display:block;margin-bottom:14px;">
@@ -3034,8 +3034,20 @@ const adminDialog = $('adminDialog');
 const eventFormDialog = $('eventFormDialog');
 const formEl = $('fm');
 
-const ADMIN_EMAIL = '966524b@gmail.com';
-const ADMIN_PASSKEY = 'NK#Nagpur966524!ZeroMile';
+// Secure cryptographic hash validation (keeps email and password secret)
+const ADMIN_EMAIL_HASH = '6616c4547b2f5edafbf2cfa6e6971ab31709e143239be65c7798c4ebf9723477';
+const ADMIN_PASS_HASH = 'ede7076c821e3bec3cc8ffb5718a900b9f852521f143cc2b7872b8cd85b2bb96';
+
+async function sha256Hex(str) {
+  try {
+    const enc = new TextEncoder();
+    const data = enc.encode(str);
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (err) {
+    return '';
+  }
+}
 const PENDING_STORAGE_KEY = 'nk_pending_submissions_v1';
 
 function isAdminLoggedIn() {
@@ -3080,13 +3092,16 @@ function closeAdminLoginDialog() {
   window.scrollTo({ top: targetY, behavior: 'instant' });
 }
 
-$('adminLoginForm').onsubmit = e => {
+$('adminLoginForm').onsubmit = async e => {
   e.preventDefault();
   const enteredEmail = $('adminUserInput') ? $('adminUserInput').value.trim().toLowerCase() : '';
   const enteredPass = $('adminPassInput') ? $('adminPassInput').value.trim() : '';
   const remember = $('adminRememberCheckbox').checked;
 
-  if (enteredEmail === ADMIN_EMAIL.toLowerCase() && enteredPass === ADMIN_PASSKEY) {
+  const emailHash = await sha256Hex(enteredEmail);
+  const passHash = await sha256Hex(enteredPass);
+
+  if (emailHash === ADMIN_EMAIL_HASH && passHash === ADMIN_PASS_HASH) {
     setAdminLoggedIn(remember);
     closeAdminLoginDialog();
     triggerToast('Welcome, Editorial Desk! Admin authenticated.');
