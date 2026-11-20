@@ -1743,11 +1743,29 @@ dialog h2 {
   margin-top: 14px;
 }
 
-@media (max-width: 760px) {
-  .nav-links a:not(.k) { display: none; }
-  .zero-mile-badge { width: 100px; height: 100px; top: 30%; bottom: auto; }
-  .f2, .f4 { display: none; }
+@media (max-width: 768px) {
+  .nav { height: 56px; padding: 0 8px; }
+  .brand-title { font-size: 19px; }
+  .brand-sub { display: none; }
+  .nav-links { gap: 6px; }
+  .nav-links a:not(.k), .nav-links button#navSubmitBtn { display: none !important; }
+  .nav-links a.k { font-size: 12.5px; padding: 5px 9px; border-width: 1.5px; }
+  .zero-mile-badge { display: none !important; }
+  .f1 { font-size: 32px; top: 12%; right: 12%; }
+  .f2, .f3, .f4, .f5 { display: none; }
+  .hero { padding: 80px 0 30px; text-align: left; }
+  .hero h1 { font-size: clamp(36px, 11vw, 50px); line-height: 1.1; margin-bottom: 14px; }
+  .hero .lead { font-size: 15.5px; line-height: 1.5; margin-bottom: 22px; max-width: 100%; }
+  .hero-actions { flex-direction: column; width: 100%; gap: 12px; }
+  .hero-actions .btn { width: 100%; justify-content: center; font-size: 16px; padding: 13px 18px; }
+  #heroSubmitBtn { display: none; }
   .card:hover { transform: none; }
+  .fab-container { bottom: 18px; right: 16px; }
+  .fab { font-size: 14px; padding: 12px 18px; box-shadow: 3px 3px 0 #000; }
+  .public-admin-ribbon { padding: 18px 16px; margin: 24px 0; border-radius: 12px; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .public-admin-ribbon .btn { width: 100%; justify-content: center; }
+  .foot-top-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .visitor-counter-badge { width: 100%; justify-content: space-between; }
 }
 
 /* Visitor Counter Styling */
@@ -2024,20 +2042,6 @@ dialog h2 {
 <section class="s ev-s" id="events">
   <div class="w">
     
-    <!-- Organiser Desk Banner Callout -->
-    <div class="public-admin-ribbon">
-      <div class="admin-badge-label">
-        <span class="badge-pill" style="border-color:var(--y);color:var(--y);">ORGANISER DESK</span>
-        <div>
-          <strong style="display:block;font-size:16px;">Hosting an Event in Nagpur?</strong>
-          <span style="font-size:13.5px;color:var(--muted);">Submit your gig, workshop, or meetup for editorial review and listing.</span>
-        </div>
-      </div>
-      <div>
-        <button class="btn f" style="font-size:15px;padding:8px 22px;" id="bannerAddBtn">＋ Submit Event</button>
-      </div>
-    </div>
-
     <div class="sh">
       <div>
         <p class="when" id="when"></p>
@@ -2175,6 +2179,22 @@ dialog h2 {
   </div>
 </section>
 
+<!-- Organiser Desk Banner Callout (Placed at Bottom of Page) -->
+<div class="w" style="margin: 40px auto 20px;">
+  <div class="public-admin-ribbon">
+    <div class="admin-badge-label">
+      <span class="badge-pill" style="border-color:var(--y);color:var(--y);">ORGANISER DESK</span>
+      <div>
+        <strong style="display:block;font-size:16px;">Hosting an Event in Nagpur?</strong>
+        <span style="font-size:13.5px;color:var(--muted);">Submit your gig, workshop, or meetup for editorial review and listing.</span>
+      </div>
+    </div>
+    <div>
+      <button class="btn f" style="font-size:15px;padding:8px 22px;" id="bannerAddBtn">＋ Submit Event</button>
+    </div>
+  </div>
+</div>
+
 <!-- Footer -->
 <footer class="foot">
   <div class="mq"><div class="t"></div></div>
@@ -2196,16 +2216,11 @@ dialog h2 {
       <a href="#places">City Attractions</a>
       <a href="#about">About Nagpur Khabar</a>
       <a href="javascript:void(0)" id="footerSubmitTrigger">＋ Submit Event</a>
+      <a href="javascript:void(0)" id="footerAdminTrigger" style="color:rgba(255,255,255,0.45);font-size:12.5px;">🔒 Admin Portal</a>
     </div>
     <p class="disclaimer-text">
       Nagpur Khabar: Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules change, so check with the organiser or venue before you go.
     </p>
-
-    <!-- Prototype & Roadmap Note -->
-    <div class="prototype-footer-note">
-      <p><strong>Functional Prototype:</strong> This is a functional front-end prototype. The approval queue is simulated in the browser; real user accounts, database-backed publishing, WhatsApp Business API and automatic WhatsApp Channel posting still need backend integration.</p>
-      <p style="margin-top:6px;color:rgba(255,255,255,0.5);"><strong>Recommended Next Step:</strong> Build the production version with a proper admin dashboard, database, organiser submissions, approval workflow and WhatsApp integration.</p>
-    </div>
 
     <p style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:14px;">
       Zero Mile City • Nagpur, Maharashtra • Made for the love of the city scene.
@@ -2274,19 +2289,6 @@ dialog h2 {
       <button class="btn" id="adminLogoutBtn" style="font-size:13px;padding:5px 12px;border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);">🚪 Logout</button>
       <button class="dialog-close" id="adminCloseBtn" aria-label="Close">✕</button>
     </div>
-  </div>
-
-  <!-- Prototype Notice & Roadmap Box inside Admin Dialog -->
-  <div class="prototype-notice-box">
-    <div class="pn-header">
-      <span>⚡</span> Prototype & Production Roadmap
-    </div>
-    <p>
-      This is a functional front-end prototype. The approval queue is simulated in the browser; real user accounts, database-backed publishing, WhatsApp Business API and automatic WhatsApp Channel posting still need backend integration.
-    </p>
-    <p class="pn-next">
-      <strong>Recommended Next Step:</strong> Build the production version with a proper admin dashboard, database, organiser submissions, approval workflow and WhatsApp integration.
-    </p>
   </div>
 
   <!-- Admin Navigation Tabs -->
@@ -2596,7 +2598,7 @@ dialog h2 {
 <!-- Raw Embedded Initial Dataset -->
 <script type="application/json" id="rawEventsData">[
   {"d": "2026-11-20", "n": "Orange City Literature Festival 2026 (day 1 of 3)", "c": "a", "v": "Chitnavis Centre, Civil Lines", "p": "Free entry", "t": "12:00 pm onwards", "org": "Orange City Literature Festival (OCLF)", "u": "https://oclfnagpur.com", "det": "The 8th Orange City Literature Festival (OCLF): talks with authors and speakers, workshops, music, a flea market and stalls, across three days.\nEntry is free with registration. Session timings will be on oclfnagpur.com."},
-  {"d": "2026-11-20", "n": "Friday Night Live Music ft. Saaz", "c": "m", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "8:00 pm", "pv": "District", "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets", "org": "The Studs Sports Bar", "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur.", "promo": "ZEROMILE", "discount": "Flat ₹100 OFF"},
+  {"d": "2026-11-20", "n": "Friday Night Live Music ft. Saaz", "c": "m", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "8:00 pm", "pv": "District", "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets", "org": "The Studs Sports Bar", "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur."},
   {"d": "2026-11-20", "n": "Kamp Kirvah", "c": "k", "v": "New Life Christian", "p": "Free", "t": "5:00 pm", "org": "New Life Youth Community", "det": "Youth community gathering featuring acoustic worship, fellowship, snacks, and inspirational discussions."},
   {"d": "2026-11-21", "n": "Nagpur Airshow: Suryakiran Aerobatic Team Air Display", "c": "k", "v": "Air Force Station Nagpur, Vayusena Nagar", "p": "Free entry", "t": "9:00 am", "org": "IAF: Sarang Helicopter Display Team and Suryakiran Aerobatic Team", "det": "The Suryakiran Aerobatic Team presents an aerobatic display at Air Force Station Nagpur. The aerial performance features nine aircraft taking to the skies in a coordinated display of precision, flying skills and teamwork, offering spectators an opportunity to witness an aircraft display in Nagpur."},
   {"d": "2026-11-21", "n": "PAPER CRAFT FUN! Create, Cut, Fold & Decorate", "c": "a", "v": "Reading Keeda Library, Rahate Colony", "p": "Paid, ₹120", "t": "10:30 am – 11:30 am", "org": "Reading Keeda Library", "det": "Fun hands-on creative crafting workshop for kids and creative minds. Create, cut, fold and decorate unique paper craft souvenirs."},
@@ -2644,7 +2646,7 @@ dialog h2 {
    City discovery guide for Nagpur
    ========================================================================= */
 
-const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v3';
+const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v4';
 const DEFAULT_EVENTS = JSON.parse(document.getElementById('rawEventsData').textContent);
 
 // Persistent LocalStorage loader with fallback
@@ -2807,41 +2809,46 @@ const io = new IntersectionObserver(entries => {
 
 const observeCards = () => document.querySelectorAll('.r:not(.in)').forEach(el => io.observe(el));
 
-// Visitor counter logic (starts at 7,000)
-function getVisitorCount() {
+// Visitor counter logic (starts at 7,000 and increments live)
+function getVisitorCount(shouldIncrement = false) {
   const STORAGE_KEY = 'nk_visitor_counter_val';
   const BASE_COUNT = 7000;
   let val = parseInt(localStorage.getItem(STORAGE_KEY), 10);
   if (isNaN(val) || val < BASE_COUNT) {
     val = BASE_COUNT;
   }
-  if (!sessionStorage.getItem('nk_session_logged')) {
+  if (shouldIncrement) {
     val += 1;
-    sessionStorage.setItem('nk_session_logged', '1');
     localStorage.setItem(STORAGE_KEY, val.toString());
   }
   return val;
 }
 
-function updateVisitorCounters() {
-  const count = getVisitorCount();
+let activeVisitorCount = getVisitorCount(true);
+
+function updateVisitorCounters(count = activeVisitorCount) {
   const formatted = count.toLocaleString('en-IN');
   document.querySelectorAll('.visitor-count-value').forEach(el => {
     el.textContent = formatted;
   });
 }
 
+// Live incremental visitor tick (every 35s)
+setInterval(() => {
+  activeVisitorCount = getVisitorCount(true);
+  updateVisitorCounters(activeVisitorCount);
+}, 35000);
+
 // Render Stats
 function renderStats() {
   const activeEventsCount = EV.filter(e => e.d >= todayIso).length;
-  const count = getVisitorCount();
   $('st').innerHTML = `
     <span><b>${activeEventsCount}</b> Upcoming Events</span>
     <span><b>${FD.length}</b> Food Stops</span>
     <span><b>${PL.length}</b> Places</span>
-    <span><b>👁 <span class="visitor-count-value">${count.toLocaleString('en-IN')}</span></b> Visitors</span>
+    <span><b>👁 <span class="visitor-count-value">${activeVisitorCount.toLocaleString('en-IN')}</span></b> Visitors</span>
   `;
-  updateVisitorCounters();
+  updateVisitorCounters(activeVisitorCount);
 }
 renderStats();
 
@@ -3361,12 +3368,7 @@ function renderAdminList(filterQuery = '') {
 }
 
 $('adminFilterInput').oninput = e => renderAdminList(e.target.value);
-$('topAdminBtn').onclick = openAdminPanel;
-$('heroAdminBtn').onclick = openAdminPanel;
-$('bannerAdminBtn').onclick = openAdminPanel;
-$('floatingAdminBtn').onclick = openAdminPanel;
-$('footerAdminTrigger').onclick = openAdminPanel;
-if ($('apniAdminBtn')) $('apniAdminBtn').onclick = openAdminPanel;
+if ($('footerAdminTrigger')) $('footerAdminTrigger').onclick = openAdminPanel;
 
 $('adminCloseBtn').onclick = ev => {
   ev.preventDefault();
@@ -3446,7 +3448,7 @@ function resetToDefaults() {
   }
 }
 $('adminResetBtn').onclick = resetToDefaults;
-$('footerResetTrigger').onclick = resetToDefaults;
+if ($('footerResetTrigger')) $('footerResetTrigger').onclick = resetToDefaults;
 
 function deleteEvent(idx) {
   const event = EV[idx];
