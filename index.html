@@ -1510,179 +1510,6 @@ h2 em {
   color: var(--k);
 }
 
-/* =========================================================================
-   ORGANISER WHATSAPP SUBMISSION CARD (Exact Match to User's Graphic)
-   ========================================================================= */
-.wa-organiser-card {
-  background: #E8590C;
-  color: #FFFFFF;
-  border: 3.5px solid var(--k);
-  border-radius: 32px;
-  padding: clamp(28px, 5vw, 44px);
-  box-shadow: 8px 8px 0 var(--k);
-  position: relative;
-  overflow: hidden;
-}
-.wa-org-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.wa-arch-logo {
-  display: inline-block;
-  background: #0D3E24;
-  color: #FFFFFF;
-  font: 800 13px/1.2 'Baloo 2', sans-serif;
-  padding: 8px 14px;
-  border-radius: 18px 18px 8px 8px;
-  border: 2px solid #000;
-  text-align: center;
-}
-.wa-arch-logo small {
-  font-size: 11px;
-  font-weight: 700;
-  color: #86EFAC;
-}
-.wa-org-tag {
-  background: #0D3E24;
-  color: #FFFFFF;
-  border: 2px solid #000;
-  border-radius: 99px;
-  padding: 6px 16px;
-  font: 800 12px 'Space Grotesk', sans-serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.wa-org-title {
-  font-family: 'Baloo 2', Hind, serif;
-  font-weight: 800;
-  font-size: clamp(36px, 5.5vw, 64px);
-  line-height: 1.05;
-  color: #0D3E24;
-  margin-bottom: 24px;
-  letter-spacing: -0.02em;
-}
-.wa-org-title span {
-  font-style: italic;
-  font-family: Georgia, serif;
-  font-weight: 900;
-  color: #0D3E24;
-}
-.wa-steps-card {
-  background: #FFFBF0;
-  color: #0D3E24;
-  border: 3px solid #0D3E24;
-  border-radius: 24px;
-  padding: clamp(20px, 3.5vw, 32px);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  box-shadow: 5px 5px 0 rgba(0,0,0,0.25);
-  margin-bottom: 24px;
-}
-.wa-step-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-.wa-step-num {
-  width: 38px;
-  height: 38px;
-  background: #0D3E24;
-  color: #FFFFFF;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font: 800 18px 'Space Grotesk', sans-serif;
-  flex-shrink: 0;
-}
-.wa-step-num.wa-step-check {
-  background: #059669;
-  font-size: 20px;
-}
-.wa-step-item strong {
-  display: block;
-  font-size: clamp(17px, 2vw, 21px);
-  font-weight: 800;
-  line-height: 1.25;
-  color: #0D3E24;
-}
-.wa-step-item p {
-  font-size: 14.5px;
-  color: #2E5C41;
-  margin: 3px 0 0;
-  line-height: 1.4;
-}
-.wa-phone-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #0D3E24;
-  font: 800 clamp(20px, 2.5vw, 28px) 'Space Grotesk', monospace;
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  margin-top: 4px;
-  transition: transform 0.2s;
-}
-.wa-phone-pill:hover {
-  transform: translateX(4px);
-  color: #059669;
-}
-.wa-sub-perks {
-  font-weight: 700;
-  font-size: 13.5px !important;
-  color: #059669 !important;
-}
-.wa-org-bottom-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.wa-org-footer-note {
-  font-size: 15px;
-  font-weight: 700;
-  color: #FFFBF0;
-  margin: 0;
-}
-.wa-direct-btn {
-  background: #25D366;
-  color: #072911;
-  border: 2px solid #000;
-  font-weight: 800;
-  padding: 10px 22px;
-  font-size: 16px;
-  box-shadow: 3px 3px 0 #000;
-  text-decoration: none;
-  border-radius: 99px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.wa-direct-btn:hover {
-  background: #3ee87e;
-  transform: scale(1.05);
-}
-.wa-form-btn {
-  background: #FFFBF0;
-  color: #0D3E24;
-  border: 2px solid #000;
-  font-weight: 800;
-  padding: 10px 20px;
-  font-size: 15px;
-  box-shadow: 3px 3px 0 #000;
-  border-radius: 99px;
-  cursor: pointer;
-}
-.wa-form-btn:hover {
-  background: #FFFFFF;
-  transform: scale(1.05);
-}
-
 /* Floating Action Buttons */
 .fab-container {
   position: fixed;
@@ -2917,56 +2744,18 @@ dialog h2 {
   </div>
 </section>
 
-<!-- Dedicated Event Organisers Card (Exact Match to User's WhatsApp Workflow Card) -->
-<div class="w" style="margin: 44px auto 30px;">
-  <div class="wa-organiser-card">
-    <div class="wa-org-header">
-      <div class="wa-org-brand">
-        <span class="wa-arch-logo">नागपूर Khabar<br><small>0 km</small></span>
-      </div>
-      <span class="wa-org-tag">FOR EVENT ORGANISERS</span>
-    </div>
-
-    <h2 class="wa-org-title">Got an event?<br><span>Just forward it on WA.</span></h2>
-
-    <div class="wa-steps-card">
-      <div class="wa-step-item">
-        <div class="wa-step-num">1</div>
-        <div>
-          <strong>Forward your event message + poster</strong>
-          <p>The same one you already share in WhatsApp groups & broadcast lists</p>
-        </div>
-      </div>
-
-      <div class="wa-step-item">
-        <div class="wa-step-num">2</div>
-        <div>
-          <strong>to our Official WhatsApp</strong>
-          <a class="wa-phone-pill" href="https://wa.me/919420519047?text=Hi%20Nagpur%20Khabar%2C%20here%20is%20our%20event%20details%20and%20poster%3A" target="_blank" rel="noopener">
-            <span>💬</span> +91 9420519047
-          </a>
-        </div>
-      </div>
-
-      <div class="wa-step-item">
-        <div class="wa-step-num wa-step-check">✓</div>
-        <div>
-          <strong>It goes live on nagpurkhabar.in</strong>
-          <p class="wa-sub-perks">Free • No forms • No sign up • Verified within hours</p>
-        </div>
+<!-- Organiser Desk Banner Callout (Placed at Bottom of Page) -->
+<div class="w" style="margin: 40px auto 20px;">
+  <div class="public-admin-ribbon">
+    <div class="admin-badge-label">
+      <span class="badge-pill" style="border-color:var(--v);color:var(--v);">ORGANISER DESK</span>
+      <div>
+        <strong style="display:block;font-size:16px;">Hosting an Event in Nagpur?</strong>
+        <span style="font-size:13.5px;color:var(--muted);">Submit your gig, workshop, or meetup for editorial review and listing.</span>
       </div>
     </div>
-
-    <div class="wa-org-bottom-row">
-      <p class="wa-org-footer-note">Spotted an event that's not on the calendar? Forward that too.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a class="btn wa-direct-btn" href="https://wa.me/919420519047?text=Hi%20Nagpur%20Khabar%2C%20here%20is%20our%20event%20details%20and%20poster%3A" target="_blank" rel="noopener">
-          💬 Forward on WhatsApp
-        </a>
-        <button class="btn wa-form-btn" id="bannerAddBtn">
-          📝 Or Fill Event Form
-        </button>
-      </div>
+    <div>
+      <button class="btn f" style="font-size:15px;padding:8px 22px;" id="bannerAddBtn">＋ Submit Event</button>
     </div>
   </div>
 </div>
