@@ -4055,16 +4055,24 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
 }
 
 function createEventShareText(e) {
-  return [
-    `🔥 *${e.n}*`,
+  const lines = [
+    `⚡ *${e.n}*`,
     `📅 ${fullDateStr(e.d)} (${e.t || 'Time TBA'})`,
     `📍 ${e.v}`,
-    `🎟 ${e.p || 'Free Entry'}`,
-    e.u ? `🔗 Tickets: ${e.u}` : '',
-    '',
-    `🌆 Discovered on *Nagpur Khabar*`,
-    `City ka scene, sabse pehle! Check it out: ${window.location.href}`
-  ].filter(Boolean).join('\n');
+    `🎟 ${e.p || 'Free Entry'}`
+  ];
+  if (e.u) lines.push(`🔗 Passes / Tickets: ${e.u}`);
+  if (e.promo) lines.push(`🏷 Promo Code: ${e.promo} (${e.discount || 'Special Offer'})`);
+  if (e.det) lines.push(`📝 ${e.det.split('\n')[0].slice(0, 140)}`);
+
+  lines.push('');
+  lines.push('━━━━━━━━━━━━━━━━━━━━━');
+  lines.push('🌐 *Nagpur Khabar* — City ka scene, sabse pehle.');
+  lines.push('Independent city discovery guide for Zero Mile Nagpur.');
+  lines.push('Discover more events, cafes & food trails in Nagpur:');
+  lines.push('👉 https://nagpurkhabar.in');
+
+  return lines.filter(Boolean).join('\n');
 }
 
 function closeShareDialog() {
@@ -4518,17 +4526,43 @@ $('el').addEventListener('click', e => {
   }
 });
 
-// Hero Section Share
-$('heroShareBtn').onclick = () => {
-  const sampleEvent = EV[0] || {
-    n: "Discover Nagpur's Offline Scene",
-    d: todayIso,
-    v: "Across Nagpur",
-    t: "All Day",
-    c: "m",
-    p: "Free & Ticketed"
-  };
-  triggerShareFlow(sampleEvent);
+// Hero Section Share: "Send to Group Chat"
+function getSiteShareMessage() {
+  const activeEventsCount = EV.filter(e => e.d >= todayIso).length;
+  return [
+    '🍊 *NAGPUR KHABAR • ZERO MILE SCENE*',
+    '',
+    'Check out Nagpur\'s city discovery guide for upcoming gigs, food trails & places:',
+    `⚡ *${activeEventsCount} Live Events & Gigs* (Standup comedy, live music, literature fests, airshows, art workshops)`,
+    `🍜 *${FD.length} Curated Food Spots* (Tarri Poha, specialty coffee roasters, midnight chai, authentic Saoji)`,
+    `🧭 *${PL.length} City Hangouts & Attractions* (Heritage monuments, lakefront walks & nature spots)`,
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━',
+    '🌐 *Nagpur Khabar* — City ka scene, sabse pehle.',
+    'Independent city discovery calendar & local guide for Zero Mile Nagpur.',
+    'Explore the full calendar, cafe guides & passes:',
+    '👉 https://nagpurkhabar.in'
+  ].join('\n');
+}
+
+$('heroShareBtn').onclick = async () => {
+  const shareText = getSiteShareMessage();
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Nagpur Khabar • City ka scene, sabse pehle',
+        text: shareText,
+        url: 'https://nagpurkhabar.in'
+      });
+      triggerToast('Shared with group chat!');
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+    }
+  }
+  const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(shareText);
+  window.open(waUrl, '_blank');
+  triggerToast('Opening WhatsApp to share with group chat!');
 };
 
 /* =========================================================================
