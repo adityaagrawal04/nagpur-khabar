@@ -17,7 +17,8 @@ from datetime import datetime, timedelta
 PORT = int(os.environ.get("PORT", 8100))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "nagpur_khabar.db")
-ADMIN_SECRET = os.environ.get("ADMIN_PASSKEY", "nagpur2026")
+ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "966524b@gmail.com")
+ADMIN_SECRET = os.environ.get("ADMIN_PASSKEY", "NK#Nagpur966524!ZeroMile")
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
@@ -230,8 +231,9 @@ class NagpurKhabarHandler(http.server.SimpleHTTPRequestHandler):
 
         # API: Admin Login
         if path == "/api/admin/login":
-            passkey = payload.get("passkey", "").strip()
-            if passkey == ADMIN_SECRET:
+            email = payload.get("email", payload.get("user", "")).strip().lower()
+            passkey = payload.get("passkey", payload.get("password", "")).strip()
+            if (not email or email == ADMIN_EMAIL.lower()) and passkey == ADMIN_SECRET:
                 token = secrets.token_hex(24)
                 expires = (datetime.now() + timedelta(days=14)).isoformat()
                 conn = get_db()
