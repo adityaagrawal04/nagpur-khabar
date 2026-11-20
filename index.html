@@ -824,307 +824,251 @@ h2 em {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.card {
-  background: linear-gradient(180deg, #1A162B 0%, #110E1D 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-top: 3.5px solid var(--cc, #FF6B1A);
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  position: relative;
-  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-  overflow: hidden;
-}
-.card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 20px 45px -6px rgba(0, 0, 0, 0.8), 0 0 24px -4px var(--cc, rgba(255, 107, 43, 0.3));
-}
+  @property --a {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+  @keyframes borderRotate {
+    to { --a: 360deg; }
+  }
 
-/* Directory Cards (Food & Places) - Classy Gen-Z Elevated Look */
-.card-dir {
-  padding: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-.card-dir-banner {
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.dir-banner-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.dir-banner-icon {
-  font-size: 19px;
-}
-.dir-banner-label {
-  font-family: 'Baloo 2', sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-.card-dir-body {
-  padding: 18px 20px 18px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.card-dir-body h3 {
-  color: #FFFFFF;
-  font-size: 20px;
-  line-height: 1.25;
-  font-weight: 800;
-  margin: 0 0 6px;
-}
-.dir-loc {
-  color: #A5A1B8;
-  font-size: 13.5px;
-  font-weight: 600;
-  margin: 0 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.dir-desc {
-  color: #D1CDDF;
-  font-size: 14px;
-  line-height: 1.45;
-  margin: 0 0 16px;
-}
-.tag-cat {
-  font-family: 'Baloo 2', sans-serif;
-  font-weight: 800;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.map-link-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  padding: 6px 14px;
-  border-radius: 99px;
-  font-family: 'Baloo 2', sans-serif;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-.map-link-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: translateY(-1px);
-}
+  .card {
+    background: var(--cc, #FF6B1A);
+    color: var(--k);
+    border: 3px solid var(--k);
+    border-radius: 26px;
+    padding: 20px;
+    box-shadow: 6px 6px 0 var(--sh, #ffffff);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.25s;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 28px;
+    padding: 3px;
+    background: conic-gradient(from var(--a), var(--k), var(--w), var(--l), var(--p), var(--k) 80%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderRotate 4s linear infinite;
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translate(-4px, -6px) rotate(var(--t, 0deg)) scale(1.02);
+    box-shadow: 10px 12px 0 var(--sh, #ffffff);
+  }
+  .card:hover::before {
+    animation-duration: 1.2s;
+  }
 
-.card-poster-thumb {
-  width: 100%;
-  height: 180px;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 8px;
-  background: #0D0B14;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.card-poster-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
-}
-.card:hover .card-poster-thumb img {
-  transform: scale(1.05);
-}
+  .card-poster-thumb {
+    width: 100%;
+    height: 180px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 6px;
+    background: var(--k);
+    border: 2px solid var(--k);
+  }
+  .card-poster-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .card:hover .card-poster-thumb img {
+    transform: scale(1.05);
+  }
+  
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .dt {
+    background: var(--k);
+    color: var(--w);
+    border-radius: 16px;
+    padding: 5px 14px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.1;
+    font-weight: 700;
+    transform: rotate(-3deg);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+  }
+  .dt b {
+    display: block;
+    font-size: 28px;
+    color: var(--cc);
+    line-height: 1;
+  }
+  .tag {
+    border: 2px solid var(--k);
+    background: rgba(255,255,255,0.45);
+    color: var(--k);
+    border-radius: 99px;
+    padding: 3px 12px;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .card h3 {
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-top: 4px;
+    color: var(--k);
+  }
+  .card p {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--k);
+  }
+  .meta-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+    font-weight: 600;
+    color: var(--k);
+    font-size: 14px;
+  }
+  .meta-info span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .bot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  .pr {
+    background: var(--k);
+    color: var(--w);
+    border-radius: 99px;
+    padding: 4px 14px;
+    font: 700 13.5px 'Baloo 2';
+  }
+  .card a.map-link {
+    color: var(--k);
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    font-size: 14px;
+  }
 
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-.dt {
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--w);
-  border-radius: 12px;
-  padding: 5px 14px;
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.1;
-  font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-.dt b {
-  display: block;
-  font-size: 24px;
-  color: #FFFFFF;
-  line-height: 1;
-}
-.tag {
-  border: 1px solid var(--cc);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--cc);
-  border-radius: 99px;
-  padding: 4px 12px;
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: 0.3px;
-}
-.card h3 {
-  color: #FFFFFF;
-  font-size: 21px;
-  line-height: 1.25;
-  font-weight: 800;
-  margin-top: 4px;
-}
-.card p {
-  font-size: 14.5px;
-  line-height: 1.4;
-  color: #C2BFD1;
-}
-.meta-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 4px;
-  font-weight: 500;
-  color: #A5A1B8;
-  font-size: 14px;
-}
-.meta-info span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.bot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 10px;
-}
-.pr {
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 99px;
-  padding: 4px 14px;
-  font: 700 12.5px 'Baloo 2';
-}
-.card a.map-link {
-  color: #A5A1B8;
-  font-size: 13px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: color 0.2s ease;
-}
-.card a.map-link:hover {
-  color: var(--l);
-}
-
-.btn-event-detail {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.07);
-  color: #EDE8F5;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 99px;
-  padding: 8px 14px;
-  font-family: 'Baloo 2', sans-serif;
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-  margin-top: 8px;
-}
-.btn-event-detail:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #FFFFFF;
-  transform: translateY(-1px);
-}
-
-.card .tk {
-  display: block;
-  text-align: center;
-  background: linear-gradient(135deg, #FF6B1A, #FF3D8B);
-  color: #FFFFFF;
-  border-radius: 99px;
-  padding: 9px 18px;
-  text-decoration: none;
-  font: 800 15px 'Baloo 2';
-  margin-top: 6px;
-  transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
-  border: none;
-  box-shadow: 0 4px 16px rgba(255, 61, 139, 0.35);
-}
-.card .tk:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(255, 61, 139, 0.5);
-  filter: brightness(1.08);
-}
-.card .tk.ghost {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  box-shadow: none;
-}
-.card .tk.ghost:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.32);
-}
-
-/* Enhanced Share Action Bar on each Card */
-.sr {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.sb {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: #E2DFEC;
-  border-radius: 99px;
-  padding: 6px 12px;
-  font: 700 13px 'Baloo 2';
-  cursor: pointer;
-  text-decoration: none;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-}
-.sb:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFF;
-}
+  .btn-event-detail {
+    width: 100%;
+    background: var(--k);
+    color: var(--w);
+    border: 2px solid var(--k);
+    border-radius: 99px;
+    padding: 8px 16px;
+    font: 700 15px 'Baloo 2';
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  }
+  .btn-event-detail:hover {
+    transform: translateY(-2px);
+    background: #252033;
+    color: var(--w);
+  }
+  
+  .card .tk {
+    display: block;
+    text-align: center;
+    background: var(--k);
+    color: var(--w);
+    border: 2px solid var(--k);
+    border-radius: 99px;
+    padding: 8px 16px;
+    text-decoration: none;
+    font: 700 16px 'Baloo 2';
+    margin-top: 6px;
+    transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+  }
+  .card .tk:hover {
+    transform: translateY(-2px);
+    background: #252033;
+    color: var(--w);
+  }
+  .card .tk.ghost {
+    background: transparent;
+    border: 2px solid var(--k);
+    color: var(--k);
+    box-shadow: none;
+  }
+  .card .tk.ghost:hover {
+    background: rgba(0,0,0,0.1);
+  }
+  
+  /* Enhanced Share Action Bar on each Card */
+  .sr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 2px dashed rgba(13, 11, 20, 0.35);
+  }
+  .sb {
+    border: 2px solid var(--k);
+    background: #ffffffdd;
+    color: var(--k);
+    border-radius: 99px;
+    padding: 6px 10px;
+    font: 700 14px 'Baloo 2';
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+  }
+  .sb:hover {
+    transform: translateY(-2px);
+    box-shadow: 2px 2px 0 var(--k);
+  }
+  .sb.wa-btn {
+    background: #25D366;
+    color: #0b3416;
+    border-color: #0b3416;
+  }
+  .sb.wa-btn:hover {
+    background: #39e378;
+  }
+  .sb.ig-btn {
+    background: #FF3D8B;
+    color: #fff;
+    border-color: #560424;
+  }
+  .sb.ig-btn:hover {
+    background: #ff5c9e;
+  }
 .sb.wa-btn {
   background: rgba(37, 211, 102, 0.12);
   color: #25D366;
@@ -3225,40 +3169,26 @@ const PC = {
 };
 
 const CC = {
-  // Events
-  m: '#FF4D94', // Electric Pink (Music)
-  c: '#FFC043', // Warm Amber (Comedy)
-  a: '#A78BFA', // Soft Lavender (Arts & Books)
-  k: '#FF7034', // Radiant Coral (Community)
-  s: '#38BDF8', // Vivid Sky (Sports)
-  e: '#34D399', // Mint Emerald (Expos & Fairs)
-  f: '#FB7185', // Rose Festive (Family)
+  // Events (Vibrant Neo-Pop Palette as loved in screenshot)
+  m: '#FF3D8B', // Hot Pink (Music)
+  c: '#C6FF3D', // Electric Lime (Comedy)
+  a: '#B9A6FF', // Soft Lavender (Arts & Books - exact match to user's screenshot)
+  k: '#FF6B1A', // Radiant Sun Orange (Community)
+  s: '#5CE1FF', // Electric Sky Blue (Sports)
+  e: '#FFD23F', // Golden Yellow (Expos & Fairs)
+  f: '#FF3D8B', // Festive Pink (Family)
   // Places
-  h: '#FBBF24', // Golden Sandstone (Heritage)
-  t: '#FB923C', // Sacred Amber (Temples & Stupas)
-  w: '#4ADE80', // Forest Green (Wildlife & Zoo)
-  p: '#06B6D4', // Lakeside Cyan (Lakes & Nature)
-  m: '#A855F7', // Deep Violet (Science & Malls)
+  h: '#FFD23F', // Golden Sandstone (Heritage)
+  t: '#FF6B1A', // Sacred Saffron (Temples)
+  w: '#C6FF3D', // Tadoba Forest Lime (Wildlife)
+  p: '#5CE1FF', // Futala Lakeside Cyan (Lakes)
+  m: '#B9A6FF', // Galactic Purple (Malls & Science)
   // Food
-  r: '#F43F5E', // Dining Coral (Restaurants)
-  b: '#FB923C', // Street Orange (Street Food)
-  s: '#EAB308', // Citrus Saffron (Sweets & Mithai)
-  l: '#84CC16'  // Spiced Vidarbha Lime (Local Saoji & Poha)
-};
-
-const DIR_VISUALS = {
-  // Food
-  c: { icon: '☕', label: 'Artisan Cafe', grad: 'linear-gradient(135deg, rgba(60, 36, 20, 0.7), rgba(24, 15, 10, 0.9))', color: '#F59E0B', border: 'rgba(245, 158, 11, 0.25)' },
-  r: { icon: '🍽️', label: 'Dining & Kitchen', grad: 'linear-gradient(135deg, rgba(64, 20, 35, 0.7), rgba(24, 10, 18, 0.9))', color: '#F43F5E', border: 'rgba(244, 63, 94, 0.25)' },
-  b: { icon: '🌶️', label: 'Street Legend', grad: 'linear-gradient(135deg, rgba(64, 32, 10, 0.7), rgba(26, 14, 8, 0.9))', color: '#FB923C', border: 'rgba(251, 146, 60, 0.25)' },
-  s: { icon: '🍬', label: 'Citrus & Mithai', grad: 'linear-gradient(135deg, rgba(60, 44, 10, 0.7), rgba(25, 18, 7, 0.9))', color: '#EAB308', border: 'rgba(234, 179, 8, 0.25)' },
-  l: { icon: '🥞', label: 'Saoji & Tarri Poha', grad: 'linear-gradient(135deg, rgba(40, 50, 14, 0.7), rgba(18, 22, 8, 0.9))', color: '#84CC16', border: 'rgba(132, 204, 22, 0.25)' },
-  // Places
-  h: { icon: '🏛️', label: 'Historic Landmark', grad: 'linear-gradient(135deg, rgba(56, 42, 16, 0.7), rgba(24, 18, 8, 0.9))', color: '#FBBF24', border: 'rgba(251, 191, 36, 0.25)' },
-  t: { icon: '🛕', label: 'Sacred Heritage', grad: 'linear-gradient(135deg, rgba(60, 32, 14, 0.7), rgba(25, 14, 8, 0.9))', color: '#FB923C', border: 'rgba(251, 146, 60, 0.25)' },
-  w: { icon: '🐅', label: 'Wildlife & Safari', grad: 'linear-gradient(135deg, rgba(16, 50, 32, 0.7), rgba(8, 24, 16, 0.9))', color: '#4ADE80', border: 'rgba(74, 222, 128, 0.25)' },
-  p: { icon: '🌳', label: 'Scenic Waterfront', grad: 'linear-gradient(135deg, rgba(14, 44, 56, 0.7), rgba(8, 22, 28, 0.9))', color: '#06B6D4', border: 'rgba(6, 182, 212, 0.25)' },
-  m: { icon: '🎡', label: 'Cinema & Social Hub', grad: 'linear-gradient(135deg, rgba(42, 22, 60, 0.7), rgba(20, 11, 30, 0.9))', color: '#A855F7', border: 'rgba(168, 85, 247, 0.25)' }
+  c: '#FFD23F', // Sunlit Latte Yellow (Cafes)
+  r: '#FF6B1A', // Bold Flame (Restaurants)
+  b: '#C6FF3D', // Zesty Street Lime (Street Food)
+  s: '#FF3D8B', // Mithai Pink (Sweets & Mithai)
+  l: '#B9A6FF'  // Vidarbha Purple (Local Saoji & Poha)
 };
 
 const $ = id => document.getElementById(id);
@@ -3425,13 +3355,13 @@ function renderEvents() {
   $('el').innerHTML = filtered.map((e, idx) => {
     const p = parseDate(e.d);
     const catName = (EC[e.c] || 'Event').split(' ').slice(1).join(' ');
-    const catColor = CC[e.c] || '#FF7034';
+    const catColor = CC[e.c] || '#B9A6FF';
     const ticketButton = e.u
       ? `<a class="tk" href="${e.u}" target="_blank" rel="noopener">Book on ${e.pv || 'Official Site'} ↗</a>`
       : `<a class="tk ghost" href="https://www.google.com/search?q=${encodeURIComponent(e.n + ' Nagpur tickets')}" target="_blank" rel="noopener">Find Info & Tickets ↗</a>`;
 
     return `
-      <article class="card r card-event" data-event-idx="${EV.indexOf(e)}" style="--cc:${catColor};animation-delay:${(idx % 6) * 50}ms;">
+      <article class="card r" data-event-idx="${EV.indexOf(e)}" style="--cc:${catColor};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 50}ms;cursor:pointer;">
         ${e.poster ? `
           <div class="card-poster-thumb">
             <img src="${esc(e.poster)}" alt="${esc(e.n)}" loading="lazy" onerror="this.onerror=null;this.parentElement.style.display='none';">
@@ -3439,7 +3369,7 @@ function renderEvents() {
         ` : ''}
         <div class="top">
           <span class="dt"><b>${p.day}</b>${p.mon}</span>
-          <span class="tag" style="border-color:${catColor};color:${catColor};background:rgba(255,255,255,0.06);">${catName}</span>
+          <span class="tag">${catName}</span>
         </div>
         <h3 style="cursor:pointer;" data-open-detail="${EV.indexOf(e)}">${esc(e.n)}</h3>
         <div class="meta-info">
@@ -3447,17 +3377,17 @@ function renderEvents() {
           <span>🕖 ${esc(e.t || 'Time TBA')}</span>
         </div>
         ${e.promo ? `
-          <div class="card-promo-tag" style="background:rgba(255,210,63,0.1);border:1px dashed #FFD23F;color:#FFD23F;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px;">
-            <span>🏷 Code: <b style="color:#fff;letter-spacing:0.5px;">${esc(e.promo)}</b></span>
-            <span style="color:#C6FF3D;font-size:11.5px;">${esc(e.discount || 'Special Offer')}</span>
+          <div class="card-promo-tag" style="background:rgba(13,11,20,0.12);border:2px dashed var(--k);color:var(--k);padding:6px 10px;border-radius:10px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;margin:6px 0;">
+            <span>🏷 Code: <b style="letter-spacing:0.5px;">${esc(e.promo)}</b></span>
+            <span style="font-size:12px;">${esc(e.discount || 'Special Offer')}</span>
           </div>
         ` : ''}
         <button type="button" class="btn-event-detail" data-open-detail="${EV.indexOf(e)}">
-          ℹ️ View Details
+          ℹ️ Event Details
         </button>
         ${ticketButton}
         <div class="bot">
-          <span class="pr">${esc(e.p || 'Free Entry')}</span>
+          <span class="pr">${esc(e.p || 'Free entry')}</span>
           <a class="map-link" href="${maps(e.v)}" target="_blank" rel="noopener">Map Directions ↗</a>
         </div>
         <div class="sr">
@@ -3475,40 +3405,55 @@ function renderEvents() {
   observeCards();
 }
 
-// Render Food & Places Directory
+// Render Food & Places Directory with clean curation and zero clutter
+let foodShowAll = false, placeShowAll = false;
+
 function renderDirectory(containerId, data, categoryFilter) {
   const container = $(containerId);
+  const isFood = containerId === 'fl';
+  const isAll = !categoryFilter;
   const filtered = data.filter(item => !categoryFilter || item.c === categoryFilter);
+  const showAll = isFood ? foodShowAll : placeShowAll;
+  
+  // When 'All' is selected, show top 8 curated picks to keep it clean and un-cluttered
+  const displayItems = (isAll && !showAll) ? filtered.slice(0, 8) : filtered;
+  const catMap = isFood ? FC : PC;
 
-  container.innerHTML = filtered.map((item, idx) => {
-    const vis = DIR_VISUALS[item.c] || { icon: '📍', label: 'Nagpur Curated', grad: 'linear-gradient(135deg, rgba(40,30,60,0.7), rgba(18,14,28,0.9))', color: '#C6FF3D', border: 'rgba(255,255,255,0.15)' };
-    const catMap = containerId === 'fl' ? FC : PC;
+  const cardsHtml = displayItems.map((item, idx) => {
+    const cardColor = CC[item.c] || '#FFD23F';
     const catName = catMap[item.c] || 'Curated';
 
     return `
-      <article class="card r card-dir" style="--cc:${vis.color};animation-delay:${(idx % 6) * 50}ms">
-        <div class="card-dir-banner" style="background:${vis.grad};border-bottom:1px solid ${vis.border};">
-          <div class="dir-banner-left">
-            <span class="dir-banner-icon">${vis.icon}</span>
-            <span class="dir-banner-label" style="color:${vis.color};">${vis.label}</span>
-          </div>
-          <span class="tag-cat" style="color:${vis.color};">${catName}</span>
+      <article class="card r" style="--cc:${cardColor};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 50}ms">
+        <div class="top">
+          <span class="tag" style="background:rgba(255,255,255,0.55);">${catName}</span>
+          <span class="pr">Nagpur Curated</span>
         </div>
-        <div class="card-dir-body">
-          <h3>${esc(item.n)}</h3>
-          <p class="dir-loc"><span>📍</span> ${esc(item.a)}</p>
-          <p class="dir-desc">${esc(item.d)}</p>
-          <div class="bot" style="margin-top:auto;padding-top:12px;">
-            <span class="pr" style="color:#FFF;">Nagpur Curated</span>
-            <a class="map-link-btn" href="${maps(item.n + ' ' + item.a)}" target="_blank" rel="noopener">
-              <span>View on Maps</span> ↗
-            </a>
-          </div>
+        <h3 style="margin-top:8px;">${esc(item.n)}</h3>
+        <p style="font-weight:700;margin:4px 0 2px;">📍 ${esc(item.a)}</p>
+        <p style="color:var(--k);opacity:0.9;">${esc(item.d)}</p>
+        <div class="bot" style="margin-top:auto;padding-top:10px;">
+          <a class="tk" style="width:100%;margin:0;" href="${maps(item.n + ' ' + item.a)}" target="_blank" rel="noopener">
+            📍 View on Google Maps ↗
+          </a>
         </div>
       </article>
     `;
   }).join('');
 
+  // Expand / Show More toggle when on 'All'
+  let expandToggle = '';
+  if (isAll && filtered.length > 8) {
+    expandToggle = `
+      <div style="grid-column:1/-1;text-align:center;margin-top:20px;">
+        <button class="btn f" style="font-size:15px;padding:9px 24px;" onclick="${isFood ? 'foodShowAll=!foodShowAll;renderDirectory(\'fl\',FD,\'\')' : 'placeShowAll=!placeShowAll;renderDirectory(\'pl\',PL,\'\')'}">
+          ${showAll ? 'Show Fewer Highlights ↑' : `Show All ${filtered.length} Curated Spots (${filtered.length - 8} more) ↓`}
+        </button>
+      </div>
+    `;
+  }
+
+  container.innerHTML = cardsHtml + expandToggle;
   observeCards();
 }
 
