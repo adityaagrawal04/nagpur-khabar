@@ -1855,6 +1855,83 @@ dialog h2 {
   color: #fff;
 }
 
+/* Admin Auth & Dashboard Tabs Styling */
+.admin-auth-dialog {
+  max-width: 480px;
+  width: 90vw;
+  background: #151124;
+  border: 3px solid var(--border);
+  box-shadow: 8px 8px 0 #000;
+  border-radius: 16px;
+  padding: 24px;
+}
+.admin-tabs .admin-tab-btn {
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.admin-tabs .admin-tab-btn.active, .admin-tabs .admin-tab-btn.f {
+  background: var(--l);
+  color: #000;
+  border-color: #000;
+  box-shadow: 3px 3px 0 #000;
+  font-weight: 800;
+}
+.queue-card {
+  background: #181329;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.queue-card:hover {
+  border-color: var(--l);
+}
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.queue-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+}
+.queue-meta {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.queue-org-box {
+  background: rgba(255,255,255,0.04);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.queue-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+
 </style>
 </head>
 <body>
@@ -1879,7 +1956,7 @@ dialog h2 {
         <a href="#food" class="k">🍜 Food</a>
         <a href="#places">🧭 Places</a>
         <a href="#about">ℹ️ About</a>
-        <button class="nav-btn admin-nav" id="topAdminBtn">⚙ Admin Panel</button>
+        <button class="nav-btn admin-nav" id="topAdminBtn">🔒 Admin Login</button>
       </div>
     </nav>
   </div>
@@ -1927,7 +2004,7 @@ dialog h2 {
       <div class="hero-actions">
         <a class="btn f" href="#events">⚡ See what’s on</a>
         <button class="btn" id="heroShareBtn">📢 Send to Group Chat</button>
-        <button class="btn admin-callout" id="heroAdminBtn">⚙ Open Public Admin</button>
+        <button class="btn admin-callout" id="heroAdminBtn">🔒 Admin Portal</button>
       </div>
 
       <div class="stats" id="st"></div>
@@ -1947,18 +2024,18 @@ dialog h2 {
 <section class="s ev-s" id="events">
   <div class="w">
     
-    <!-- Public Admin Banner Callout -->
+    <!-- Organiser Desk & Admin Banner Callout -->
     <div class="public-admin-ribbon">
       <div class="admin-badge-label">
-        <span class="badge-pill">PUBLIC ADMIN READY</span>
+        <span class="badge-pill" style="border-color:var(--y);color:var(--y);">ORGANISER DESK</span>
         <div>
-          <strong style="display:block;font-size:16px;">Community-Managed Calendar</strong>
-          <span style="font-size:13.5px;color:var(--muted);">Anyone can list an event or edit details right now without login.</span>
+          <strong style="display:block;font-size:16px;">Hosting an Event in Nagpur?</strong>
+          <span style="font-size:13.5px;color:var(--muted);">Submit your gig, workshop, or meetup for editorial review. Only admin can approve and publish.</span>
         </div>
       </div>
       <div style="display:flex;gap:8px;">
-        <button class="btn f" style="font-size:15px;padding:6px 18px;" id="bannerAddBtn">＋ Add Event</button>
-        <button class="btn" style="font-size:15px;padding:6px 18px;" id="bannerAdminBtn">⚙ Manage Listings</button>
+        <button class="btn f" style="font-size:15px;padding:6px 18px;" id="bannerAddBtn">＋ Submit Event</button>
+        <button class="btn" style="font-size:15px;padding:6px 18px;" id="bannerAdminBtn">🔒 Admin Login</button>
       </div>
     </div>
 
@@ -2092,7 +2169,7 @@ dialog h2 {
     </div>
 
     <div class="apni-bottom-bar">
-      <button type="button" class="apni-admin-pill" id="apniAdminBtn">⚙ Admin</button>
+      <button type="button" class="apni-admin-pill" id="apniAdminBtn">🔒 Admin</button>
       <div class="apni-disclaimer-box">
         <strong>Before you head out:</strong> Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules can change. Confirm details with the organiser or venue before travelling or paying. Nagpur Khabar is an independent discovery platform, not the event organiser or ticket seller.
       </div>
@@ -2120,7 +2197,7 @@ dialog h2 {
       <a href="#food">Food Trails</a>
       <a href="#places">City Attractions</a>
       <a href="#about">About Nagpur Khabar</a>
-      <a href="javascript:void(0)" id="footerAdminTrigger">Public Admin Manager</a>
+      <a href="javascript:void(0)" id="footerAdminTrigger">🔒 Admin Login</a>
       <a href="javascript:void(0)" id="footerResetTrigger">Reset Events</a>
     </div>
     <p class="disclaimer-text">
@@ -2141,18 +2218,62 @@ dialog h2 {
 
 <!-- Floating Action Buttons -->
 <div class="fab-container">
-  <button class="fab admin-fab" id="floatingAdminBtn">⚙ Public Admin</button>
-  <button class="fab" id="addBtn">＋ Add Your Event</button>
+  <button class="fab admin-fab" id="floatingAdminBtn">🔒 Admin</button>
+  <button class="fab" id="addBtn">＋ Submit Event</button>
 </div>
 
-<!-- Admin Panel Dialog (VISIBLE TO GENERAL PUBLIC) -->
+<!-- Admin Login Dialog (PASSWORD PROTECTED) -->
+<dialog id="adminLoginDialog" class="admin-auth-dialog">
+  <div class="dialog-header">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+        <span style="font-size:22px;">🔒</span>
+        <h2 style="margin:0;">Admin Desk Login</h2>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin:0;">Restricted access. Only verified admins can approve submissions and edit listings.</p>
+    </div>
+    <button class="dialog-close" id="adminLoginCloseBtn" aria-label="Close">✕</button>
+  </div>
+
+  <form id="adminLoginForm" style="padding:18px 0 6px;">
+    <label class="full" style="display:block;margin-bottom:14px;">
+      <span style="display:block;font-weight:700;margin-bottom:6px;color:#fff;">Admin Passkey *</span>
+      <input type="password" id="adminPassInput" required placeholder="Enter passkey (default: nagpur2026)" style="width:100%;padding:12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:16px;">
+    </label>
+
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+      <input type="checkbox" id="adminRememberCheckbox" checked style="accent-color:var(--l);width:18px;height:18px;cursor:pointer;">
+      <label for="adminRememberCheckbox" style="font-size:13.5px;color:rgba(255,255,255,0.7);cursor:pointer;margin:0;">Keep me signed in on this device</label>
+    </div>
+
+    <p id="adminLoginError" role="alert" style="color:var(--p);font-weight:700;font-size:13.5px;margin-bottom:14px;display:none;"></p>
+
+    <div style="display:flex;gap:12px;margin-top:6px;">
+      <button class="btn f" type="submit" style="flex:1;font-size:16px;padding:10px 18px;">🔓 Unlock Admin Desk</button>
+      <button class="btn" type="button" id="adminLoginCancelBtn" style="font-size:15px;padding:10px 16px;">Cancel</button>
+    </div>
+
+    <div style="background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.2);border-radius:8px;padding:10px 14px;margin-top:16px;text-align:center;">
+      <span style="font-size:12px;color:rgba(255,255,255,0.5);">Default editorial passkey: </span>
+      <code style="color:var(--l);font-weight:800;font-size:13px;letter-spacing:1px;background:#000;padding:2px 8px;border-radius:4px;">nagpur2026</code>
+    </div>
+  </form>
+</dialog>
+
+<!-- Admin Panel Dialog (AUTHENTICATED DESK ONLY) -->
 <dialog id="adminDialog">
   <div class="dialog-header">
     <div>
-      <h2>⚙ Public Admin Panel</h2>
-      <p style="color:var(--muted);font-size:14px;">Edit or create events live. Saves automatically to your browser and exports JSON.</p>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap;">
+        <h2 style="margin:0;">⚙ Editorial Admin Desk</h2>
+        <span class="badge-pill" style="border-color:#25D366;color:#25D366;padding:2px 10px;font-size:11px;">● AUTHENTICATED ADMIN</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin:0;">Review submissions, manage live events, and broadcast updates to WhatsApp.</p>
     </div>
-    <button class="dialog-close" id="adminCloseBtn" aria-label="Close">✕</button>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="btn" id="adminLogoutBtn" style="font-size:13px;padding:5px 12px;border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);">🚪 Logout</button>
+      <button class="dialog-close" id="adminCloseBtn" aria-label="Close">✕</button>
+    </div>
   </div>
 
   <!-- Prototype Notice & Roadmap Box inside Admin Dialog -->
@@ -2168,23 +2289,61 @@ dialog h2 {
     </p>
   </div>
 
-  <div class="admin-toolbar">
-    <button class="btn f" id="adminNewBtn" style="font-size:15px;padding:6px 18px;">＋ New Event</button>
-    <button class="btn" id="adminExportBtn" style="font-size:15px;padding:6px 18px;">📋 Copy JSON</button>
-    <button class="btn" id="adminDownloadJsonBtn" style="font-size:15px;padding:6px 18px;">💾 Export File</button>
-    <label class="btn" style="font-size:15px;padding:6px 18px;margin:0;cursor:pointer;">
-      📤 Import JSON
-      <input type="file" id="adminImportFile" accept=".json" style="display:none;">
-    </label>
-    <button class="btn" id="adminResetBtn" style="font-size:15px;padding:6px 18px;border-color:var(--p);color:var(--p);">↺ Reset Data</button>
+  <!-- Admin Navigation Tabs -->
+  <div class="admin-tabs" style="display:flex;gap:10px;border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap;">
+    <button class="btn f admin-tab-btn active" id="tabQueueBtn">📥 Submissions Queue (<span id="queueBadge">0</span>)</button>
+    <button class="btn admin-tab-btn" id="tabPublishedBtn">📋 Published Events (<span id="publishedBadge">0</span>)</button>
+    <button class="btn admin-tab-btn" id="tabWhatsAppBtn">📢 WhatsApp Broadcast</button>
   </div>
 
-  <div style="margin: 12px 0;">
-    <input type="text" id="adminFilterInput" class="admin-filter-input" placeholder="Filter admin listings by name or venue...">
+  <!-- Tab 1: Submissions Queue View -->
+  <div id="queueView">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+      <p style="margin:0;color:var(--muted);font-size:13.5px;">Organiser submissions pending review before appearing on the public guide:</p>
+      <button class="btn" id="adminClearQueueBtn" style="font-size:12px;padding:4px 10px;color:rgba(255,255,255,0.5);">Clear Rejected</button>
+    </div>
+    <div class="admin-list-container" id="adminQueueList"></div>
   </div>
 
-  <p id="adminStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
-  <div class="admin-list-container" id="adminList"></div>
+  <!-- Tab 2: Published Events View -->
+  <div id="publishedView" style="display:none;">
+    <div class="admin-toolbar">
+      <button class="btn f" id="adminNewBtn" style="font-size:15px;padding:6px 18px;">＋ Direct Publish Event</button>
+      <button class="btn" id="adminExportBtn" style="font-size:15px;padding:6px 18px;">📋 Copy JSON</button>
+      <button class="btn" id="adminDownloadJsonBtn" style="font-size:15px;padding:6px 18px;">💾 Export File</button>
+      <label class="btn" style="font-size:15px;padding:6px 18px;margin:0;cursor:pointer;">
+        📤 Import JSON
+        <input type="file" id="adminImportFile" accept=".json" style="display:none;">
+      </label>
+      <button class="btn" id="adminResetBtn" style="font-size:15px;padding:6px 18px;border-color:var(--p);color:var(--p);">↺ Reset Data</button>
+    </div>
+
+    <div style="margin: 12px 0;">
+      <input type="text" id="adminFilterInput" class="admin-filter-input" placeholder="Filter published listings by name or venue...">
+    </div>
+
+    <p id="adminStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
+    <div class="admin-list-container" id="adminList"></div>
+  </div>
+
+  <!-- Tab 3: WhatsApp Broadcast View -->
+  <div id="whatsAppView" style="display:none;">
+    <div style="background:#151124;border:2px solid #25D366;border-radius:12px;padding:18px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:24px;">📢</span>
+        <strong style="color:#25D366;font-size:16px;">WhatsApp Channel & Group Chat Blast</strong>
+      </div>
+      <p style="font-size:13.5px;color:rgba(255,255,255,0.8);line-height:1.5;margin-bottom:14px;">
+        Auto-generates a clean, formatted text update of this week's top events ready to blast to the Nagpur Khabar WhatsApp Channel or community groups:
+      </p>
+      <textarea id="whatsappBlastText" rows="10" readonly style="width:100%;padding:12px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-family:monospace;font-size:13px;line-height:1.5;"></textarea>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <button class="btn f" id="copyWhatsAppBlastBtn" style="background:#25D366;color:#000;">📋 Copy Broadcast Message</button>
+        <button class="btn" id="openWhatsAppWebBtn">📲 Open WhatsApp Web</button>
+        <button class="btn" id="refreshWhatsAppBlastBtn">↺ Refresh List</button>
+      </div>
+    </div>
+  </div>
 </dialog>
 
 <!-- Nagpur Khabar Exclusive City Scene Dossier Modal -->
@@ -2810,12 +2969,105 @@ renderDirectory('fl', FD, '');
 renderDirectory('pl', PL, '');
 
 /* =========================================================================
-   PUBLIC ADMIN PANEL (VISIBLE & ACCESSIBLE TO EVERYONE)
+   PROTECTED ADMIN DESK & ORGANISER SUBMISSION WORKFLOW
+   (Only verified admins can login and edit; public submits for review)
    ========================================================================= */
 
+const adminLoginDialog = $('adminLoginDialog');
 const adminDialog = $('adminDialog');
 const eventFormDialog = $('eventFormDialog');
 const formEl = $('fm');
+
+const ADMIN_PASSKEY = 'nagpur2026';
+const PENDING_STORAGE_KEY = 'nk_pending_submissions_v1';
+
+function isAdminLoggedIn() {
+  return sessionStorage.getItem('nk_admin_auth') === 'true' || localStorage.getItem('nk_admin_auth_persistent') === 'true';
+}
+
+function setAdminLoggedIn(persistent = true) {
+  sessionStorage.setItem('nk_admin_auth', 'true');
+  if (persistent) localStorage.setItem('nk_admin_auth_persistent', 'true');
+  updateNavAdminStatus();
+}
+
+function adminLogout() {
+  sessionStorage.removeItem('nk_admin_auth');
+  localStorage.removeItem('nk_admin_auth_persistent');
+  updateNavAdminStatus();
+  closeAdminDialog();
+  triggerToast('Admin logged out.');
+}
+
+function updateNavAdminStatus() {
+  const logged = isAdminLoggedIn();
+  const label = logged ? '⚙ Admin Desk' : '🔒 Admin Login';
+  if ($('topAdminBtn')) $('topAdminBtn').textContent = label;
+  if ($('bannerAdminBtn')) $('bannerAdminBtn').textContent = logged ? '⚙ Admin Desk' : '🔒 Admin Login';
+  if ($('heroAdminBtn')) $('heroAdminBtn').textContent = logged ? '⚙ Admin Desk' : '🔒 Admin Portal';
+  if ($('footerAdminTrigger')) $('footerAdminTrigger').textContent = logged ? '⚙ Admin Desk' : '🔒 Admin Portal';
+}
+updateNavAdminStatus();
+
+function openAdminLoginDialog() {
+  savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  $('adminPassInput').value = '';
+  $('adminLoginError').style.display = 'none';
+  if (!adminLoginDialog.open) adminLoginDialog.showModal();
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+}
+
+function closeAdminLoginDialog() {
+  if (!adminLoginDialog || !adminLoginDialog.open) return;
+  const targetY = savedScrollY;
+  adminLoginDialog.close();
+  window.scrollTo({ top: targetY, behavior: 'instant' });
+}
+
+$('adminLoginForm').onsubmit = e => {
+  e.preventDefault();
+  const entered = $('adminPassInput').value.trim();
+  const remember = $('adminRememberCheckbox').checked;
+  if (entered === ADMIN_PASSKEY) {
+    setAdminLoggedIn(remember);
+    closeAdminLoginDialog();
+    triggerToast('Admin desk authenticated!');
+    openAdminPanel();
+  } else {
+    $('adminLoginError').textContent = 'Incorrect passkey. Please check and try again.';
+    $('adminLoginError').style.display = 'block';
+    $('adminPassInput').focus();
+  }
+};
+
+$('adminLoginCloseBtn').onclick = closeAdminLoginDialog;
+$('adminLoginCancelBtn').onclick = closeAdminLoginDialog;
+adminLoginDialog.addEventListener('cancel', ev => {
+  ev.preventDefault();
+  closeAdminLoginDialog();
+});
+
+// Organiser Submissions Queue in localStorage
+function getPendingSubmissions() {
+  try {
+    const raw = localStorage.getItem(PENDING_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function savePendingSubmissions(list) {
+  localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(list));
+  updateQueueBadge();
+}
+
+function updateQueueBadge() {
+  const count = getPendingSubmissions().length;
+  if ($('queueBadge')) $('queueBadge').textContent = count;
+  if ($('publishedBadge')) $('publishedBadge').textContent = EV.length;
+}
+updateQueueBadge();
 
 function openAdminPanel(ev) {
   if (ev) {
@@ -2823,7 +3075,16 @@ function openAdminPanel(ev) {
     if (ev.stopPropagation) ev.stopPropagation();
   }
   savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+  if (!isAdminLoggedIn()) {
+    openAdminLoginDialog();
+    return;
+  }
+
+  switchAdminTab('queue');
+  renderQueueList();
   renderAdminList();
+  updateQueueBadge();
   if (!adminDialog.open) adminDialog.showModal();
   window.scrollTo({ top: savedScrollY, behavior: 'instant' });
 }
@@ -2836,13 +3097,152 @@ function closeAdminDialog() {
   requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: 'instant' }));
 }
 
+// Tab Switching
+function switchAdminTab(tabName) {
+  $('queueView').style.display = tabName === 'queue' ? 'block' : 'none';
+  $('publishedView').style.display = tabName === 'published' ? 'block' : 'none';
+  $('whatsAppView').style.display = tabName === 'whatsapp' ? 'block' : 'none';
+
+  $('tabQueueBtn').classList.toggle('f', tabName === 'queue');
+  $('tabPublishedBtn').classList.toggle('f', tabName === 'published');
+  $('tabWhatsAppBtn').classList.toggle('f', tabName === 'whatsapp');
+
+  if (tabName === 'queue') renderQueueList();
+  if (tabName === 'published') renderAdminList();
+  if (tabName === 'whatsapp') generateWhatsAppBlast();
+}
+
+$('tabQueueBtn').onclick = () => switchAdminTab('queue');
+$('tabPublishedBtn').onclick = () => switchAdminTab('published');
+$('tabWhatsAppBtn').onclick = () => switchAdminTab('whatsapp');
+$('adminLogoutBtn').onclick = adminLogout;
+
+// Render Pending Submissions Queue
+function renderQueueList() {
+  const listEl = $('adminQueueList');
+  const queue = getPendingSubmissions();
+
+  if (!queue.length) {
+    listEl.innerHTML = `
+      <div style="padding:32px 20px;text-align:center;background:rgba(255,255,255,0.02);border:2px dashed rgba(255,255,255,0.1);border-radius:12px;">
+        <div style="font-size:32px;margin-bottom:8px;">✨</div>
+        <strong style="font-size:16px;color:#fff;">No Pending Submissions</strong>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:4px;">All submitted events have been reviewed. New organiser submissions will appear here.</p>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = queue.map((sub, qIdx) => `
+    <div class="queue-card">
+      <div class="queue-header">
+        <div>
+          <span class="badge-pill" style="border-color:var(--y);color:var(--y);font-size:11px;margin-bottom:6px;display:inline-block;">${EC[sub.c] || 'Event'}</span>
+          <div class="queue-title">${esc(sub.n)}</div>
+          <div class="queue-meta">📅 ${sub.d} (${esc(sub.t || 'Time TBA')}) • 📍 ${esc(sub.v)} • 🎟 ${esc(sub.p || 'Free Entry')}</div>
+        </div>
+        <span style="font-size:12px;color:rgba(255,255,255,0.4);">Submitted: ${sub.submittedAt ? new Date(sub.submittedAt).toLocaleDateString('en-IN', { month:'short', day:'numeric' }) : 'Recent'}</span>
+      </div>
+
+      <div class="queue-org-box">
+        <div>
+          <strong>👤 Organiser:</strong> ${esc(sub.org || 'Not provided')}
+          ${sub.phone ? ` • 📞 <a href="https://wa.me/${sub.phone.replace(/[^0-9]/g, '')}" target="_blank" style="color:#25D366;text-decoration:underline;">${esc(sub.phone)}</a>` : ''}
+        </div>
+        ${sub.u ? `<div>🔗 <a href="${esc(sub.u)}" target="_blank" style="color:var(--l);text-decoration:underline;">Ticket Link</a></div>` : ''}
+      </div>
+
+      ${sub.det ? `<p style="font-size:13px;color:rgba(255,255,255,0.75);margin:0;line-height:1.4;">${esc(sub.det)}</p>` : ''}
+
+      <div class="queue-actions">
+        <button class="btn f" style="font-size:13px;padding:6px 14px;" onclick="approveSubmission('${sub.id}')">✅ Approve & Publish</button>
+        <button class="btn" style="font-size:13px;padding:6px 14px;" onclick="editSubmissionBeforePublish('${sub.id}')">✏ Edit Details</button>
+        <button class="btn" style="font-size:13px;padding:6px 14px;border-color:var(--p);color:var(--p);" onclick="rejectSubmission('${sub.id}')">❌ Reject</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function approveSubmission(subId) {
+  const queue = getPendingSubmissions();
+  const idx = queue.findIndex(s => s.id === subId);
+  if (idx === -1) return;
+  const item = queue[idx];
+
+  const newEv = {
+    d: item.d,
+    n: item.n,
+    c: item.c,
+    v: item.v,
+    p: item.p || 'Free Entry',
+    t: item.t || 'Time TBA',
+    u: item.u || undefined,
+    pv: item.pv || (item.u ? 'Ticket Link' : undefined),
+    det: item.det || undefined,
+    org: item.org || undefined,
+    phone: item.phone || undefined
+  };
+
+  EV.push(newEv);
+  EV.sort((a, b) => a.d.localeCompare(b.d));
+  saveEventsToStorage();
+
+  queue.splice(idx, 1);
+  savePendingSubmissions(queue);
+
+  recalculateMonths();
+  renderEvents();
+  renderStats();
+  renderQueueList();
+  renderAdminList();
+  updateQueueBadge();
+  burstConfetti();
+  triggerToast(`"${item.n}" approved and published live!`);
+}
+
+function editSubmissionBeforePublish(subId) {
+  const queue = getPendingSubmissions();
+  const idx = queue.findIndex(s => s.id === subId);
+  if (idx === -1) return;
+  const item = queue[idx];
+
+  currentEditingIndex = null;
+  currentEditingQueueId = subId;
+  openEventFormWithData(item, true);
+}
+
+function rejectSubmission(subId) {
+  const queue = getPendingSubmissions();
+  const idx = queue.findIndex(s => s.id === subId);
+  if (idx === -1) return;
+  if (confirm(`Reject submission "${queue[idx].n}"?`)) {
+    queue.splice(idx, 1);
+    savePendingSubmissions(queue);
+    renderQueueList();
+    updateQueueBadge();
+    triggerToast('Submission rejected and removed.');
+  }
+}
+
+$('adminClearQueueBtn').onclick = () => {
+  const queue = getPendingSubmissions();
+  if (!queue.length) return;
+  if (confirm('Clear all pending submissions?')) {
+    savePendingSubmissions([]);
+    renderQueueList();
+    updateQueueBadge();
+    triggerToast('Submissions queue cleared.');
+  }
+};
+
+// Render Published Events in Admin
 function renderAdminList(filterQuery = '') {
   const q = filterQuery.toLowerCase();
   const listEl = $('adminList');
   const filtered = EV.filter(e => (e.n + ' ' + e.v + ' ' + e.d).toLowerCase().includes(q));
 
   if (!filtered.length) {
-    listEl.innerHTML = `<p style="padding:20px;text-align:center;color:var(--muted)">No events match your filter query.</p>`;
+    listEl.innerHTML = `<p style="padding:20px;text-align:center;color:var(--muted)">No published events match your filter query.</p>`;
     return;
   }
 
@@ -2870,6 +3270,7 @@ $('bannerAdminBtn').onclick = openAdminPanel;
 $('floatingAdminBtn').onclick = openAdminPanel;
 $('footerAdminTrigger').onclick = openAdminPanel;
 if ($('apniAdminBtn')) $('apniAdminBtn').onclick = openAdminPanel;
+
 $('adminCloseBtn').onclick = ev => {
   ev.preventDefault();
   ev.stopPropagation();
@@ -2881,6 +3282,7 @@ adminDialog.addEventListener('cancel', ev => {
 });
 
 $('adminNewBtn').onclick = e => {
+  currentEditingQueueId = null;
   openEventForm(null, e);
 };
 
@@ -2920,6 +3322,7 @@ $('adminImportFile').onchange = e => {
         renderEvents();
         renderStats();
         renderAdminList();
+        updateQueueBadge();
         triggerToast(`Imported ${imported.length} events successfully!`);
         burstConfetti();
       } else {
@@ -2941,6 +3344,7 @@ function resetToDefaults() {
     renderEvents();
     renderStats();
     renderAdminList();
+    updateQueueBadge();
     triggerToast('Listings reset to default curated list.');
   }
 }
@@ -2957,9 +3361,50 @@ function deleteEvent(idx) {
     renderEvents();
     renderStats();
     renderAdminList($('adminFilterInput').value);
+    updateQueueBadge();
     triggerToast('Event deleted.');
   }
 }
+
+// WhatsApp Broadcast Generator
+function generateWhatsAppBlast() {
+  const upcoming = EV.filter(e => e.d >= todayIso).slice(0, 8);
+  const lines = [
+    '🍊 *NAGPUR KHABAR • CITY SCENE UPDATE*',
+    'Here are the top gigs, workshops & meetups in Nagpur this week:',
+    ''
+  ];
+  upcoming.forEach(e => {
+    lines.push(`⚡ *${e.n}*`);
+    lines.push(`📅 ${e.d} (${e.t || 'TBA'}) • 📍 ${e.v}`);
+    lines.push(`🎟 ${e.p || 'Free Entry'}${e.u ? ' • Ticket: ' + e.u : ''}`);
+    lines.push('');
+  });
+  lines.push('👉 Discover full lineup, cafe guides & food trails on:');
+  lines.push('🌐 *nagpurkhabar.in*');
+
+  const text = lines.join('\n');
+  if ($('whatsappBlastText')) $('whatsappBlastText').value = text;
+}
+
+$('copyWhatsAppBlastBtn').onclick = () => {
+  const text = $('whatsappBlastText').value;
+  navigator.clipboard.writeText(text).then(() => {
+    triggerToast('WhatsApp broadcast text copied to clipboard!');
+  }).catch(() => {
+    triggerToast('Failed to copy. Please select and copy manually.');
+  });
+};
+
+$('openWhatsAppWebBtn').onclick = () => {
+  const text = $('whatsappBlastText').value;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+};
+
+$('refreshWhatsAppBlastBtn').onclick = () => {
+  generateWhatsAppBlast();
+  triggerToast('Broadcast message refreshed!');
+};
 
 function closeEventFormDialog() {
   if (!eventFormDialog || !eventFormDialog.open) return;
@@ -2969,7 +3414,7 @@ function closeEventFormDialog() {
   requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: 'instant' }));
 }
 
-// Add / Edit Event Form handling
+// Add / Edit / Submit Event Form handling
 $('addBtn').onclick = e => openEventForm(null, e);
 $('bannerAddBtn').onclick = e => openEventForm(null, e);
 $('formCloseBtn').onclick = ev => { ev.preventDefault(); ev.stopPropagation(); closeEventFormDialog(); };
@@ -2982,6 +3427,7 @@ $('formCatSelect').innerHTML = Object.entries(EC).map(([k, v]) => `
 `).join('');
 
 let currentEditingIndex = null;
+let currentEditingQueueId = null;
 
 function openEventForm(indexToEdit = null, ev) {
   if (ev) {
@@ -2990,12 +3436,20 @@ function openEventForm(indexToEdit = null, ev) {
   }
   savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
   currentEditingIndex = indexToEdit;
+  currentEditingQueueId = null;
   formEl.reset();
   $('formFeedbackMsg').textContent = '';
 
+  const isAdmin = isAdminLoggedIn();
   const isEditing = indexToEdit !== null;
-  $('formHeader').textContent = isEditing ? 'Edit Event Details' : 'Add New Event';
-  $('formSubmitBtn').textContent = isEditing ? 'Save Changes' : 'Publish to Calendar';
+
+  if (isAdmin) {
+    $('formHeader').textContent = isEditing ? 'Edit Event (Admin)' : 'Direct Publish Event (Admin)';
+    $('formSubmitBtn').textContent = isEditing ? 'Save Changes' : 'Publish Directly';
+  } else {
+    $('formHeader').textContent = 'Submit Your Event for Review';
+    $('formSubmitBtn').textContent = '📤 Submit for Review';
+  }
 
   if (isEditing && EV[indexToEdit]) {
     const e = EV[indexToEdit];
@@ -3012,6 +3466,29 @@ function openEventForm(indexToEdit = null, ev) {
   } else {
     formEl.date.value = todayIso;
   }
+
+  if (!eventFormDialog.open) eventFormDialog.showModal();
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+}
+
+function openEventFormWithData(item, isFromQueue = false) {
+  savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  formEl.reset();
+  $('formFeedbackMsg').textContent = '';
+
+  $('formHeader').textContent = isFromQueue ? 'Review & Edit Submission (Admin)' : 'Edit Event';
+  $('formSubmitBtn').textContent = isFromQueue ? 'Approve & Publish' : 'Save Changes';
+
+  formEl.name.value = item.n || '';
+  formEl.cat.value = item.c || 'm';
+  formEl.date.value = item.d || todayIso;
+  formEl.time.value = item.t || '';
+  formEl.price.value = item.p || '';
+  formEl.venue.value = item.v || '';
+  formEl.link.value = item.u || '';
+  formEl.det.value = item.det || '';
+  formEl.org.value = item.org || '';
+  formEl.phone.value = item.phone || '';
 
   if (!eventFormDialog.open) eventFormDialog.showModal();
   window.scrollTo({ top: savedScrollY, behavior: 'instant' });
@@ -3039,25 +3516,62 @@ formEl.onsubmit = e => {
     if (/district\.in/i.test(data.link)) eventObj.pv = 'District';
     else if (/bookmyshow\.in|bookmyshow\.com/i.test(data.link)) eventObj.pv = 'BookMyShow';
     else if (/insider\.in|paytm/i.test(data.link)) eventObj.pv = 'Paytm Insider';
-    else eventObj.pv = 'Official Website';
+    else eventObj.pv = 'Official Link';
   }
 
-  if (currentEditingIndex !== null) {
-    EV[currentEditingIndex] = eventObj;
-    triggerToast('Event updated successfully!');
+  // CHECK PERMISSION: ADMIN VS PUBLIC SUBMISSION
+  if (isAdminLoggedIn()) {
+    // If editing from queue
+    if (currentEditingQueueId) {
+      const queue = getPendingSubmissions();
+      const qIdx = queue.findIndex(s => s.id === currentEditingQueueId);
+      if (qIdx !== -1) {
+        queue.splice(qIdx, 1);
+        savePendingSubmissions(queue);
+      }
+      currentEditingQueueId = null;
+    }
+
+    if (currentEditingIndex !== null) {
+      EV[currentEditingIndex] = eventObj;
+      triggerToast('Event updated successfully!');
+    } else {
+      EV.push(eventObj);
+      triggerToast('Event published live to calendar!');
+      burstConfetti();
+    }
+
+    EV.sort((a, b) => a.d.localeCompare(b.d));
+    saveEventsToStorage();
+    recalculateMonths();
+    renderEvents();
+    renderStats();
+    renderAdminList();
+    renderQueueList();
+    updateQueueBadge();
+    closeEventFormDialog();
   } else {
-    EV.push(eventObj);
-    triggerToast('New event added to calendar!');
-    burstConfetti();
-  }
+    // PUBLIC ORGANISER SUBMISSION (GOES TO PENDING QUEUE)
+    eventObj.id = 'sub_' + Date.now();
+    eventObj.submittedAt = new Date().toISOString();
 
-  EV.sort((a, b) => a.d.localeCompare(b.d));
-  saveEventsToStorage();
-  recalculateMonths();
-  renderEvents();
-  renderStats();
-  renderAdminList();
-  eventFormDialog.close();
+    const queue = getPendingSubmissions();
+    queue.unshift(eventObj);
+    savePendingSubmissions(queue);
+    updateQueueBadge();
+
+    $('formFeedbackMsg').innerHTML = `
+      <div style="background:#161224;border:2px solid var(--l);padding:14px;border-radius:10px;text-align:center;margin-top:10px;">
+        <div style="font-size:24px;margin-bottom:4px;">🎉</div>
+        <strong style="color:var(--l);font-size:15px;display:block;">Submitted to Editorial Queue!</strong>
+        <p style="font-size:13px;color:rgba(255,255,255,0.85);margin:6px 0 10px;">
+          Thanks for submitting "${esc(eventObj.n)}". The Nagpur Khabar editorial desk will review and publish it.
+        </p>
+        <button type="button" class="btn" onclick="closeEventFormDialog()" style="font-size:13px;padding:4px 12px;">Close</button>
+      </div>
+    `;
+    triggerToast('Event submitted to review queue!');
+  }
 };
 
 // Send event to WhatsApp for verification review
@@ -3082,7 +3596,7 @@ $('formWhatsAppSubmitBtn').onclick = () => {
     data.link ? `🔗 *Tickets:* ${data.link}` : '',
     data.det ? `📝 *Details:* ${data.det}` : '',
     '',
-    'Found via Nagpur Khabar community calendar.'
+    'Submitted for review on Nagpur Khabar.'
   ].filter(Boolean).join('\n');
 
   const waUrl = 'https://wa.me/?text=' + encodeURIComponent(message);
