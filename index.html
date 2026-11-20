@@ -15,12 +15,12 @@
   --k: #0D0B14;
   --k-alt: #161224;
   --k-card: #1B162B;
-  --o: #FF6B1A;
-  --p: #FF3D8B;
-  --l: #C6FF3D;
-  --v: #B9A6FF;
-  --y: #FFD23F;
-  --c: #5CE1FF;
+  --o: #FDBA74;
+  --p: #A78BFA;
+  --l: #A7F3D0;
+  --v: #C4B5FD;
+  --y: #38BDF8;
+  --c: #BAE6FD;
   --w: #FFFFFF;
   --muted: #A5A1B8;
   --border: #ffffff2d;
@@ -565,27 +565,27 @@ h1 {
   box-shadow: 4px 4px 0 rgba(255,255,255,0.15);
 }
 .btn:hover {
-  transform: scale(1.08) rotate(-2deg);
-  box-shadow: 6px 6px 0 var(--p);
+  transform: scale(1.05);
+  box-shadow: 4px 4px 0 rgba(255,255,255,0.3);
 }
 .btn.f {
-  background: var(--l);
-  border-color: var(--l);
+  background: var(--v);
+  border-color: var(--v);
   color: var(--k);
-  box-shadow: 4px 4px 0 var(--p);
+  box-shadow: 4px 4px 0 #000000;
 }
 .btn.f:hover {
-  background: #d8ff66;
-  border-color: #d8ff66;
+  background: #DDD6FE;
+  border-color: #DDD6FE;
   color: var(--k);
-  transform: scale(1.08) rotate(2deg);
-  box-shadow: 7px 7px 0 var(--c);
+  transform: scale(1.05);
+  box-shadow: 6px 6px 0 #000000;
 }
 .btn.admin-callout {
-  background: linear-gradient(90deg, #FF6B1A, #FF3D8B);
-  border-color: var(--y);
+  background: linear-gradient(90deg, #6366F1, #8B5CF6);
+  border-color: #A78BFA;
   color: var(--w);
-  box-shadow: 4px 4px 0 var(--y);
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
 }
 .btn.admin-callout:hover {
   box-shadow: 6px 6px 0 var(--w);
@@ -834,7 +834,7 @@ h2 em {
   }
 
   .card {
-    background: var(--cc, #FF6B1A);
+    background: var(--cc, #C4B5FD);
     color: var(--k);
     border: 3px solid var(--k);
     border-radius: 26px;
@@ -853,12 +853,13 @@ h2 em {
     inset: -3px;
     border-radius: 28px;
     padding: 3px;
-    background: conic-gradient(from var(--a), var(--k), var(--w), var(--l), var(--p), var(--k) 80%);
+    background: conic-gradient(from var(--a), var(--k), var(--w), var(--v), var(--c), var(--k) 80%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    animation: borderRotate 4s linear infinite;
+    animation: borderRotate 6s linear infinite;
     pointer-events: none;
+    opacity: 0.5;
   }
   .card:hover {
     transform: translate(-4px, -6px) rotate(var(--t, 0deg)) scale(1.02);
@@ -1062,31 +1063,14 @@ h2 em {
     background: #39e378;
   }
   .sb.ig-btn {
-    background: #FF3D8B;
-    color: #fff;
-    border-color: #560424;
+    background: var(--k);
+    color: #FFFFFF;
+    border-color: var(--k);
   }
   .sb.ig-btn:hover {
-    background: #ff5c9e;
+    background: #252033;
+    color: #FFFFFF;
   }
-.sb.wa-btn {
-  background: rgba(37, 211, 102, 0.12);
-  color: #25D366;
-  border-color: rgba(37, 211, 102, 0.35);
-}
-.sb.wa-btn:hover {
-  background: #25D366;
-  color: #0D0B14;
-}
-.sb.ig-btn {
-  background: rgba(255, 61, 139, 0.12);
-  color: #FF3D8B;
-  border-color: rgba(255, 61, 139, 0.35);
-}
-.sb.ig-btn:hover {
-  background: #FF3D8B;
-  color: #FFFFFF;
-}
 
 /* Must Eat Highlights - Differentiated & Classy */
 .must {
@@ -1114,32 +1098,32 @@ h2 em {
   background: var(--mi-accent);
 }
 .mi-tarri {
-  --mi-accent: #FF6B1A;
-  background: linear-gradient(145deg, rgba(42, 22, 14, 0.8), rgba(20, 12, 10, 0.9));
-  border: 1px solid rgba(255, 107, 43, 0.25);
+  --mi-accent: #FDBA74;
+  background: linear-gradient(145deg, rgba(38, 24, 18, 0.8), rgba(20, 14, 10, 0.9));
+  border: 1px solid rgba(253, 186, 116, 0.25);
 }
-.mi-tarri h3 { color: #FFA066; }
+.mi-tarri h3 { color: #FDBA74; }
 
 .mi-saoji {
-  --mi-accent: #FF2E93;
-  background: linear-gradient(145deg, rgba(44, 14, 30, 0.8), rgba(22, 10, 18, 0.9));
-  border: 1px solid rgba(255, 46, 147, 0.25);
+  --mi-accent: #C4B5FD;
+  background: linear-gradient(145deg, rgba(32, 24, 48, 0.8), rgba(16, 12, 26, 0.9));
+  border: 1px solid rgba(196, 181, 253, 0.25);
 }
-.mi-saoji h3 { color: #FF70B8; }
+.mi-saoji h3 { color: #C4B5FD; }
 
 .mi-patodi {
-  --mi-accent: #FFB800;
-  background: linear-gradient(145deg, rgba(44, 32, 10, 0.8), rgba(22, 17, 8, 0.9));
-  border: 1px solid rgba(255, 184, 0, 0.25);
+  --mi-accent: #A7F3D0;
+  background: linear-gradient(145deg, rgba(20, 36, 28, 0.8), rgba(10, 20, 16, 0.9));
+  border: 1px solid rgba(167, 243, 208, 0.25);
 }
-.mi-patodi h3 { color: #FFD25E; }
+.mi-patodi h3 { color: #A7F3D0; }
 
 .mi-barfi {
-  --mi-accent: #FFA012;
-  background: linear-gradient(145deg, rgba(42, 28, 12, 0.8), rgba(20, 14, 8, 0.9));
-  border: 1px solid rgba(255, 160, 18, 0.25);
+  --mi-accent: #BAE6FD;
+  background: linear-gradient(145deg, rgba(20, 32, 44, 0.8), rgba(10, 18, 26, 0.9));
+  border: 1px solid rgba(186, 230, 253, 0.25);
 }
-.mi-barfi h3 { color: #FFBE59; }
+.mi-barfi h3 { color: #BAE6FD; }
 
 .must-item:hover {
   transform: translateY(-4px);
@@ -1172,7 +1156,7 @@ h2 em {
    "CITY APNI. SCENE APNA." SECTION (Exact match to user's favorite design)
    ========================================================================= */
 .apni-section {
-  background: var(--l); /* vibrant neon lime #C6FF3D */
+  background: var(--v); /* soft aesthetic lavender */
   color: var(--k);
   padding: clamp(60px, 8vw, 100px) 0;
   position: relative;
@@ -1245,9 +1229,9 @@ h2 em {
   gap: 12px;
   transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.25s;
 }
-.apni-card.c1 { box-shadow: 7px 7px 0 var(--p); }
-.apni-card.c2 { box-shadow: 7px 7px 0 var(--v); }
-.apni-card.c3 { box-shadow: 7px 7px 0 var(--o); }
+.apni-card.c1 { box-shadow: 7px 7px 0 var(--k); }
+.apni-card.c2 { box-shadow: 7px 7px 0 var(--k); }
+.apni-card.c3 { box-shadow: 7px 7px 0 var(--k); }
 .apni-card:hover {
   transform: translate(-4px, -6px) scale(1.02);
   box-shadow: 12px 14px 0 var(--k);
@@ -1344,15 +1328,15 @@ h2 em {
   gap: 10px;
 }
 .fab {
-  background: var(--l);
+  background: var(--v);
   color: var(--k);
   border: 3px solid var(--k);
   border-radius: 99px;
   padding: 12px 24px;
   font: 800 17px 'Baloo 2';
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--p);
-  animation: pulseFab 3s ease-in-out infinite;
+  box-shadow: 4px 4px 0 #000000;
+  animation: pulseFab 4s ease-in-out infinite;
   transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
   display: inline-flex;
   align-items: center;
@@ -1360,18 +1344,21 @@ h2 em {
   text-decoration: none;
 }
 .fab:hover {
-  transform: scale(1.08) rotate(-3deg);
+  transform: scale(1.05);
   animation: none;
-  box-shadow: 6px 6px 0 var(--c);
+  box-shadow: 6px 6px 0 #000000;
+  background: #DDD6FE;
 }
 .fab.admin-fab {
-  background: var(--v);
-  box-shadow: 4px 4px 0 var(--o);
+  background: var(--k);
+  color: var(--v);
+  border: 2px solid var(--v);
+  box-shadow: 4px 4px 0 rgba(196, 181, 253, 0.35);
   animation-delay: -1.5s;
 }
 .fab.admin-fab:hover {
-  background: #d4c8ff;
-  box-shadow: 6px 6px 0 var(--l);
+  background: #1B162B;
+  box-shadow: 6px 6px 0 var(--v);
 }
 
 @keyframes pulseFab {
@@ -1409,7 +1396,6 @@ dialog {
   position: fixed !important;
   inset: 0 !important;
   margin: auto !important;
-  border: 3px solid var(--l);
   border-radius: 28px;
   background: var(--k-card);
   color: var(--w);
@@ -1417,11 +1403,8 @@ dialog {
   width: min(780px, calc(100vw - 28px));
   max-height: calc(100dvh - 36px);
   overflow-y: auto;
-  box-shadow: 0 25px 80px rgba(0,0,0,0.9), 8px 8px 0 var(--p);
-  border: 3px solid transparent;
-  background: linear-gradient(var(--k-card), var(--k-card)) padding-box,
-              conic-gradient(from var(--a), var(--l), var(--p), var(--o), var(--c), var(--l)) border-box;
-  animation: borderRotate 4s linear infinite;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.95), 8px 8px 0 rgba(0,0,0,0.8);
+  border: 2px solid rgba(255,255,255,0.18);
   z-index: 1000;
 }
 dialog:not([open]) {
@@ -1461,7 +1444,7 @@ dialog h2 {
   transition: transform 0.2s, background 0.2s;
 }
 .dialog-close:hover {
-  background: var(--p);
+  background: rgba(255, 255, 255, 0.25);
   transform: rotate(90deg);
 }
 
@@ -1479,11 +1462,8 @@ dialog h2 {
   background: #110D1E !important;
   color: #EDE8F5 !important;
   overflow: hidden !important;
-  border: 3px solid transparent !important;
-  background: linear-gradient(#110D1E, #110D1E) padding-box,
-              conic-gradient(from var(--a), var(--o), var(--p), var(--l), var(--c), var(--o)) border-box !important;
-  animation: borderRotate 5s linear infinite !important;
-  box-shadow: 0 30px 90px rgba(0,0,0,0.95), 8px 8px 0 var(--o) !important;
+  border: 2px solid rgba(255,255,255,0.2) !important;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.95), 8px 8px 0 rgba(0,0,0,0.8) !important;
   z-index: 1000 !important;
 }
 .dossier-wrapper {
@@ -1513,8 +1493,8 @@ dialog h2 {
   z-index: 30;
 }
 .dossier-close-btn:hover {
-  background: var(--p);
-  border-color: var(--p);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
   transform: rotate(90deg) scale(1.1);
 }
 
@@ -1877,10 +1857,11 @@ dialog h2 {
 }
 .hotline-btn.wa:hover { background: #3fe87d; transform: translateY(-2px); }
 .hotline-btn.ig {
-  background: #FF3D8B;
+  background: var(--k);
   color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
 }
-.hotline-btn.ig:hover { background: #ff5c9e; transform: translateY(-2px); }
+.hotline-btn.ig:hover { background: #221D33; transform: translateY(-2px); }
 .hotline-btn.mail {
   background: rgba(255, 255, 255, 0.15);
   color: #FFFFFF;
@@ -2320,7 +2301,7 @@ dialog h2 {
         <a href="#food" class="k">🍜 Food</a>
         <a href="#places">🧭 Places</a>
         <a href="#about">ℹ️ About</a>
-        <button class="nav-btn" id="navSubmitBtn" style="background:var(--l);color:#000;font-weight:800;border:2px solid #000;box-shadow:3px 3px 0 #000;">＋ Submit Event</button>
+        <button class="nav-btn" id="navSubmitBtn" style="background:var(--v);color:#0D0B14;font-weight:800;border:2px solid #0D0B14;box-shadow:3px 3px 0 #0D0B14;">＋ Submit Event</button>
       </div>
     </nav>
   </div>
@@ -2358,7 +2339,7 @@ dialog h2 {
       <div class="hero-actions">
         <a class="btn f" href="#events">⚡ See what’s on</a>
         <button class="btn" id="heroShareBtn">📢 Send to Group Chat</button>
-        <button class="btn" id="heroSubmitBtn" style="border-color:var(--y);color:var(--y);">＋ Submit Your Event</button>
+        <button class="btn" id="heroSubmitBtn" style="border-color:rgba(255,255,255,0.35);color:#FFFFFF;background:rgba(255,255,255,0.06);box-shadow:3px 3px 0 rgba(0,0,0,0.5);">＋ Submit Your Event</button>
       </div>
 
       <div class="stats" id="st"></div>
@@ -2565,7 +2546,7 @@ dialog h2 {
 <div class="w" style="margin: 40px auto 20px;">
   <div class="public-admin-ribbon">
     <div class="admin-badge-label">
-      <span class="badge-pill" style="border-color:var(--y);color:var(--y);">ORGANISER DESK</span>
+      <span class="badge-pill" style="border-color:var(--v);color:var(--v);">ORGANISER DESK</span>
       <div>
         <strong style="display:block;font-size:16px;">Hosting an Event in Nagpur?</strong>
         <span style="font-size:13.5px;color:var(--muted);">Submit your gig, workshop, or meetup for editorial review and listing.</span>
@@ -2629,30 +2610,30 @@ dialog h2 {
     <button class="dialog-close" id="adminLoginCloseBtn" aria-label="Close">✕</button>
   </div>
 
-  <form id="adminLoginForm" style="padding:18px 0 6px;">
+  <form id="adminLoginForm" autocomplete="off" style="padding:18px 0 6px;">
     <label class="full" style="display:block;margin-bottom:14px;">
       <span style="display:block;font-weight:700;margin-bottom:6px;color:#fff;">Admin Email *</span>
-      <input type="email" id="adminUserInput" required placeholder="Enter authorized email" autocomplete="email" style="width:100%;padding:12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:15px;">
+      <input type="email" id="adminUserInput" required placeholder="Enter authorized email" autocomplete="off" style="width:100%;padding:12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:15px;">
     </label>
 
     <label class="full" style="display:block;margin-bottom:14px;">
       <span style="display:block;font-weight:700;margin-bottom:6px;color:#fff;">Password *</span>
       <div style="position:relative;">
-        <input type="password" id="adminPassInput" required placeholder="••••••••" autocomplete="current-password" style="width:100%;padding:12px 42px 12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:15px;">
+        <input type="password" id="adminPassInput" required placeholder="••••••••" autocomplete="new-password" style="width:100%;padding:12px 42px 12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:15px;">
         <button type="button" id="togglePassBtn" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;">👁</button>
       </div>
     </label>
 
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
-      <input type="checkbox" id="adminRememberCheckbox" checked style="accent-color:var(--l);width:18px;height:18px;cursor:pointer;">
+      <input type="checkbox" id="adminRememberCheckbox" checked style="accent-color:var(--v);width:18px;height:18px;cursor:pointer;">
       <label for="adminRememberCheckbox" style="font-size:13.5px;color:rgba(255,255,255,0.7);cursor:pointer;margin:0;">Keep me signed in</label>
     </div>
 
     <p id="adminLoginError" role="alert" style="color:var(--p);font-weight:700;font-size:13.5px;margin-bottom:14px;display:none;"></p>
 
     <div style="display:flex;gap:12px;margin-top:6px;">
-      <button class="btn f" type="submit" style="flex:1;font-size:16px;padding:10px 18px;">Sign In</button>
-      <button class="btn" type="button" id="adminLoginCancelBtn" style="font-size:15px;padding:10px 16px;">Cancel</button>
+      <button class="btn f" type="submit" style="flex:1;font-size:16px;padding:10px 18px;background:var(--v);color:var(--k);border-color:var(--v);box-shadow:3px 3px 0 #000;">Sign In</button>
+      <button class="btn" type="button" id="adminLoginCancelBtn" style="font-size:15px;padding:10px 16px;background:transparent;border:2px solid var(--border);color:#fff;">Cancel</button>
     </div>
   </form>
 </dialog>
@@ -2798,16 +2779,16 @@ dialog h2 {
       </div>
 
       <!-- Exclusive Promo / Referral Discount Banner (if available) -->
-      <div id="detPromoWrap" style="display:none;background:#181329;border:2px solid var(--y);box-shadow:4px 4px 0 var(--y);border-radius:12px;padding:14px 18px;margin:16px 0;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div id="detPromoWrap" style="display:none;background:#181329;border:2px solid var(--v);box-shadow:4px 4px 0 var(--v);border-radius:12px;padding:14px 18px;margin:16px 0;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
         <div>
-          <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--y);text-transform:uppercase;letter-spacing:0.5px;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--v);text-transform:uppercase;letter-spacing:0.5px;">
             <span>🏷</span> EXCLUSIVE REFERRAL DISCOUNT
           </div>
           <div id="detDiscountDesc" style="font-size:15px;font-weight:700;color:#fff;margin-top:2px;">Special discount with Nagpur Khabar referral</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <code id="detPromoCode" style="font-size:16px;font-weight:800;letter-spacing:1px;background:#000;color:var(--l);padding:6px 14px;border:1px dashed var(--l);border-radius:6px;font-family:monospace;">NAGPURKHABAR</code>
-          <button type="button" class="btn" id="copyDetPromoBtn" style="font-size:13px;padding:6px 14px;background:var(--y);color:#000;border:none;font-weight:800;cursor:pointer;">📋 Copy Code</button>
+          <button type="button" class="btn" id="copyDetPromoBtn" style="font-size:13px;padding:6px 14px;background:var(--v);color:#000;border:none;font-weight:800;cursor:pointer;">📋 Copy Code</button>
         </div>
       </div>
 
@@ -3059,7 +3040,7 @@ dialog h2 {
    City discovery guide for Nagpur
    ========================================================================= */
 
-const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v6';
+const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v7';
 const DEFAULT_EVENTS = JSON.parse(document.getElementById('rawEventsData').textContent);
 
 // Persistent LocalStorage loader with fallback
@@ -3169,26 +3150,26 @@ const PC = {
 };
 
 const CC = {
-  // Events (Vibrant Neo-Pop Palette as loved in screenshot)
-  m: '#FF3D8B', // Hot Pink (Music)
-  c: '#C6FF3D', // Electric Lime (Comedy)
-  a: '#B9A6FF', // Soft Lavender (Arts & Books - exact match to user's screenshot)
-  k: '#FF6B1A', // Radiant Sun Orange (Community)
-  s: '#5CE1FF', // Electric Sky Blue (Sports)
-  e: '#FFD23F', // Golden Yellow (Expos & Fairs)
-  f: '#FF3D8B', // Festive Pink (Family)
-  // Places
-  h: '#FFD23F', // Golden Sandstone (Heritage)
-  t: '#FF6B1A', // Sacred Saffron (Temples)
-  w: '#C6FF3D', // Tadoba Forest Lime (Wildlife)
-  p: '#5CE1FF', // Futala Lakeside Cyan (Lakes)
-  m: '#B9A6FF', // Galactic Purple (Malls & Science)
-  // Food
-  c: '#FFD23F', // Sunlit Latte Yellow (Cafes)
-  r: '#FF6B1A', // Bold Flame (Restaurants)
-  b: '#C6FF3D', // Zesty Street Lime (Street Food)
-  s: '#FF3D8B', // Mithai Pink (Sweets & Mithai)
-  l: '#B9A6FF'  // Vidarbha Purple (Local Saoji & Poha)
+  // Events (Light, tasteful aesthetic pastel shades - NO pink, NO yellow)
+  m: '#BAE6FD', // Soft Sky Blue (Music)
+  c: '#A7F3D0', // Soft Mint (Comedy)
+  a: '#C4B5FD', // Soft Lavender (Arts & Books - user's favorite palette)
+  k: '#FED7AA', // Soft Warm Apricot / Peach (Community)
+  s: '#93C5FD', // Soft Cornflower (Sports)
+  e: '#99F6E4', // Soft Seafoam (Expos & Fairs)
+  f: '#DDD6FE', // Soft Lilac (Family & Festive)
+  // Places (Light, tasteful pastel shades)
+  h: '#E2E8F0', // Soft Sandstone / Mist (Heritage)
+  t: '#FED7AA', // Soft Peach (Temples)
+  w: '#A7F3D0', // Soft Mint (Wildlife)
+  p: '#BAE6FD', // Soft Sky Aqua (Lakes & Nature)
+  m: '#DDD6FE', // Soft Lavender (Malls & Science)
+  // Food (Light, tasteful shades - NO pink, NO yellow)
+  c: '#EDE9FE', // Soft Creamy Oat (Cafes)
+  r: '#FDBA74', // Soft Warm Apricot (Restaurants)
+  b: '#A7F3D0', // Soft Mint Herb (Street Food)
+  s: '#C4B5FD', // Soft Periwinkle (Sweets & Mithai)
+  l: '#DDD6FE'  // Soft Lavender (Local Saoji & Poha)
 };
 
 const $ = id => document.getElementById(id);
@@ -3355,7 +3336,7 @@ function renderEvents() {
   $('el').innerHTML = filtered.map((e, idx) => {
     const p = parseDate(e.d);
     const catName = (EC[e.c] || 'Event').split(' ').slice(1).join(' ');
-    const catColor = CC[e.c] || '#B9A6FF';
+    const catColor = CC[e.c] || '#C4B5FD';
     const ticketButton = e.u
       ? `<a class="tk" href="${e.u}" target="_blank" rel="noopener">Book on ${e.pv || 'Official Site'} ↗</a>`
       : `<a class="tk ghost" href="https://www.google.com/search?q=${encodeURIComponent(e.n + ' Nagpur tickets')}" target="_blank" rel="noopener">Find Info & Tickets ↗</a>`;
@@ -3420,7 +3401,7 @@ function renderDirectory(containerId, data, categoryFilter) {
   const catMap = isFood ? FC : PC;
 
   const cardsHtml = displayItems.map((item, idx) => {
-    const cardColor = CC[item.c] || '#FFD23F';
+    const cardColor = CC[item.c] || '#C4B5FD';
     const catName = catMap[item.c] || 'Curated';
 
     return `
@@ -4349,14 +4330,14 @@ async function generateEventFlyer(event) {
   ctx.fillRect(0, 0, 1080, 1350);
 
   const g2 = ctx.createRadialGradient(900, 1100, 0, 900, 1100, 700);
-  g2.addColorStop(0, '#FF3D8B88');
-  g2.addColorStop(1, '#FF3D8B00');
+  g2.addColorStop(0, '#A78BFA33');
+  g2.addColorStop(1, '#A78BFA00');
   ctx.fillStyle = g2;
   ctx.fillRect(0, 0, 1080, 1350);
 
-  // Outer Border & Hazard Stripes Accent
+  // Outer Border Accent
   ctx.lineWidth = 12;
-  ctx.strokeStyle = '#C6FF3D';
+  ctx.strokeStyle = '#C4B5FD';
   ctx.strokeRect(36, 36, 1008, 1278);
 
   // Top Header - Website Name & Domain
@@ -4364,12 +4345,12 @@ async function generateEventFlyer(event) {
   ctx.font = "800 64px 'Baloo 2', sans-serif";
   ctx.fillText('NAGPUR KHABAR', 70, 130);
 
-  ctx.fillStyle = '#C6FF3D';
+  ctx.fillStyle = '#C4B5FD';
   ctx.font = "700 32px 'Baloo 2', sans-serif";
   ctx.fillText('nagpurkhabar.in • City ka scene, sabse pehle', 70, 180);
 
   // Zero Mile Stamp Top Right
-  ctx.fillStyle = '#FF6B1A';
+  ctx.fillStyle = '#FDBA74';
   ctx.beginPath();
   ctx.arc(970, 140, 48, 0, Math.PI * 2);
   ctx.fill();
@@ -4380,7 +4361,7 @@ async function generateEventFlyer(event) {
   ctx.textAlign = 'left';
 
   // Card Box Container
-  const cardColor = CC[event.c] || '#FF6B1A';
+  const cardColor = CC[event.c] || '#C4B5FD';
   ctx.fillStyle = cardColor;
   ctx.beginPath();
   ctx.roundRect(70, 230, 940, 880, 40);
@@ -4431,7 +4412,7 @@ async function generateEventFlyer(event) {
   ctx.font = "700 30px 'Baloo 2', sans-serif";
   ctx.fillText('Discover more events, food & places on Nagpur Khabar', 70, 1180);
 
-  ctx.fillStyle = '#FFD23F';
+  ctx.fillStyle = '#C4B5FD';
   ctx.font = "700 28px 'Space Grotesk', monospace";
   ctx.fillText('🔗 nagpurkhabar.in • Zero Mile Scene', 70, 1225);
 
@@ -4651,7 +4632,7 @@ function openEventDetails(e, triggerEl, ev = null) {
   
   const isFree = (e.p || '').toLowerCase().includes('free') || !e.p;
   $('detPriceBadge').textContent = isFree ? 'FREE ENTRY' : (e.p || 'ENTRY PASS').toUpperCase();
-  $('detPriceBadge').style.background = isFree ? 'var(--l)' : 'var(--y)';
+  $('detPriceBadge').style.background = isFree ? '#A7F3D0' : '#BAE6FD';
   $('detPriceBadge').style.color = '#0D0B14';
 
   $('detCategoryPill').textContent = EC[e.c] || '⚡ CITY SCENE';
@@ -5016,7 +4997,7 @@ function burstConfetti() {
   canvas.height = window.innerHeight;
 
   const particles = [];
-  const colors = ['#FF6B1A', '#FF3D8B', '#C6FF3D', '#5CE1FF', '#FFD23F', '#FFFFFF'];
+  const colors = ['#FDBA74', '#C4B5FD', '#A7F3D0', '#BAE6FD', '#DDD6FE', '#FFFFFF'];
 
   for (let i = 0; i < 90; i++) {
     particles.push({
