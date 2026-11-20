@@ -3760,17 +3760,68 @@ formEl.onsubmit = e => {
     savePendingSubmissions(queue);
     updateQueueBadge();
 
+    // Trigger automated Email Dispatch to admin (966524b@gmail.com)
+    const emailPayload = {
+      _subject: `🔥 New Nagpur Khabar Event Submission: ${eventObj.n}`,
+      "Event Name": eventObj.n,
+      "Date": eventObj.d,
+      "Time": eventObj.t || "Time TBA",
+      "Venue": eventObj.v,
+      "Price": eventObj.p || "Free Entry",
+      "Category": EC[eventObj.c] || eventObj.c,
+      "Organiser": eventObj.org || "Not specified",
+      "WhatsApp / Phone": eventObj.phone || "Not provided",
+      "Ticket Link": eventObj.u || "None",
+      "Promo Code": eventObj.promo || "None",
+      "Discount": eventObj.discount || "None",
+      "Description": eventObj.det || "None",
+      "Poster": eventObj.poster && !eventObj.poster.startsWith('data:') ? eventObj.poster : (eventObj.poster ? "Attached image uploaded" : "None"),
+      "Submitted At": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      "Admin Approval Link": "https://nagpurkhabar.in/#admin",
+      _template: "table",
+      _captcha: "false"
+    };
+
+    fetch("https://formsubmit.co/ajax/966524b@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(emailPayload)
+    }).catch(err => console.warn("Email notification error:", err));
+
+    const waText = [
+      '🔥 *NEW EVENT SUBMISSION ON NAGPUR KHABAR*',
+      `📌 *Event:* ${eventObj.n}`,
+      `📅 *Date:* ${eventObj.d} (${eventObj.t || 'Time TBA'})`,
+      `📍 *Venue:* ${eventObj.v}`,
+      `🎟 *Price:* ${eventObj.p || 'Free'}`,
+      `🏷 *Category:* ${EC[eventObj.c] || eventObj.c}`,
+      `👤 *Organiser:* ${eventObj.org || 'Not stated'} (${eventObj.phone || 'No phone'})`,
+      eventObj.u ? `🔗 *Tickets:* ${eventObj.u}` : '',
+      eventObj.promo ? `🏷 *Promo:* ${eventObj.promo} (${eventObj.discount || ''})` : '',
+      eventObj.det ? `📝 *Details:* ${eventObj.det}` : '',
+      '',
+      '👉 Review & Publish: https://nagpurkhabar.in/#admin'
+    ].filter(Boolean).join('\n');
+
     $('formFeedbackMsg').innerHTML = `
-      <div style="background:#161224;border:2px solid var(--l);padding:14px;border-radius:10px;text-align:center;margin-top:10px;">
-        <div style="font-size:24px;margin-bottom:4px;">🎉</div>
-        <strong style="color:var(--l);font-size:15px;display:block;">Submitted to Editorial Queue!</strong>
-        <p style="font-size:13px;color:rgba(255,255,255,0.85);margin:6px 0 10px;">
-          Thanks for submitting "${esc(eventObj.n)}". The Nagpur Khabar editorial desk will review and publish it.
+      <div style="background:#161224;border:2px solid var(--l);padding:18px;border-radius:12px;text-align:center;margin-top:12px;">
+        <div style="font-size:28px;margin-bottom:6px;">🎉</div>
+        <strong style="color:var(--l);font-size:16px;display:block;">Submitted to Editorial Queue!</strong>
+        <p style="font-size:13.5px;color:rgba(255,255,255,0.85);margin:6px 0 14px;line-height:1.5;">
+          Thanks for submitting "<strong>${esc(eventObj.n)}</strong>". An email notification has been dispatched to the editorial desk.
         </p>
-        <button type="button" class="btn" onclick="closeEventFormDialog()" style="font-size:13px;padding:4px 12px;">Close</button>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="btn f" style="background:#25D366;border-color:#25D366;color:#0b3416;font-size:13.5px;padding:8px 16px;">
+            📲 Forward to Admin on WhatsApp
+          </a>
+          <button type="button" class="btn" onclick="closeEventFormDialog()" style="font-size:13.5px;padding:8px 16px;">Close</button>
+        </div>
       </div>
     `;
-    triggerToast('Event submitted to review queue!');
+    triggerToast('Event submitted & email notification sent!');
   }
 };
 
