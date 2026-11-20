@@ -1749,6 +1749,112 @@ dialog h2 {
   .f2, .f4 { display: none; }
   .card:hover { transform: none; }
 }
+
+/* Visitor Counter Styling */
+.foot-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.visitor-counter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #110e1a;
+  border: 2px solid var(--l);
+  box-shadow: 4px 4px 0 #000;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.vc-pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #25D366;
+  box-shadow: 0 0 10px #25D366;
+  animation: pulseDot 1.6s infinite ease-in-out;
+}
+.vc-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.vc-odometer {
+  display: inline-flex;
+  align-items: center;
+  background: #000;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 3px 12px;
+  border-radius: 6px;
+  color: var(--l);
+  font-family: 'Space Mono', monospace, monospace;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(198, 255, 61, 0.4);
+}
+.vc-sub {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+}
+
+/* Prototype Notice & Roadmap Box */
+.prototype-notice-box {
+  background: #181326;
+  border: 2px solid var(--y);
+  box-shadow: 4px 4px 0 var(--y);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 14px 0 18px;
+  color: #fff;
+}
+.prototype-notice-box .pn-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--y);
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.prototype-notice-box p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.88);
+}
+.prototype-notice-box .pn-next {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255,255,255,0.65);
+}
+.prototype-notice-box .pn-next strong {
+  color: var(--l);
+}
+.prototype-footer-note {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.04);
+  border-left: 3px solid var(--y);
+  border-radius: 0 8px 8px 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+}
+.prototype-footer-note strong {
+  color: #fff;
+}
+
 </style>
 </head>
 <body>
@@ -1998,7 +2104,17 @@ dialog h2 {
 <footer class="foot">
   <div class="mq"><div class="t"></div></div>
   <div class="w">
-    <span class="brand">Nagpur Khabar • <span style="color:var(--o);">Zero Mile Scene</span></span>
+    <div class="foot-top-row">
+      <span class="brand">Nagpur Khabar • <span style="color:var(--o);">Zero Mile Scene</span></span>
+      <div class="visitor-counter-badge" title="Live visitor counter (starts at 7,000)">
+        <span class="vc-pulse"></span>
+        <span class="vc-label">Live Visitor Counter:</span>
+        <span class="vc-odometer">
+          <span class="visitor-count-value">7,000</span>
+        </span>
+        <span class="vc-sub">Nagpurkars & counting</span>
+      </div>
+    </div>
     <div class="foot-links">
       <a href="#events">All Events</a>
       <a href="#food">Food Trails</a>
@@ -2010,7 +2126,14 @@ dialog h2 {
     <p class="disclaimer-text">
       Nagpur Khabar: Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules change, so check with the organiser or venue before you go.
     </p>
-    <p style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:12px;">
+
+    <!-- Prototype & Roadmap Note -->
+    <div class="prototype-footer-note">
+      <p><strong>Functional Prototype:</strong> This is a functional front-end prototype. The approval queue is simulated in the browser; real user accounts, database-backed publishing, WhatsApp Business API and automatic WhatsApp Channel posting still need backend integration.</p>
+      <p style="margin-top:6px;color:rgba(255,255,255,0.5);"><strong>Recommended Next Step:</strong> Build the production version with a proper admin dashboard, database, organiser submissions, approval workflow and WhatsApp integration.</p>
+    </div>
+
+    <p style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:14px;">
       Zero Mile City • Nagpur, Maharashtra • Made for the love of the city scene.
     </p>
   </div>
@@ -2030,6 +2153,19 @@ dialog h2 {
       <p style="color:var(--muted);font-size:14px;">Edit or create events live. Saves automatically to your browser and exports JSON.</p>
     </div>
     <button class="dialog-close" id="adminCloseBtn" aria-label="Close">✕</button>
+  </div>
+
+  <!-- Prototype Notice & Roadmap Box inside Admin Dialog -->
+  <div class="prototype-notice-box">
+    <div class="pn-header">
+      <span>⚡</span> Prototype & Production Roadmap
+    </div>
+    <p>
+      This is a functional front-end prototype. The approval queue is simulated in the browser; real user accounts, database-backed publishing, WhatsApp Business API and automatic WhatsApp Channel posting still need backend integration.
+    </p>
+    <p class="pn-next">
+      <strong>Recommended Next Step:</strong> Build the production version with a proper admin dashboard, database, organiser submissions, approval workflow and WhatsApp integration.
+    </p>
   </div>
 
   <div class="admin-toolbar">
@@ -2472,15 +2608,41 @@ const io = new IntersectionObserver(entries => {
 
 const observeCards = () => document.querySelectorAll('.r:not(.in)').forEach(el => io.observe(el));
 
+// Visitor counter logic (starts at 7,000)
+function getVisitorCount() {
+  const STORAGE_KEY = 'nk_visitor_counter_val';
+  const BASE_COUNT = 7000;
+  let val = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+  if (isNaN(val) || val < BASE_COUNT) {
+    val = BASE_COUNT;
+  }
+  if (!sessionStorage.getItem('nk_session_logged')) {
+    val += 1;
+    sessionStorage.setItem('nk_session_logged', '1');
+    localStorage.setItem(STORAGE_KEY, val.toString());
+  }
+  return val;
+}
+
+function updateVisitorCounters() {
+  const count = getVisitorCount();
+  const formatted = count.toLocaleString('en-IN');
+  document.querySelectorAll('.visitor-count-value').forEach(el => {
+    el.textContent = formatted;
+  });
+}
+
 // Render Stats
 function renderStats() {
   const activeEventsCount = EV.filter(e => e.d >= todayIso).length;
+  const count = getVisitorCount();
   $('st').innerHTML = `
     <span><b>${activeEventsCount}</b> Upcoming Events</span>
     <span><b>${FD.length}</b> Food Stops</span>
     <span><b>${PL.length}</b> Places</span>
-    <span><b>0</b> Cost to Discover</span>
+    <span><b>👁 <span class="visitor-count-value">${count.toLocaleString('en-IN')}</span></b> Visitors</span>
   `;
+  updateVisitorCounters();
 }
 renderStats();
 
