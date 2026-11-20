@@ -1521,6 +1521,56 @@ h2 em {
   align-items: flex-end;
   gap: 10px;
 }
+/* Prevent floating submit button from overlapping card action buttons on desktop */
+@media (min-width: 769px) {
+  .fab-container #addBtn {
+    display: none !important;
+  }
+}
+@media (max-width: 768px) {
+  .fab-container {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    z-index: 60;
+  }
+  .fab {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+  .event-list {
+    padding-bottom: 70px;
+  }
+}
+
+/* Admin Item Row Thumbnails & Priority Chips */
+.ar-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+.ar-priority {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--v);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 3px 8px;
+  border-radius: 6px;
+  min-width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.reorder-btn {
+  font-weight: 900 !important;
+  padding: 3px 10px !important;
+  font-size: 14px !important;
+  min-width: 32px;
+  text-align: center;
+}
 .fab {
   background: var(--v);
   color: var(--k);
@@ -2860,6 +2910,8 @@ dialog h2 {
   <div class="admin-tabs" style="display:flex;gap:10px;border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap;">
     <button class="btn f admin-tab-btn active" id="tabQueueBtn">📥 Submissions Queue (<span id="queueBadge">0</span>)</button>
     <button class="btn admin-tab-btn" id="tabPublishedBtn">📋 Published Events (<span id="publishedBadge">0</span>)</button>
+    <button class="btn admin-tab-btn" id="tabFoodBtn">🍜 Food CMS (<span id="foodBadge">0</span>)</button>
+    <button class="btn admin-tab-btn" id="tabPlacesBtn">🧭 Places CMS (<span id="placesBadge">0</span>)</button>
     <button class="btn admin-tab-btn" id="tabWhatsAppBtn">📢 WhatsApp Broadcast</button>
   </div>
 
@@ -2910,6 +2962,40 @@ dialog h2 {
         <button class="btn" id="refreshWhatsAppBlastBtn">↺ Refresh List</button>
       </div>
     </div>
+  </div>
+
+  <!-- Tab 4: Food CMS View -->
+  <div id="foodView" style="display:none;">
+    <div class="admin-toolbar">
+      <button class="btn f" id="adminNewFoodBtn" style="font-size:15px;padding:6px 18px;">＋ Add Food Spot</button>
+      <button class="btn" id="adminExportFoodBtn" style="font-size:15px;padding:6px 18px;">📋 Copy JSON</button>
+      <button class="btn" id="adminDownloadFoodBtn" style="font-size:15px;padding:6px 18px;">💾 Export File</button>
+      <button class="btn" id="adminResetFoodBtn" style="font-size:15px;padding:6px 18px;border-color:var(--p);color:var(--p);">↺ Reset Default Food</button>
+    </div>
+
+    <div style="margin: 12px 0;">
+      <input type="text" id="adminFoodFilterInput" class="admin-filter-input" placeholder="Filter food spots by name, area, or tag...">
+    </div>
+
+    <p id="adminFoodStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
+    <div class="admin-list-container" id="adminFoodList"></div>
+  </div>
+
+  <!-- Tab 5: Places CMS View -->
+  <div id="placesView" style="display:none;">
+    <div class="admin-toolbar">
+      <button class="btn f" id="adminNewPlaceBtn" style="font-size:15px;padding:6px 18px;">＋ Add Place</button>
+      <button class="btn" id="adminExportPlacesBtn" style="font-size:15px;padding:6px 18px;">📋 Copy JSON</button>
+      <button class="btn" id="adminDownloadPlacesBtn" style="font-size:15px;padding:6px 18px;">💾 Export File</button>
+      <button class="btn" id="adminResetPlacesBtn" style="font-size:15px;padding:6px 18px;border-color:var(--p);color:var(--p);">↺ Reset Default Places</button>
+    </div>
+
+    <div style="margin: 12px 0;">
+      <input type="text" id="adminPlacesFilterInput" class="admin-filter-input" placeholder="Filter places by name, area, or tag...">
+    </div>
+
+    <p id="adminPlacesStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
+    <div class="admin-list-container" id="adminPlacesList"></div>
   </div>
 </dialog>
 
@@ -3158,6 +3244,88 @@ dialog h2 {
   </form>
 </dialog>
 
+
+<!-- Directory Item (Food & Places) Add / Edit Dialog -->
+<dialog id="dirItemDialog">
+  <div class="dialog-header">
+    <div>
+      <h2 id="dirItemFormHeader">Edit Directory Item (Admin)</h2>
+      <p id="dirItemSubheader" style="color:var(--muted);font-size:14px;margin:0;">Update photography, descriptions, vibe chips, or priorities.</p>
+    </div>
+    <button class="dialog-close" id="dirItemCloseBtn" aria-label="Close">✕</button>
+  </div>
+
+  <form id="dirItemForm">
+    <input type="hidden" id="dirTypeVal" value="food">
+    <input type="hidden" id="dirIndexVal" value="-1">
+
+    <label class="full">
+      Name / Title *
+      <input id="dirNameInput" required placeholder="e.g. Soro Café or Deekshabhoomi">
+    </label>
+
+    <label>
+      Category *
+      <select id="dirCatSelect" required></select>
+    </label>
+
+    <label>
+      Price / Entry Tag
+      <input id="dirPriceInput" placeholder="e.g. ₹350 for two or Free Entry">
+    </label>
+
+    <label class="full">
+      Address / Landmark / Area *
+      <input id="dirAddressInput" required placeholder="e.g. Ram Nagar Square, Dharampeth">
+    </label>
+
+    <label class="full">
+      Top Badge
+      <input id="dirBadgeInput" placeholder="e.g. ⭐ 4.8 Top Pick or 🔥 Trending">
+    </label>
+
+    <label class="full">
+      Vibe Chips / Highlights (Comma-separated)
+      <input id="dirTagsInput" placeholder="e.g. ☕ Pour Overs, 🌱 Calm Vibe, 🥐 Bakery">
+    </label>
+
+    <!-- Photo Media Section with Live Preview & File Upload -->
+    <div class="full" style="background:rgba(255,255,255,0.03);border:2px dashed rgba(255,255,255,0.2);border-radius:12px;padding:14px;margin-bottom:8px;">
+      <label style="display:block;margin-bottom:6px;font-weight:700;">
+        📸 Curated Photography (HD Photo URL or Upload)
+        <span style="font-size:12.5px;color:var(--muted);display:block;font-weight:400;margin-top:2px;">Paste high-res Unsplash/CDN URL or upload an image file.</span>
+      </label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;">
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File:</label>
+          <input type="file" id="dirImgFileInput" accept="image/*" style="font-size:13px;color:var(--muted);background:none;border:none;padding:0;">
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Or Direct Image URL:</label>
+          <input id="dirImgInput" required type="url" placeholder="https://images.unsplash.com/photo-...">
+        </div>
+      </div>
+      <div id="dirImgPreviewWrap" style="margin-top:12px;display:flex;align-items:center;gap:14px;background:rgba(0,0,0,0.3);padding:8px 12px;border-radius:8px;">
+        <img id="dirImgPreview" src="" alt="Photo preview" style="width:75px;height:55px;object-fit:cover;border-radius:6px;border:1.5px solid var(--v);">
+        <div>
+          <span style="font-size:13px;color:var(--v);font-weight:700;display:block;">✓ High-Resolution Photo Ready</span>
+          <span style="font-size:11.5px;color:var(--muted);">Displayed in 3D perspective card.</span>
+        </div>
+      </div>
+    </div>
+
+    <label class="full">
+      Description / Curated Story *
+      <textarea id="dirDescInput" rows="3" required placeholder="What makes this spot special, signature dishes or historic significance..."></textarea>
+    </label>
+
+    <div class="full" style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+      <button class="btn f" type="submit" id="dirItemSubmitBtn">💾 Save Changes</button>
+      <button class="btn" type="button" id="dirItemCancelBtn">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
 <!-- Share Preview Dialog (WhatsApp & Instagram with Image and Text) -->
 <dialog id="shareDialog">
   <div class="dialog-header">
@@ -3193,49 +3361,465 @@ dialog h2 {
 
 <!-- Raw Embedded Initial Dataset -->
 <script type="application/json" id="rawEventsData">[
-  {"d": "2026-11-20", "n": "Orange City Literature Festival 2026 (day 1 of 3)", "c": "a", "v": "Chitnavis Centre, Civil Lines", "p": "Free entry", "t": "12:00 pm onwards", "org": "Orange City Literature Festival (OCLF)", "u": "https://oclfnagpur.com", "det": "The 8th Orange City Literature Festival (OCLF): talks with authors and speakers, workshops, music, a flea market and stalls, across three days.\nEntry is free with registration. Session timings will be on oclfnagpur.com.", "poster": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&auto=format&fit=crop&q=80"},
-  {"d": "2026-11-20", "n": "Friday Night Live Music ft. Saaz", "c": "m", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "8:00 pm", "pv": "District", "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets", "org": "The Studs Sports Bar", "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur.", "poster": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=80"},
-  {"d": "2026-11-20", "n": "Kamp Kirvah", "c": "k", "v": "New Life Christian", "p": "Free", "t": "5:00 pm", "org": "New Life Youth Community", "det": "Youth community gathering featuring acoustic worship, fellowship, snacks, and inspirational discussions.", "poster": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&auto=format&fit=crop&q=80"},
-  {"d": "2026-11-21", "n": "COSCON × Ōta TOKYO: Anime & Pop-Culture Fest", "c": "e", "v": "Sequel Toyota, Nagpur", "p": "Book on BMS", "t": "11:00 am onwards", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/activities/coscon-x-ota-tokyo/ET00517349", "org": "Ōta TOKYO & COSCON India", "det": "🎌 NAGPUR, GET READY FOR AN ANIME TAKEOVER!\nCOSCON × Ōta TOKYO is bringing Japanese anime and pop-culture vibes to Orange City! 🍥\n\nTwo days packed with:\n🎭 Cosplay & talent contests\n🎤 J-pop live performances\n🍜 Japanese food\n🎮 Anime games & merchandise\n🎨 Workshops and live shows\n\n✨ Meet Sonal Kaushal, Kanapon, Aizawa Hitomi and Marina.\nFeaturing Miraiskirt and Aria Cosplay!\n👨‍👩‍👧 All ages welcome!", "poster": "https://assets-in.bmscdn.com/nmcms/events/banner/desktop/media-desktop-coscon-x-ota-tokyo-0-2026-10-30-t-11-0-17.jpg"},
-  {"d": "2026-11-21", "n": "Nagpur Airshow: Suryakiran Aerobatic Team Air Display", "c": "k", "v": "Air Force Station Nagpur, Vayusena Nagar", "p": "Free entry", "t": "9:00 am", "org": "IAF: Sarang Helicopter Display Team and Suryakiran Aerobatic Team", "det": "The Suryakiran Aerobatic Team presents an aerobatic display at Air Force Station Nagpur. The aerial performance features nine aircraft taking to the skies in a coordinated display of precision, flying skills and teamwork, offering spectators an opportunity to witness an aircraft display in Nagpur.", "poster": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&auto=format&fit=crop&q=80"},
-  {"d": "2026-11-21", "n": "PAPER CRAFT FUN! Create, Cut, Fold & Decorate", "c": "a", "v": "Reading Keeda Library, Rahate Colony", "p": "Paid, ₹120", "t": "10:30 am – 11:30 am", "org": "Reading Keeda Library", "det": "Fun hands-on creative crafting workshop for kids and creative minds. Create, cut, fold and decorate unique paper craft souvenirs.", "poster": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&auto=format&fit=crop&q=80"},
-  {"d": "2026-11-21", "n": "Farewell: An Entropy of Separation (18+)", "c": "a", "v": "Rangmandap, Bajaj Nagar", "p": "Paid, ₹1,000", "t": "12:00 pm", "org": "Rangmandap Theatre Guild", "det": "An evocative, intense experimental theatrical production exploring separation, memory, and entropy in contemporary lives."},
-  {"d": "2026-11-21", "n": "Marathi Film Festival (मराठी फिल्म फेस्टिव्हल)", "c": "a", "v": "Vanamati Hall, Gorepeth", "p": "Free entry", "t": "12:30 pm – 2:45 pm", "org": "Vidarbha Cine Parishad", "det": "Special curation of award-winning Marathi cinema, documentary shorts, and discussions with regional filmmakers."},
-  {"d": "2026-11-21", "n": "Chelsea vs Leeds screening", "c": "s", "v": "The Studs Sports Bar & Grill", "p": "₹199 onwards", "t": "8:30 pm", "pv": "District", "u": "https://www.district.in/events/live-screening-of-chelsea-vs-leeds-at-the-studs-nagpur-nov21-2026-buy-tickets", "org": "Nagpur Chelsea Supporters Club", "det": "Watch the Premier League battle on stadium-sized screens with full stadium audio and food deals."},
-  {"d": "2026-11-21", "n": "Newcastle United vs Arsenal screening", "c": "s", "v": "The Studs Sports Bar & Grill", "p": "₹199 onwards", "t": "11:00 pm", "pv": "District", "u": "https://www.district.in/events/live-screening-of-newcastle-united-vs-arsenal-at-the-studs-nagpur-nov21-2026-buy-tickets", "org": "Arsenal Nagpur Supporters Club", "det": "Midnight clash between Newcastle and Arsenal. High voltage EPL screening with fellow fans."},
-  {"d": "2026-11-21", "n": "Orator of the Month", "c": "k", "v": "Amrut Bhavan", "p": "Free", "t": "9:00 am–1:00 pm", "org": "Nagpur Toastmasters & Debating Society", "det": "Public speaking competition and speech showcase featuring local youth orators and debate rounds."},
-  {"d": "2026-11-21", "n": "Once Upon a Time: adventure night out", "c": "f", "v": "Kamptee Road, near 11 km milestone", "p": "Check organiser", "t": "4:00 pm Sat to 9:30 am Sun", "org": "Nagpur Outdoor Campers", "det": "Overnight stargazing, bonfire stories, acoustic guitar circles, and morning nature trek."},
-  {"d": "2026-11-22", "n": "COSCON × Ōta TOKYO (Day 2 Finale)", "c": "e", "v": "Sequel Toyota, Nagpur", "p": "Book on BMS", "t": "11:00 am onwards", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/activities/coscon-x-ota-tokyo/ET00517349", "org": "Ōta TOKYO & COSCON India", "det": "Day 2 Grand Finale of COSCON × Ōta TOKYO anime fest! Cosplay championships, J-pop live performances, voice-artist meet & greets, anime merchandise, and Japanese food stalls.", "poster": "https://assets-in.bmscdn.com/nmcms/events/banner/desktop/media-desktop-coscon-x-ota-tokyo-0-2026-10-30-t-11-0-17.jpg"},
-  {"d": "2026-11-22", "n": "Kavya Drishti: All India Kavi Sammelan", "c": "a", "v": "Suresh Bhatt Sabhagruh, Reshimbag", "p": "Donor passes ₹1,000–5,000", "t": "6:00 pm onwards", "org": "Rashtriya Kavi Sangam", "det": "Prestigious national poetry conference bringing India’s acclaimed poets, hasya kavis, and shayars on one grand stage."},
-  {"d": "2026-11-22", "n": "Liverpool vs Manchester United screening", "c": "s", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "10:00 pm", "pv": "District", "u": "https://www.district.in/events/live-screening-of-liverpool-vs-manchester-united-at-the-studs-nagpur-nov22-2026-buy-tickets", "org": "Nagpur Football Fans", "det": "The biggest rivalry in English football on massive projection with chants, food, and beverage combos."},
-  {"d": "2026-11-22", "n": "Bhumika (performance)", "c": "a", "v": "Vasantrao Deshpande Hall", "p": "Check organiser", "t": "1:30 pm", "org": "Deshpande Hall Trust", "det": "Dramatic classical dance and acting rendition of historical and mythological narratives."},
-  {"d": "2026-11-26", "n": "Walk for Sanvidhan 2026", "c": "k", "v": "Annabhau Sathe Square, Deekshabhoomi", "p": "Free", "t": "7:00–10:00 am", "org": "Sanvidhan Foundation", "det": "Annual commemorative morning walk upholding constitutional values and unity, ending at Deekshabhoomi."},
-  {"d": "2026-11-26", "n": "Agrovision 2026 (26–29 Nov)", "c": "e", "v": "RTMNU Campus Ground", "p": "Free registration", "t": "10:00 am – 6:00 pm", "org": "Agrovision Advisory Council", "det": "Central India's premier agricultural expo with 300+ stalls, modern farming workshops, dairy tech, and farmer symposiums."},
-  {"d": "2026-11-27", "n": "Tree lighting & cake mixing", "c": "f", "v": "VR Nagpur", "p": "Free", "t": "4:00–6:00 pm", "org": "VR Mall Management", "det": "Festive season kick-off with celebrity chefs, traditional Christmas fruit cake mixing, carols, and tree lighting."},
-  {"d": "2026-11-27", "n": "Treak Ninja Community Meetup", "c": "k", "v": "Urban Nukkad", "p": "Free", "t": "7:00 pm", "org": "Treak Ninja Explorers", "det": "Catch-up for hikers and trekkers planning winter weekend expeditions to Satpura and Chikhaldara."},
-  {"d": "2026-11-29", "n": "Open Mic by Arz Kiya Hai", "c": "c", "v": "West Coast Cafe", "p": "₹149 onwards", "t": "5:00–7:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/open-mic-nagpur-by-arz-kiya-hai/ET00455359", "org": "Arz Kiya Hai", "det": "Cozy open mic evening for poetry, storytelling, stand-up comedy, and acoustic music."},
-  {"d": "2026-11-29", "n": "Vipul Goyal live in Nagpur", "c": "c", "v": "Chitnavis Center", "p": "₹1,099", "t": "6:15 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/vipul-goyal-live-in-nagpur/ET00391343", "org": "The Viral Fever & Live Comedy Club", "det": "The star of 'Humorously Yours' brings his brand new stand-up special to Chitnavis Centre."},
-  {"d": "2026-11-29", "n": "Arogya Classic: bodybuilding & fitness expo", "c": "s", "v": "Parwana Bhawan", "p": "₹300 onwards", "t": "9:00 am–10:00 pm", "pv": "District", "u": "https://www.district.in/events/arogya-classic-season-5-bodybuilding-championship-fitness-expo-2026-nov29-2026-buy-tickets", "org": "Arogya Fitness Federation", "det": "Season 5 bodybuilding championships, powerlifting demos, health supplements exhibition, and athlete seminars."},
-  {"d": "2026-12-04", "n": "Destination Wedding Exhibition", "c": "e", "v": "Center Point Hotel, Ramdaspeth", "p": "Check organiser", "t": "6:00 pm onwards", "org": "Wedding Sutra Exhibitions", "det": "Luxury wedding curators, bridal fashion couturiers, and destination planners showcase the latest trends."},
-  {"d": "2026-12-06", "n": "Harshit Mahawar stand-up", "c": "c", "v": "The Comedy Remedy Club", "p": "₹399 onwards", "t": "6:00 pm", "org": "Comedy Remedy Club", "det": "Sharp observational humor and witty crowd banter in an intimate club setup."},
-  {"d": "2026-12-11", "n": "Namaste Trump: Avinash Agarwal", "c": "c", "v": "The Buty House", "p": "₹799 onwards", "t": "8:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/namaste-trump-a-comedy-show-by-avinash-agarwal/ET00515824", "org": "The Buty House Cultural Space", "det": "Avinash Agarwal's solo satirical standup on modern politics, corporate life, and cultural quirks."},
-  {"d": "2026-12-11", "n": "The Yellow Diary India Tour", "c": "m", "v": "Two Joes Coliseum, Panjari Farm", "p": "₹799 onwards", "t": "9:00 pm", "org": "Two Joes Live Events", "det": "Alt-rock sensations The Yellow Diary perform 'Roz Roz', 'Marz', 'Rab Raakha' and fresh tracks under the stars.", "promo": "NAGPURKHABAR", "discount": "10% OFF on Passes"},
-  {"d": "2026-12-11", "n": "Indomach Nagpur 2026 (11–14 Dec)", "c": "e", "v": "RTMNU campus", "p": "Verify with organiser", "t": "10:00 am onwards", "org": "Indomach Industrial Exhibitions", "det": "Central India's leading B2B industrial machinery and engineering expo."},
-  {"d": "2026-12-12", "n": "Fashionista Nagpur Exhibition (12–13 Dec)", "c": "e", "v": "Hotel Centre Point", "p": "Free entry", "t": "11:00 am–9:00 pm", "org": "Fashionista Fashion Exhibitions", "det": "Designer wear, festive kurtis, lifestyle accessories, and jewellery from top designers across India."},
-  {"d": "2026-12-17", "n": "Ghazal Ki Mehfil: Ranjeet Rajwada", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "Check organiser", "t": "8:30 pm", "org": "Swar Sanjeevani Trust", "det": "An enchanting night of classical ghazals and nazms by the acclaimed vocalist Ranjeet Rajwada."},
-  {"d": "2026-12-18", "n": "Gaurav Gupta live in Nagpur", "c": "c", "v": "Suresh Bhat Auditorium", "p": "₹1,099 onwards", "t": "9:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/gaurav-gupta-live-in-nagpur/ET00523435", "org": "Red Line Productions", "det": "Baniya comedy King Gaurav Gupta takes over Suresh Bhat Sabhagruh with his hilarious take on Punjabi/Baniya families."},
-  {"d": "2026-12-19", "n": "Kahanibaaz by Ashish Vidyarthi", "c": "a", "v": "Raisoni Auditorium", "p": "₹499 onwards", "t": "7:30 pm", "pv": "District", "u": "https://www.district.in/events/kahanibaaz-by-ashish-vidyarthi-nagpur-dec19-2026-buy-tickets", "org": "Avid Miner & Raisoni Group", "det": "National Award-winning actor Ashish Vidyarthi shares captivating life stories, laughter, and wisdom."},
-  {"d": "2026-12-19", "n": "Chirag Panjwani live", "c": "c", "v": "Rangmandap", "p": "₹699", "t": "7:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/chirag-panjwani-live/ET00420747", "org": "Punchliners Comedy", "det": "Fresh punchlines, witty stories, and lively relatable humor live on stage."},
-  {"d": "2026-12-20", "n": "Alzheimer’s Awareness Walk", "c": "k", "v": "Officer’s Club, Civil Lines", "p": "Free", "t": "7:00 am", "org": "Nagpur Neurological Society", "det": "Community walk and awareness meet promoting brain health and dementia support."},
-  {"d": "2026-12-20", "n": "Mere Yaar Ki Shaadi: Aakash Mehta", "c": "c", "v": "Rangmandap", "p": "₹499", "t": "7:30 pm", "org": "Laughter Therapy", "det": "Aakash Mehta's hit special about friendship, growing up, and chaotic Indian weddings."},
-  {"d": "2026-12-25", "n": "Classically Pure: Rahul Deshpande", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "₹499 onwards", "t": "6:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/classically-pure-rahul-deshpande/etq8762897", "org": "Deshpande Music Academy", "det": "Renowned classical maestro Rahul Deshpande presents Natyasangeet, abhangas, and bandishes in tribute to Vasantrao Deshpande."},
-  {"d": "2026-12-27", "n": "Aawaz-e-Ishq", "c": "m", "v": "Shri Sai Sabhagruha", "p": "₹249 onwards", "t": "6:30 pm", "org": "Mehfil Events", "det": "Musical evening dedicated to classic romantic melodies and acoustic tributes."},
-  {"d": "2027-01-23", "n": "Bharat Brands Conclave 2027", "c": "e", "v": "IIM Nagpur, Dahegaon", "p": "₹1,230 onwards", "t": "9:30 am onwards", "pv": "District", "u": "https://www.district.in/events/bharat-brands-conclave-2027-3rd-edition-jan16-2027-buy-tickets", "org": "IIM Nagpur E-Cell", "det": "Third edition of Central India's premier leadership and branding summit uniting founders and CXOs."},
-  {"d": "2027-01-30", "n": "Papon live in concert", "c": "m", "v": "Venue to be announced", "p": "₹999 onwards", "t": "7:00 pm", "pv": "District", "u": "https://www.district.in/events/papon-live-in-concert-nagpur-2027-buy-tickets", "org": "Orange Wave Events", "det": "Papon and his band perform their soul-stirring hits: Moh Moh Ke Dhaage, Kyon, Kaun Mera, and folk anthems."},
-  {"d": "2027-02-06", "n": "Osho Jain: Mere Ghar Chalo tour", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "Check organiser", "t": "7:00–9:00 pm", "org": "Indie Music Season", "det": "Indie singer-songwriter Osho Jain performs heartfelt acoustic poetry and soulful songs."},
-  {"d": "2027-02-13", "n": "Roohani Safar: Shujaat Khan", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "₹299 onwards", "t": "6:00 pm", "org": "Sangeet Kala Kendra", "det": "Sitar maestro and vocalist Ustad Shujaat Khan weaves Hindustani classical mastery with Sufiana poetry."},
-  {"d": "2027-02-20", "n": "Going Nowhere by Sahil Shah", "c": "c", "v": "Rangmandap", "p": "Check organiser", "t": "8:30 pm", "org": "East India Comedy", "det": "Sahil Shah returns to Nagpur with high-energy silliness, puns, and existential hilarity."},
-  {"d": "2027-03-22", "n": "Holi Special Celebration", "c": "f", "v": "Gorewada Vishakha Society", "p": "Free", "t": "12:30 pm", "org": "Gorewada Community Trust", "det": "Organic gulal celebration, dhol tasha beats, rain dance setup, and traditional puran poli feasts."}
+  {
+    "d": "2026-11-22",
+    "n": "COSCON × Ōta TOKYO (Day 2 Finale)",
+    "c": "e",
+    "v": "Sequel Toyota, Nagpur",
+    "p": "Book on BMS",
+    "t": "11:00 am onwards",
+    "pv": "BookMyShow",
+    "u": "https://in.bookmyshow.com/activities/coscon-x-ota-tokyo/ET00517349",
+    "org": "Ōta TOKYO & COSCON India",
+    "det": "Day 2 Grand Finale of COSCON × Ōta TOKYO anime fest! Cosplay championships, J-pop live performances, voice-artist meet & greets, anime merchandise, and Japanese food stalls.",
+    "poster": "https://assets-in.bmscdn.com/nmcms/events/banner/desktop/media-desktop-coscon-x-ota-tokyo-0-2026-10-30-t-11-0-17.jpg"
+  },
+  {
+    "d": "2026-11-21",
+    "n": "Nagpur Airshow: Suryakiran Aerobatic Team Air Display",
+    "c": "k",
+    "v": "Air Force Station Nagpur, Vayusena Nagar",
+    "p": "Free entry",
+    "t": "9:00 am",
+    "org": "IAF: Sarang Helicopter Display Team and Suryakiran Aerobatic Team",
+    "det": "The Suryakiran Aerobatic Team presents an aerobatic display at Air Force Station Nagpur. The aerial performance features nine aircraft taking to the skies in a coordinated display of precision, flying skills and teamwork, offering spectators an opportunity to witness an aircraft display in Nagpur.",
+    "poster": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "d": "2026-11-20",
+    "n": "Orange City Literature Festival 2026 (day 1 of 3)",
+    "c": "a",
+    "v": "Chitnavis Centre, Civil Lines",
+    "p": "Free entry",
+    "t": "12:00 pm onwards",
+    "org": "Orange City Literature Festival (OCLF)",
+    "u": "https://oclfnagpur.com",
+    "det": "The 8th Orange City Literature Festival (OCLF): talks with authors and speakers, workshops, music, a flea market and stalls, across three days.\nEntry is free with registration. Session timings will be on oclfnagpur.com.",
+    "poster": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "d": "2026-11-20",
+    "n": "Friday Night Live Music ft. Saaz",
+    "c": "m",
+    "v": "The Studs Sports Bar & Grill",
+    "p": "₹499 onwards",
+    "t": "8:00 pm",
+    "pv": "District",
+    "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets",
+    "org": "The Studs Sports Bar",
+    "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur.",
+    "poster": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "d": "2026-11-20",
+    "n": "Kamp Kirvah",
+    "c": "k",
+    "v": "New Life Christian",
+    "p": "Free",
+    "t": "5:00 pm",
+    "org": "New Life Youth Community",
+    "det": "Youth community gathering featuring acoustic worship, fellowship, snacks, and inspirational discussions.",
+    "poster": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "d": "2026-11-21",
+    "n": "PAPER CRAFT FUN! Create, Cut, Fold & Decorate",
+    "c": "a",
+    "v": "Reading Keeda Library, Rahate Colony",
+    "p": "Paid, ₹120",
+    "t": "10:30 am – 11:30 am",
+    "org": "Reading Keeda Library",
+    "det": "Fun hands-on creative crafting workshop for kids and creative minds. Create, cut, fold and decorate unique paper craft souvenirs.",
+    "poster": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&auto=format&fit=crop&q=80"
+  },
+  {
+    "d": "2026-11-21",
+    "n": "Farewell: An Entropy of Separation (18+)",
+    "c": "a",
+    "v": "Rangmandap, Bajaj Nagar",
+    "p": "Paid, ₹1,000",
+    "t": "12:00 pm",
+    "org": "Rangmandap Theatre Guild",
+    "det": "An evocative, intense experimental theatrical production exploring separation, memory, and entropy in contemporary lives."
+  },
+  {
+    "d": "2026-11-21",
+    "n": "Marathi Film Festival (मराठी फिल्म फेस्टिव्हल)",
+    "c": "a",
+    "v": "Vanamati Hall, Gorepeth",
+    "p": "Free entry",
+    "t": "12:30 pm – 2:45 pm",
+    "org": "Vidarbha Cine Parishad",
+    "det": "Special curation of award-winning Marathi cinema, documentary shorts, and discussions with regional filmmakers."
+  },
+  {
+    "d": "2026-11-21",
+    "n": "Chelsea vs Leeds screening",
+    "c": "s",
+    "v": "The Studs Sports Bar & Grill",
+    "p": "₹199 onwards",
+    "t": "8:30 pm",
+    "pv": "District",
+    "u": "https://www.district.in/events/live-screening-of-chelsea-vs-leeds-at-the-studs-nagpur-nov21-2026-buy-tickets",
+    "org": "Nagpur Chelsea Supporters Club",
+    "det": "Watch the Premier League battle on stadium-sized screens with full stadium audio and food deals."
+  },
+  {
+    "d": "2026-11-21",
+    "n": "Newcastle United vs Arsenal screening",
+    "c": "s",
+    "v": "The Studs Sports Bar & Grill",
+    "p": "₹199 onwards",
+    "t": "11:00 pm",
+    "pv": "District",
+    "u": "https://www.district.in/events/live-screening-of-newcastle-united-vs-arsenal-at-the-studs-nagpur-nov21-2026-buy-tickets",
+    "org": "Arsenal Nagpur Supporters Club",
+    "det": "Midnight clash between Newcastle and Arsenal. High voltage EPL screening with fellow fans."
+  },
+  {
+    "d": "2026-11-21",
+    "n": "Orator of the Month",
+    "c": "k",
+    "v": "Amrut Bhavan",
+    "p": "Free",
+    "t": "9:00 am–1:00 pm",
+    "org": "Nagpur Toastmasters & Debating Society",
+    "det": "Public speaking competition and speech showcase featuring local youth orators and debate rounds."
+  },
+  {
+    "d": "2026-11-21",
+    "n": "Once Upon a Time: adventure night out",
+    "c": "f",
+    "v": "Kamptee Road, near 11 km milestone",
+    "p": "Check organiser",
+    "t": "4:00 pm Sat to 9:30 am Sun",
+    "org": "Nagpur Outdoor Campers",
+    "det": "Overnight stargazing, bonfire stories, acoustic guitar circles, and morning nature trek."
+  },
+  {
+    "d": "2026-11-22",
+    "n": "Kavya Drishti: All India Kavi Sammelan",
+    "c": "a",
+    "v": "Suresh Bhatt Sabhagruh, Reshimbag",
+    "p": "Donor passes ₹1,000–5,000",
+    "t": "6:00 pm onwards",
+    "org": "Rashtriya Kavi Sangam",
+    "det": "Prestigious national poetry conference bringing India’s acclaimed poets, hasya kavis, and shayars on one grand stage."
+  },
+  {
+    "d": "2026-11-22",
+    "n": "Liverpool vs Manchester United screening",
+    "c": "s",
+    "v": "The Studs Sports Bar & Grill",
+    "p": "₹499 onwards",
+    "t": "10:00 pm",
+    "pv": "District",
+    "u": "https://www.district.in/events/live-screening-of-liverpool-vs-manchester-united-at-the-studs-nagpur-nov22-2026-buy-tickets",
+    "org": "Nagpur Football Fans",
+    "det": "The biggest rivalry in English football on massive projection with chants, food, and beverage combos."
+  },
+  {
+    "d": "2026-11-22",
+    "n": "Bhumika (performance)",
+    "c": "a",
+    "v": "Vasantrao Deshpande Hall",
+    "p": "Check organiser",
+    "t": "1:30 pm",
+    "org": "Deshpande Hall Trust",
+    "det": "Dramatic classical dance and acting rendition of historical and mythological narratives."
+  },
+  {
+    "d": "2026-11-26",
+    "n": "Walk for Sanvidhan 2026",
+    "c": "k",
+    "v": "Annabhau Sathe Square, Deekshabhoomi",
+    "p": "Free",
+    "t": "7:00–10:00 am",
+    "org": "Sanvidhan Foundation",
+    "det": "Annual commemorative morning walk upholding constitutional values and unity, ending at Deekshabhoomi."
+  },
+  {
+    "d": "2026-11-26",
+    "n": "Agrovision 2026 (26–29 Nov)",
+    "c": "e",
+    "v": "RTMNU Campus Ground",
+    "p": "Free registration",
+    "t": "10:00 am – 6:00 pm",
+    "org": "Agrovision Advisory Council",
+    "det": "Central India's premier agricultural expo with 300+ stalls, modern farming workshops, dairy tech, and farmer symposiums."
+  },
+  {
+    "d": "2026-11-27",
+    "n": "Tree lighting & cake mixing",
+    "c": "f",
+    "v": "VR Nagpur",
+    "p": "Free",
+    "t": "4:00–6:00 pm",
+    "org": "VR Mall Management",
+    "det": "Festive season kick-off with celebrity chefs, traditional Christmas fruit cake mixing, carols, and tree lighting."
+  },
+  {
+    "d": "2026-11-27",
+    "n": "Treak Ninja Community Meetup",
+    "c": "k",
+    "v": "Urban Nukkad",
+    "p": "Free",
+    "t": "7:00 pm",
+    "org": "Treak Ninja Explorers",
+    "det": "Catch-up for hikers and trekkers planning winter weekend expeditions to Satpura and Chikhaldara."
+  },
+  {
+    "d": "2026-11-29",
+    "n": "Open Mic by Arz Kiya Hai",
+    "c": "c",
+    "v": "West Coast Cafe",
+    "p": "₹149 onwards",
+    "t": "5:00–7:00 pm",
+    "pv": "BookMyShow",
+    "u": "https://in.bookmyshow.com/events/open-mic-nagpur-by-arz-kiya-hai/ET00455359",
+    "org": "Arz Kiya Hai",
+    "det": "Cozy open mic evening for poetry, storytelling, stand-up comedy, and acoustic music."
+  },
+  {
+    "d": "2026-11-29",
+    "n": "Vipul Goyal live in Nagpur",
+    "c": "c",
+    "v": "Chitnavis Center",
+    "p": "₹1,099",
+    "t": "6:15 pm",
+    "pv": "BookMyShow",
+    "u": "https://in.bookmyshow.com/events/vipul-goyal-live-in-nagpur/ET00391343",
+    "org": "The Viral Fever & Live Comedy Club",
+    "det": "The star of 'Humorously Yours' brings his brand new stand-up special to Chitnavis Centre."
+  },
+  {
+    "d": "2026-11-29",
+    "n": "Arogya Classic: bodybuilding & fitness expo",
+    "c": "s",
+    "v": "Parwana Bhawan",
+    "p": "₹300 onwards",
+    "t": "9:00 am–10:00 pm",
+    "pv": "District",
+    "u": "https://www.district.in/events/arogya-classic-season-5-bodybuilding-championship-fitness-expo-2026-nov29-2026-buy-tickets",
+    "org": "Arogya Fitness Federation",
+    "det": "Season 5 bodybuilding championships, powerlifting demos, health supplements exhibition, and athlete seminars."
+  },
+  {
+    "d": "2026-12-04",
+    "n": "Destination Wedding Exhibition",
+    "c": "e",
+    "v": "Center Point Hotel, Ramdaspeth",
+    "p": "Check organiser",
+    "t": "6:00 pm onwards",
+    "org": "Wedding Sutra Exhibitions",
+    "det": "Luxury wedding curators, bridal fashion couturiers, and destination planners showcase the latest trends."
+  },
+  {
+    "d": "2026-12-06",
+    "n": "Harshit Mahawar stand-up",
+    "c": "c",
+    "v": "The Comedy Remedy Club",
+    "p": "₹399 onwards",
+    "t": "6:00 pm",
+    "org": "Comedy Remedy Club",
+    "det": "Sharp observational humor and witty crowd banter in an intimate club setup."
+  },
+  {
+    "d": "2026-12-11",
+    "n": "Namaste Trump: Avinash Agarwal",
+    "c": "c",
+    "v": "The Buty House",
+    "p": "₹799 onwards",
+    "t": "8:00 pm",
+    "pv": "BookMyShow",
+    "u": "https://in.bookmyshow.com/events/namaste-trump-a-comedy-show-by-avinash-agarwal/ET00515824",
+    "org": "The Buty House Cultural Space",
+    "det": "Avinash Agarwal's solo satirical standup on modern politics, corporate life, and cultural quirks."
+  },
+  {
+    "d": "2026-12-11",
+    "n": "The Yellow Diary India Tour",
+    "c": "m",
+    "v": "Two Joes Coliseum, Panjari Farm",
+    "p": "₹799 onwards",
+    "t": "9:00 pm",
+    "org": "Two Joes Live Events",
+    "det": "Alt-rock sensations The Yellow Diary perform 'Roz Roz', 'Marz', 'Rab Raakha' and fresh tracks under the stars.",
+    "promo": "NAGPURKHABAR",
+    "discount": "10% OFF on Passes"
+  },
+  {
+    "d": "2026-12-11",
+    "n": "Indomach Nagpur 2026 (11–14 Dec)",
+    "c": "e",
+    "v": "RTMNU campus",
+    "p": "Verify with organiser",
+    "t": "10:00 am onwards",
+    "org": "Indomach Industrial Exhibitions",
+    "det": "Central India's leading B2B industrial machinery and engineering expo."
+  },
+  {
+    "d": "2026-12-12",
+    "n": "Fashionista Nagpur Exhibition (12–13 Dec)",
+    "c": "e",
+    "v": "Hotel Centre Point",
+    "p": "Free entry",
+    "t": "11:00 am–9:00 pm",
+    "org": "Fashionista Fashion Exhibitions",
+    "det": "Designer wear, festive kurtis, lifestyle accessories, and jewellery from top designers across India."
+  },
+  {
+    "d": "2026-12-17",
+    "n": "Ghazal Ki Mehfil: Ranjeet Rajwada",
+    "c": "m",
+    "v": "Vasantrao Deshpande Hall",
+    "p": "Check organiser",
+    "t": "8:30 pm",
+    "org": "Swar Sanjeevani Trust",
+    "det": "An enchanting night of classical ghazals and nazms by the acclaimed vocalist Ranjeet Rajwada."
+  },
+  {
+    "d": "2026-12-18",
+    "n": "Gaurav Gupta live in Nagpur",
+    "c": "c",
+    "v": "Suresh Bhat Auditorium",
+    "p": "₹1,099 onwards",
+    "t": "9:00 pm",
+    "pv": "BookMyShow",
+    "u": "https://in.bookmyshow.com/events/gaurav-gupta-live-in-nagpur/ET00523435",
+    "org": "Red Line Productions",
+    "det": "Baniya comedy King Gaurav Gupta takes over Suresh Bhat Sabhagruh with his hilarious take on Punjabi/Baniya families."
+  },
+  {
+    "d": "2026-12-19",
+    "n": "Kahanibaaz by Ashish Vidyarthi",
+    "c": "a",
+    "v": "Raisoni Auditorium",
+    "p": "₹499 onwards",
+    "t": "7:30 pm",
+    "pv": "District",
+    "u": "https://www.district.in/events/kahanibaaz-by-ashish-vidyarthi-nagpur-dec19-2026-buy-tickets",
+    "org": "Avid Miner & Raisoni Group",
+    "det": "National Award-winning actor Ashish Vidyarthi shares captivating life stories, laughter, and wisdom."
+  },
+  {
+    "d": "2026-12-19",
+    "n": "Chirag Panjwani live",
+    "c": "c",
+    "v": "Rangmandap",
+    "p": "₹699",
+    "t": "7:00 pm",
+    "pv": "BookMyShow",
+    "u": "https://in.bookmyshow.com/events/chirag-panjwani-live/ET00420747",
+    "org": "Punchliners Comedy",
+    "det": "Fresh punchlines, witty stories, and lively relatable humor live on stage."
+  },
+  {
+    "d": "2026-12-20",
+    "n": "Alzheimer’s Awareness Walk",
+    "c": "k",
+    "v": "Officer’s Club, Civil Lines",
+    "p": "Free",
+    "t": "7:00 am",
+    "org": "Nagpur Neurological Society",
+    "det": "Community walk and awareness meet promoting brain health and dementia support."
+  },
+  {
+    "d": "2026-12-20",
+    "n": "Mere Yaar Ki Shaadi: Aakash Mehta",
+    "c": "c",
+    "v": "Rangmandap",
+    "p": "₹499",
+    "t": "7:30 pm",
+    "org": "Laughter Therapy",
+    "det": "Aakash Mehta's hit special about friendship, growing up, and chaotic Indian weddings."
+  },
+  {
+    "d": "2026-12-25",
+    "n": "Classically Pure: Rahul Deshpande",
+    "c": "m",
+    "v": "Vasantrao Deshpande Hall",
+    "p": "₹499 onwards",
+    "t": "6:00 pm",
+    "pv": "BookMyShow",
+    "u": "https://in.bookmyshow.com/events/classically-pure-rahul-deshpande/etq8762897",
+    "org": "Deshpande Music Academy",
+    "det": "Renowned classical maestro Rahul Deshpande presents Natyasangeet, abhangas, and bandishes in tribute to Vasantrao Deshpande."
+  },
+  {
+    "d": "2026-12-27",
+    "n": "Aawaz-e-Ishq",
+    "c": "m",
+    "v": "Shri Sai Sabhagruha",
+    "p": "₹249 onwards",
+    "t": "6:30 pm",
+    "org": "Mehfil Events",
+    "det": "Musical evening dedicated to classic romantic melodies and acoustic tributes."
+  },
+  {
+    "d": "2027-01-23",
+    "n": "Bharat Brands Conclave 2027",
+    "c": "e",
+    "v": "IIM Nagpur, Dahegaon",
+    "p": "₹1,230 onwards",
+    "t": "9:30 am onwards",
+    "pv": "District",
+    "u": "https://www.district.in/events/bharat-brands-conclave-2027-3rd-edition-jan16-2027-buy-tickets",
+    "org": "IIM Nagpur E-Cell",
+    "det": "Third edition of Central India's premier leadership and branding summit uniting founders and CXOs."
+  },
+  {
+    "d": "2027-01-30",
+    "n": "Papon live in concert",
+    "c": "m",
+    "v": "Venue to be announced",
+    "p": "₹999 onwards",
+    "t": "7:00 pm",
+    "pv": "District",
+    "u": "https://www.district.in/events/papon-live-in-concert-nagpur-2027-buy-tickets",
+    "org": "Orange Wave Events",
+    "det": "Papon and his band perform their soul-stirring hits: Moh Moh Ke Dhaage, Kyon, Kaun Mera, and folk anthems."
+  },
+  {
+    "d": "2027-02-06",
+    "n": "Osho Jain: Mere Ghar Chalo tour",
+    "c": "m",
+    "v": "Vasantrao Deshpande Hall",
+    "p": "Check organiser",
+    "t": "7:00–9:00 pm",
+    "org": "Indie Music Season",
+    "det": "Indie singer-songwriter Osho Jain performs heartfelt acoustic poetry and soulful songs."
+  },
+  {
+    "d": "2027-02-13",
+    "n": "Roohani Safar: Shujaat Khan",
+    "c": "m",
+    "v": "Vasantrao Deshpande Hall",
+    "p": "₹299 onwards",
+    "t": "6:00 pm",
+    "org": "Sangeet Kala Kendra",
+    "det": "Sitar maestro and vocalist Ustad Shujaat Khan weaves Hindustani classical mastery with Sufiana poetry."
+  },
+  {
+    "d": "2027-02-20",
+    "n": "Going Nowhere by Sahil Shah",
+    "c": "c",
+    "v": "Rangmandap",
+    "p": "Check organiser",
+    "t": "8:30 pm",
+    "org": "East India Comedy",
+    "det": "Sahil Shah returns to Nagpur with high-energy silliness, puns, and existential hilarity."
+  },
+  {
+    "d": "2027-03-22",
+    "n": "Holi Special Celebration",
+    "c": "f",
+    "v": "Gorewada Vishakha Society",
+    "p": "Free",
+    "t": "12:30 pm",
+    "org": "Gorewada Community Trust",
+    "det": "Organic gulal celebration, dhol tasha beats, rain dance setup, and traditional puran poli feasts."
+  }
 ]</script>
 
 <script>
@@ -3244,7 +3828,7 @@ dialog h2 {
    City discovery guide for Nagpur
    ========================================================================= */
 
-const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v8';
+const LOCAL_STORAGE_KEY = 'nagpur_khabar_events_v9';
 const DEFAULT_EVENTS = JSON.parse(document.getElementById('rawEventsData').textContent);
 
 // Persistent LocalStorage loader with fallback
@@ -3280,7 +3864,10 @@ function saveEventsToStorage() {
 }
 
 // Food & Places Data (Curated with HD Visuals, Vibe Chips & Motion Media)
-const FD = [
+const FD_STORAGE_KEY = 'nk_food_directory_v2';
+const PL_STORAGE_KEY = 'nk_places_directory_v2';
+
+const DEFAULT_FD = [
   {
     n: "Soro Café",
     c: "c",
@@ -3513,7 +4100,7 @@ const FD = [
   }
 ];
 
-const PL = [
+const DEFAULT_PL = [
   {
     n: "Deekshabhoomi",
     c: "h",
@@ -3675,6 +4262,49 @@ const PL = [
     price: "Free Entry"
   }
 ];
+
+// Persistent LocalStorage loader for Food & Places with DEFAULT fallbacks
+let FD = (() => {
+  try {
+    const saved = localStorage.getItem(FD_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.warn('Food storage error:', e);
+  }
+  return JSON.parse(JSON.stringify(DEFAULT_FD));
+})();
+
+let PL = (() => {
+  try {
+    const saved = localStorage.getItem(PL_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.warn('Places storage error:', e);
+  }
+  return JSON.parse(JSON.stringify(DEFAULT_PL));
+})();
+
+function saveFoodToStorage() {
+  try {
+    localStorage.setItem(FD_STORAGE_KEY, JSON.stringify(FD));
+  } catch (e) {
+    console.error('Failed to save food to localStorage:', e);
+  }
+}
+
+function savePlacesToStorage() {
+  try {
+    localStorage.setItem(PL_STORAGE_KEY, JSON.stringify(PL));
+  } catch (e) {
+    console.error('Failed to save places to localStorage:', e);
+  }
+}
 
 const EC = {
   m: '🎸 Music',
@@ -3976,7 +4606,7 @@ function renderEvents() {
       <article class="card r" data-event-idx="${EV.indexOf(e)}" style="--cc:${catColor};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 50}ms;cursor:pointer;">
         ${e.poster ? `
           <div class="card-poster-thumb">
-            <img src="${esc(e.poster)}" alt="${esc(e.n)}" loading="lazy" onerror="this.onerror=null;this.parentElement.style.display='none';">
+            <img src="${esc(e.poster)}" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.style.display='none';">
           </div>
         ` : ''}
         <div class="top">
@@ -4115,6 +4745,22 @@ renderChips('pc', PC, () => placeFilter, k => { placeFilter = k; renderDirectory
 renderEvents();
 renderDirectory('fl', FD, '');
 renderDirectory('pl', PL, '');
+
+// Auto-hide floating action buttons when scrolling down on mobile
+let lastPageScrollY = window.pageYOffset || 0;
+window.addEventListener('scroll', () => {
+  const currentY = window.pageYOffset || 0;
+  const fab = document.querySelector('.fab-container');
+  if (fab && window.innerWidth <= 768) {
+    if (currentY > lastPageScrollY && currentY > 200) {
+      fab.style.transform = 'translateY(120px)';
+      fab.style.transition = 'transform 0.28s ease';
+    } else {
+      fab.style.transform = 'translateY(0)';
+    }
+  }
+  lastPageScrollY = currentY;
+}, { passive: true });
 
 /* =========================================================================
    PROTECTED ADMIN DESK & ORGANISER SUBMISSION WORKFLOW
@@ -4278,6 +4924,8 @@ function updateQueueBadge() {
   const count = getPendingSubmissions().length;
   if ($('queueBadge')) $('queueBadge').textContent = count;
   if ($('publishedBadge')) $('publishedBadge').textContent = EV.length;
+  if ($('foodBadge')) $('foodBadge').textContent = FD.length;
+  if ($('placesBadge')) $('placesBadge').textContent = PL.length;
 }
 updateQueueBadge();
 
@@ -4314,19 +4962,27 @@ function switchAdminTab(tabName) {
   $('queueView').style.display = tabName === 'queue' ? 'block' : 'none';
   $('publishedView').style.display = tabName === 'published' ? 'block' : 'none';
   $('whatsAppView').style.display = tabName === 'whatsapp' ? 'block' : 'none';
+  if ($('foodView')) $('foodView').style.display = tabName === 'food' ? 'block' : 'none';
+  if ($('placesView')) $('placesView').style.display = tabName === 'places' ? 'block' : 'none';
 
   $('tabQueueBtn').classList.toggle('f', tabName === 'queue');
   $('tabPublishedBtn').classList.toggle('f', tabName === 'published');
   $('tabWhatsAppBtn').classList.toggle('f', tabName === 'whatsapp');
+  if ($('tabFoodBtn')) $('tabFoodBtn').classList.toggle('f', tabName === 'food');
+  if ($('tabPlacesBtn')) $('tabPlacesBtn').classList.toggle('f', tabName === 'places');
 
   if (tabName === 'queue') renderQueueList();
   if (tabName === 'published') renderAdminList();
+  if (tabName === 'food') renderAdminFoodList();
+  if (tabName === 'places') renderAdminPlacesList();
   if (tabName === 'whatsapp') generateWhatsAppBlast();
 }
 
 $('tabQueueBtn').onclick = () => switchAdminTab('queue');
 $('tabPublishedBtn').onclick = () => switchAdminTab('published');
 $('tabWhatsAppBtn').onclick = () => switchAdminTab('whatsapp');
+if ($('tabFoodBtn')) $('tabFoodBtn').onclick = () => switchAdminTab('food');
+if ($('tabPlacesBtn')) $('tabPlacesBtn').onclick = () => switchAdminTab('places');
 $('adminLogoutBtn').onclick = adminLogout;
 
 // Render Pending Submissions Queue
@@ -4448,10 +5104,40 @@ $('adminClearQueueBtn').onclick = () => {
 };
 
 // Render Published Events in Admin
+function moveEvent(origIndex, delta, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  const targetIndex = origIndex + delta;
+  if (targetIndex < 0 || targetIndex >= EV.length) return;
+  const item = EV.splice(origIndex, 1)[0];
+  EV.splice(targetIndex, 0, item);
+  saveEventsToStorage();
+  recalculateMonths();
+  renderEvents();
+  renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
+  triggerToast(`Moved "${item.n}" to #${targetIndex + 1}!`);
+}
+
+function deleteEvent(origIndex) {
+  if (origIndex < 0 || origIndex >= EV.length) return;
+  const item = EV[origIndex];
+  if (confirm(`Are you sure you want to remove "${item.n}" from published events?`)) {
+    EV.splice(origIndex, 1);
+    saveEventsToStorage();
+    recalculateMonths();
+    renderEvents();
+    renderStats();
+    renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
+    updateQueueBadge();
+    triggerToast(`Deleted "${item.n}"`);
+  }
+}
+
 function renderAdminList(filterQuery = '') {
   const q = filterQuery.toLowerCase();
   const listEl = $('adminList');
   const filtered = EV.filter(e => (e.n + ' ' + e.v + ' ' + e.d).toLowerCase().includes(q));
+
+  if ($('publishedBadge')) $('publishedBadge').textContent = EV.length;
 
   if (!filtered.length) {
     listEl.innerHTML = `<p style="padding:20px;text-align:center;color:var(--muted)">No published events match your filter query.</p>`;
@@ -4460,13 +5146,20 @@ function renderAdminList(filterQuery = '') {
 
   listEl.innerHTML = filtered.map(e => {
     const origIndex = EV.indexOf(e);
+    const posterSrc = e.poster || 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';
     return `
       <div class="ar">
-        <div class="ar-info">
-          <div class="ar-title">${esc(e.n)}</div>
-          <div class="ar-sub">📅 ${e.d} • 📍 ${esc(e.v)} • 🎟 ${esc(e.p || 'Free')}</div>
+        <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
+          <span class="ar-priority" title="Current Priority Display Order">#${origIndex + 1}</span>
+          <img class="ar-thumb" src="${esc(posterSrc)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';">
+          <div class="ar-info">
+            <div class="ar-title">${esc(e.n)} <span style="font-size:11px;color:var(--v);font-weight:700;">${EC[e.c] || e.c}</span></div>
+            <div class="ar-sub">📅 ${e.d} ${e.t ? '• 🕖 ' + esc(e.t) : ''} • 📍 ${esc(e.v)} • 🎟 ${esc(e.p || 'Free')}</div>
+          </div>
         </div>
         <div class="ar-actions">
+          <button class="sb reorder-btn" title="Move Up (Increase Priority)" ${origIndex === 0 ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''} onclick="moveEvent(${origIndex}, -1, event)">▲</button>
+          <button class="sb reorder-btn" title="Move Down (Decrease Priority)" ${origIndex === EV.length - 1 ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''} onclick="moveEvent(${origIndex}, 1, event)">▼</button>
           <button class="sb" onclick="openEventForm(${origIndex}, event)">✏ Edit</button>
           <button class="sb" style="color:#ff6b6b;border-color:#ff6b6b" onclick="deleteEvent(${origIndex})">🗑 Delete</button>
         </div>
@@ -4476,6 +5169,333 @@ function renderAdminList(filterQuery = '') {
 }
 
 $('adminFilterInput').oninput = e => renderAdminList(e.target.value);
+
+/* =========================================================================
+   DIRECTORY (FOOD & PLACES) CMS ENGINE & REORDERING CONTROLS
+   ========================================================================= */
+
+function moveFood(origIndex, delta, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  const targetIndex = origIndex + delta;
+  if (targetIndex < 0 || targetIndex >= FD.length) return;
+  const item = FD.splice(origIndex, 1)[0];
+  FD.splice(targetIndex, 0, item);
+  saveFoodToStorage();
+  renderDirectory('fl', FD, foodFilter);
+  renderAdminFoodList($('adminFoodFilterInput') ? $('adminFoodFilterInput').value : '');
+  triggerToast(`Moved "${item.n}" to #${targetIndex + 1}!`);
+}
+
+function deleteFood(origIndex, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (origIndex < 0 || origIndex >= FD.length) return;
+  const item = FD[origIndex];
+  if (confirm(`Remove "${item.n}" from Food Stops?`)) {
+    FD.splice(origIndex, 1);
+    saveFoodToStorage();
+    renderDirectory('fl', FD, foodFilter);
+    renderAdminFoodList($('adminFoodFilterInput') ? $('adminFoodFilterInput').value : '');
+    renderStats();
+    updateQueueBadge();
+    triggerToast(`Removed "${item.n}"`);
+  }
+}
+
+function renderAdminFoodList(filterQuery = '') {
+  const q = filterQuery.toLowerCase().trim();
+  const listEl = $('adminFoodList');
+  if (!listEl) return;
+  const filtered = FD.filter(item => {
+    const hay = (item.n + ' ' + item.a + ' ' + (item.d || '') + ' ' + (item.tags || []).join(' ')).toLowerCase();
+    return hay.includes(q);
+  });
+
+  if ($('foodBadge')) $('foodBadge').textContent = FD.length;
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<p style="padding:20px;text-align:center;color:var(--muted)">No food spots match your filter query.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(item => {
+    const origIndex = FD.indexOf(item);
+    const catName = FC[item.c] || 'Food';
+    return `
+      <div class="ar">
+        <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
+          <span class="ar-priority" title="Display Priority">#${origIndex + 1}</span>
+          <img class="ar-thumb" src="${esc(item.img)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80';">
+          <div class="ar-info">
+            <div class="ar-title">${esc(item.n)} <span style="font-size:11.5px;color:var(--c);font-weight:700;margin-left:6px;">${catName}</span></div>
+            <div class="ar-sub">📍 ${esc(item.a)} • 💰 ${esc(item.price || 'Curated')} • ${esc(item.badge || '')}</div>
+          </div>
+        </div>
+        <div class="ar-actions">
+          <button class="sb reorder-btn" title="Move Up (Increase Priority)" ${origIndex === 0 ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''} onclick="moveFood(${origIndex}, -1, event)">▲</button>
+          <button class="sb reorder-btn" title="Move Down (Decrease Priority)" ${origIndex === FD.length - 1 ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''} onclick="moveFood(${origIndex}, 1, event)">▼</button>
+          <button class="sb" onclick="openDirItemModal('food', ${origIndex}, event)">✏ Edit</button>
+          <button class="sb" style="color:#ff6b6b;border-color:#ff6b6b" onclick="deleteFood(${origIndex}, event)">🗑 Delete</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function movePlace(origIndex, delta, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  const targetIndex = origIndex + delta;
+  if (targetIndex < 0 || targetIndex >= PL.length) return;
+  const item = PL.splice(origIndex, 1)[0];
+  PL.splice(targetIndex, 0, item);
+  savePlacesToStorage();
+  renderDirectory('pl', PL, placeFilter);
+  renderAdminPlacesList($('adminPlacesFilterInput') ? $('adminPlacesFilterInput').value : '');
+  triggerToast(`Moved "${item.n}" to #${targetIndex + 1}!`);
+}
+
+function deletePlace(origIndex, ev) {
+  if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+  if (origIndex < 0 || origIndex >= PL.length) return;
+  const item = PL[origIndex];
+  if (confirm(`Remove "${item.n}" from Places?`)) {
+    PL.splice(origIndex, 1);
+    savePlacesToStorage();
+    renderDirectory('pl', PL, placeFilter);
+    renderAdminPlacesList($('adminPlacesFilterInput') ? $('adminPlacesFilterInput').value : '');
+    renderStats();
+    updateQueueBadge();
+    triggerToast(`Removed "${item.n}"`);
+  }
+}
+
+function renderAdminPlacesList(filterQuery = '') {
+  const q = filterQuery.toLowerCase().trim();
+  const listEl = $('adminPlacesList');
+  if (!listEl) return;
+  const filtered = PL.filter(item => {
+    const hay = (item.n + ' ' + item.a + ' ' + (item.d || '') + ' ' + (item.tags || []).join(' ')).toLowerCase();
+    return hay.includes(q);
+  });
+
+  if ($('placesBadge')) $('placesBadge').textContent = PL.length;
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<p style="padding:20px;text-align:center;color:var(--muted)">No places match your filter query.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(item => {
+    const origIndex = PL.indexOf(item);
+    const catName = PC[item.c] || 'Place';
+    return `
+      <div class="ar">
+        <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
+          <span class="ar-priority" title="Display Priority">#${origIndex + 1}</span>
+          <img class="ar-thumb" src="${esc(item.img)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&auto=format&fit=crop&q=80';">
+          <div class="ar-info">
+            <div class="ar-title">${esc(item.n)} <span style="font-size:11.5px;color:var(--c);font-weight:700;margin-left:6px;">${catName}</span></div>
+            <div class="ar-sub">📍 ${esc(item.a)} • 🎟 ${esc(item.price || 'Free')} • ${esc(item.badge || '')}</div>
+          </div>
+        </div>
+        <div class="ar-actions">
+          <button class="sb reorder-btn" title="Move Up (Increase Priority)" ${origIndex === 0 ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''} onclick="movePlace(${origIndex}, -1, event)">▲</button>
+          <button class="sb reorder-btn" title="Move Down (Decrease Priority)" ${origIndex === PL.length - 1 ? 'disabled style="opacity:0.3;cursor:not-allowed;"' : ''} onclick="movePlace(${origIndex}, 1, event)">▼</button>
+          <button class="sb" onclick="openDirItemModal('places', ${origIndex}, event)">✏ Edit</button>
+          <button class="sb" style="color:#ff6b6b;border-color:#ff6b6b" onclick="deletePlace(${origIndex}, event)">🗑 Delete</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Directory Item Form Handling (Food & Places)
+function openDirItemModal(type, index = null, ev) {
+  if (ev) {
+    if (ev.preventDefault) ev.preventDefault();
+    if (ev.stopPropagation) ev.stopPropagation();
+  }
+  savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+  const isFood = type === 'food';
+  const dataList = isFood ? FD : PL;
+  const catMap = isFood ? FC : PC;
+  const isEditing = index !== null && dataList[index];
+
+  $('dirItemForm').reset();
+  $('dirTypeVal').value = type;
+  $('dirIndexVal').value = index !== null ? index : -1;
+
+  $('dirItemFormHeader').textContent = isEditing 
+    ? `Edit ${isFood ? 'Food Spot' : 'Place'} (Admin)` 
+    : `＋ Add ${isFood ? 'Food Spot' : 'Place'} (Admin)`;
+  $('dirItemSubmitBtn').textContent = isEditing ? 'Save Changes' : `＋ Add ${isFood ? 'Spot' : 'Place'}`;
+
+  // Populate category select
+  const catSelect = $('dirCatSelect');
+  catSelect.innerHTML = Object.entries(catMap).map(([key, label]) => 
+    `<option value="${key}">${label}</option>`
+  ).join('');
+
+  if (isEditing) {
+    const item = dataList[index];
+    $('dirNameInput').value = item.n || '';
+    catSelect.value = item.c || Object.keys(catMap)[0];
+    $('dirAddressInput').value = item.a || '';
+    $('dirPriceInput').value = item.price || '';
+    $('dirBadgeInput').value = item.badge || '';
+    $('dirTagsInput').value = (item.tags || []).join(', ');
+    $('dirImgInput').value = item.img || '';
+    $('dirDescInput').value = item.d || '';
+    if (item.img) {
+      $('dirImgPreview').src = item.img;
+      $('dirImgPreviewWrap').style.display = 'flex';
+    } else {
+      $('dirImgPreviewWrap').style.display = 'none';
+    }
+  } else {
+    $('dirPriceInput').value = isFood ? '₹300 for two' : 'Free Entry';
+    $('dirBadgeInput').value = isFood ? '⭐ 4.8 Top Pick' : '⭐ 4.8 Zero Mile';
+    $('dirTagsInput').value = isFood ? '☕ Good Vibe, 🥐 Fresh Bites' : '🏛 Heritage, 🌿 Calm Vibe';
+    $('dirImgInput').value = isFood 
+      ? 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&auto=format&fit=crop&q=80' 
+      : 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&auto=format&fit=crop&q=80';
+    $('dirImgPreview').src = $('dirImgInput').value;
+    $('dirImgPreviewWrap').style.display = 'flex';
+  }
+
+  if (!$('dirItemDialog').open) $('dirItemDialog').showModal();
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+}
+
+function closeDirItemModal() {
+  if ($('dirItemDialog').open) $('dirItemDialog').close();
+  window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+}
+
+$('dirItemCloseBtn').onclick = closeDirItemModal;
+$('dirItemCancelBtn').onclick = closeDirItemModal;
+
+$('dirImgFileInput').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    $('dirImgInput').value = ev.target.result;
+    $('dirImgPreview').src = ev.target.result;
+    $('dirImgPreviewWrap').style.display = 'flex';
+  };
+  reader.readAsDataURL(file);
+};
+
+$('dirImgInput').oninput = e => {
+  const val = e.target.value.trim();
+  if (val) {
+    $('dirImgPreview').src = val;
+    $('dirImgPreviewWrap').style.display = 'flex';
+  } else {
+    $('dirImgPreviewWrap').style.display = 'none';
+  }
+};
+
+$('dirItemForm').onsubmit = e => {
+  e.preventDefault();
+  const type = $('dirTypeVal').value;
+  const idx = parseInt($('dirIndexVal').value, 10);
+  const isFood = type === 'food';
+  const dataList = isFood ? FD : PL;
+
+  const rawTags = $('dirTagsInput').value;
+  const tagsArray = rawTags.split(',').map(s => s.trim()).filter(Boolean);
+
+  const itemObj = {
+    n: $('dirNameInput').value.trim(),
+    c: $('dirCatSelect').value,
+    a: $('dirAddressInput').value.trim(),
+    d: $('dirDescInput').value.trim(),
+    img: $('dirImgInput').value.trim() || (isFood 
+      ? 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&auto=format&fit=crop&q=80' 
+      : 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&auto=format&fit=crop&q=80'),
+    tags: tagsArray.length ? tagsArray : (isFood ? ['☕ Good Vibe'] : ['🏛 Landmark']),
+    badge: $('dirBadgeInput').value.trim() || (isFood ? '⭐ 4.8 Top Pick' : '⭐ Curated'),
+    price: $('dirPriceInput').value.trim() || (isFood ? 'Curated' : 'Free Entry')
+  };
+
+  if (idx >= 0 && idx < dataList.length) {
+    dataList[idx] = itemObj;
+    triggerToast(`Updated "${itemObj.n}"!`);
+  } else {
+    dataList.unshift(itemObj); // Add to top of list
+    triggerToast(`Added "${itemObj.n}"!`);
+    burstConfetti();
+  }
+
+  if (isFood) {
+    saveFoodToStorage();
+    renderDirectory('fl', FD, foodFilter);
+    renderAdminFoodList($('adminFoodFilterInput') ? $('adminFoodFilterInput').value : '');
+  } else {
+    savePlacesToStorage();
+    renderDirectory('pl', PL, placeFilter);
+    renderAdminPlacesList($('adminPlacesFilterInput') ? $('adminPlacesFilterInput').value : '');
+  }
+
+  renderStats();
+  updateQueueBadge();
+  closeDirItemModal();
+};
+
+// Toolbar bindings for Food
+if ($('adminNewFoodBtn')) $('adminNewFoodBtn').onclick = e => openDirItemModal('food', null, e);
+if ($('adminFoodFilterInput')) $('adminFoodFilterInput').oninput = e => renderAdminFoodList(e.target.value);
+if ($('adminExportFoodBtn')) $('adminExportFoodBtn').onclick = () => {
+  navigator.clipboard.writeText(JSON.stringify(FD, null, 2)).then(() => triggerToast('Food spots JSON copied!'));
+};
+if ($('adminDownloadFoodBtn')) $('adminDownloadFoodBtn').onclick = () => {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(FD, null, 2));
+  const dl = document.createElement('a');
+  dl.setAttribute("href", dataStr);
+  dl.setAttribute("download", `nagpur-food-${todayIso}.json`);
+  dl.click();
+  triggerToast('Food JSON file downloaded!');
+};
+if ($('adminResetFoodBtn')) $('adminResetFoodBtn').onclick = () => {
+  if (confirm('Reset Food stops back to original curated defaults?')) {
+    FD = JSON.parse(JSON.stringify(DEFAULT_FD));
+    saveFoodToStorage();
+    renderDirectory('fl', FD, foodFilter);
+    renderAdminFoodList();
+    renderStats();
+    updateQueueBadge();
+    triggerToast('Food directory reset to defaults.');
+  }
+};
+
+// Toolbar bindings for Places
+if ($('adminNewPlaceBtn')) $('adminNewPlaceBtn').onclick = e => openDirItemModal('places', null, e);
+if ($('adminPlacesFilterInput')) $('adminPlacesFilterInput').oninput = e => renderAdminPlacesList(e.target.value);
+if ($('adminExportPlacesBtn')) $('adminExportPlacesBtn').onclick = () => {
+  navigator.clipboard.writeText(JSON.stringify(PL, null, 2)).then(() => triggerToast('Places JSON copied!'));
+};
+if ($('adminDownloadPlacesBtn')) $('adminDownloadPlacesBtn').onclick = () => {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(PL, null, 2));
+  const dl = document.createElement('a');
+  dl.setAttribute("href", dataStr);
+  dl.setAttribute("download", `nagpur-places-${todayIso}.json`);
+  dl.click();
+  triggerToast('Places JSON file downloaded!');
+};
+if ($('adminResetPlacesBtn')) $('adminResetPlacesBtn').onclick = () => {
+  if (confirm('Reset Places back to original curated defaults?')) {
+    PL = JSON.parse(JSON.stringify(DEFAULT_PL));
+    savePlacesToStorage();
+    renderDirectory('pl', PL, placeFilter);
+    renderAdminPlacesList();
+    renderStats();
+    updateQueueBadge();
+    triggerToast('Places directory reset to defaults.');
+  }
+};
+
 if ($('footerAdminTrigger')) $('footerAdminTrigger').onclick = openAdminPanel;
 
 $('adminCloseBtn').onclick = ev => {
@@ -4781,12 +5801,10 @@ formEl.onsubmit = e => {
       EV[currentEditingIndex] = eventObj;
       triggerToast('Event updated successfully!');
     } else {
-      EV.push(eventObj);
+      EV.unshift(eventObj);
       triggerToast('Event published live to calendar!');
       burstConfetti();
     }
-
-    EV.sort((a, b) => a.d.localeCompare(b.d));
     saveEventsToStorage();
     recalculateMonths();
     renderEvents();
