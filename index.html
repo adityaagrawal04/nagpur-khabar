@@ -8,7 +8,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF6B1A'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='38' font-weight='800' fill='%230D0B14'%3E0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Hind:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://assets-in.bmscdn.com">
+<link rel="dns-prefetch" href="https://images.unsplash.com">
+<link rel="dns-prefetch" href="https://assets-in.bmscdn.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Hind:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Hind:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap">
+</noscript>
 
 <style>
 :root {
@@ -884,22 +891,72 @@ h2 em {
     animation-duration: 1.2s;
   }
 
-  .card-poster-thumb {
-    width: 100%;
-    height: 180px;
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 6px;
-    background: var(--k);
-    border: 2px solid var(--k);
+  /* Performance & Core Web Vitals Optimizations */
+#food {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1100px;
+}
+#places {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1100px;
+}
+.apni-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}
+footer.foot {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 400px;
+}
+
+/* Zero Cumulative Layout Shift (CLS) on Images */
+.card-poster-thumb {
+  width: 100%;
+  height: 180px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 6px;
+  background: var(--k);
+  border: 2px solid var(--k);
+  contain: layout paint;
+}
+.card-poster-thumb img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.dir-media-box {
+  position: relative;
+  width: 100%;
+  height: 195px;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: var(--k);
+  border: 2.5px solid var(--k);
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+  contain: layout paint;
+}
+.dir-media-box img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  .card-poster-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
-  }
+}
   .card:hover .card-poster-thumb img {
     transform: scale(1.05);
   }
@@ -3383,7 +3440,7 @@ dialog h2 {
     "t": "9:00 am",
     "org": "IAF: Sarang Helicopter Display Team and Suryakiran Aerobatic Team",
     "det": "The Suryakiran Aerobatic Team presents an aerobatic display at Air Force Station Nagpur. The aerial performance features nine aircraft taking to the skies in a coordinated display of precision, flying skills and teamwork, offering spectators an opportunity to witness an aircraft display in Nagpur.",
-    "poster": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=800&auto=format&fit=crop&q=80"
+    "poster": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=500&auto=format&fit=crop&q=75"
   },
   {
     "d": "2026-11-20",
@@ -3395,7 +3452,7 @@ dialog h2 {
     "org": "Orange City Literature Festival (OCLF)",
     "u": "https://oclfnagpur.com",
     "det": "The 8th Orange City Literature Festival (OCLF): talks with authors and speakers, workshops, music, a flea market and stalls, across three days.\nEntry is free with registration. Session timings will be on oclfnagpur.com.",
-    "poster": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&auto=format&fit=crop&q=80"
+    "poster": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500&auto=format&fit=crop&q=75"
   },
   {
     "d": "2026-11-20",
@@ -3408,7 +3465,7 @@ dialog h2 {
     "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets",
     "org": "The Studs Sports Bar",
     "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur.",
-    "poster": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=80"
+    "poster": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&auto=format&fit=crop&q=75"
   },
   {
     "d": "2026-11-20",
@@ -3419,7 +3476,7 @@ dialog h2 {
     "t": "5:00 pm",
     "org": "New Life Youth Community",
     "det": "Youth community gathering featuring acoustic worship, fellowship, snacks, and inspirational discussions.",
-    "poster": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&auto=format&fit=crop&q=80"
+    "poster": "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=500&auto=format&fit=crop&q=75"
   },
   {
     "d": "2026-11-21",
@@ -3430,7 +3487,7 @@ dialog h2 {
     "t": "10:30 am – 11:30 am",
     "org": "Reading Keeda Library",
     "det": "Fun hands-on creative crafting workshop for kids and creative minds. Create, cut, fold and decorate unique paper craft souvenirs.",
-    "poster": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&auto=format&fit=crop&q=80"
+    "poster": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500&auto=format&fit=crop&q=75"
   },
   {
     "d": "2026-11-21",
@@ -3873,7 +3930,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Ram Nagar Square, Dharampeth",
     d: "Calm coffee-and-comfort spot with artisanal pour-overs, sourdough toasts, and bakery bites.",
-    img: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&auto=format&fit=crop&q=75",
     tags: ["☕ Pour Overs", "🌱 Calm Vibe", "🥐 Bakery"],
     badge: "⭐ 4.8 Top Pick",
     price: "₹350 for two"
@@ -3883,7 +3940,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Hill Road, Ravi Nagar",
     d: "Signature iced coffees and espresso tonics paired with fusion Delhi-6 street food.",
-    img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&auto=format&fit=crop&q=75",
     tags: ["🧊 Iced Coffee", "🌶 Delhi-6 Bites", "✨ Cozy"],
     badge: "🔥 Trending",
     price: "₹200–400"
@@ -3893,7 +3950,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Orange City Square, Wardha Road",
     d: "Crisp artisanal dosas, fluffy idlis, and traditional South Indian filter kaapi.",
-    img: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=500&auto=format&fit=crop&q=75",
     tags: ["☕ Filter Kaapi", "🥞 Ghee Dosa", "🌿 Traditional"],
     badge: "⭐ 4.9 Classic",
     price: "₹250 for two"
@@ -3903,7 +3960,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Nandanvan",
     d: "Boho-chic decor, acoustic soundtrack, and manual-brew specialty coffees.",
-    img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&auto=format&fit=crop&q=75",
     tags: ["🎨 Boho Decor", "☕ Manual Brew", "📚 Student Hangout"],
     badge: "⭐ 4.7 Vibe",
     price: "₹300 for two"
@@ -3913,7 +3970,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Mata Mandir Road, Dharampeth",
     d: "Wood-fired crust pizzas, pasta bowls, and cozy evening vibes with friends.",
-    img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&auto=format&fit=crop&q=75",
     tags: ["🍕 Woodfired", "🍝 Italian", "🌙 Evening Spot"],
     badge: "✨ Newly Opened",
     price: "₹450 for two"
@@ -3923,7 +3980,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Civil Lines",
     d: "Lush garden-side dining, specialty brunch plates, and premium slow roasts.",
-    img: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=500&auto=format&fit=crop&q=75",
     tags: ["🌿 Garden Cafe", "🍳 Gourmet Brunch", "🍰 Cheesecakes"],
     badge: "⭐ 4.9 Premium",
     price: "₹500–1,000"
@@ -3933,7 +3990,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Abhyankar Nagar",
     d: "Coffee lab and roastery open late night for creators, coders, and night owls.",
-    img: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&auto=format&fit=crop&q=75",
     tags: ["🔬 Coffee Lab", "🌙 Open Late", "☕ Single Origin"],
     badge: "🔥 Late Night Hub",
     price: "₹400 for two"
@@ -3943,7 +4000,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Sitabuldi",
     d: "Nagpur’s pioneering artisanal coffee house known across the country for ethical sourcing.",
-    img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=75",
     tags: ["🏆 Award Winner", "☕ Pioneer Roast", "🪴 Aesthetic"],
     badge: "⭐ 4.9 National Legend",
     price: "₹400 for two"
@@ -3953,7 +4010,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Pardi Road",
     d: "Cozy specialty micro-roastery with decadent artisan dessert jars and cold foams.",
-    img: "https://images.unsplash.com/photo-1497636577773-f1231844b336?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1497636577773-f1231844b336?w=500&auto=format&fit=crop&q=75",
     tags: ["☕ Micro Roast", "🍮 Dessert Jars", "🎧 Chill Beats"],
     badge: "⭐ 4.7 Gem",
     price: "₹350 for two"
@@ -3963,7 +4020,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Sadar",
     d: "Lively midnight kulhad chai destination with bun maska, samosas, and late talks.",
-    img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=75",
     tags: ["☕ Kulhad Chai", "🍞 Bun Maska", "🌙 Midnight Hangout"],
     badge: "🔥 Midnight Vibe",
     price: "₹150 for two"
@@ -3973,7 +4030,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "Kalmana",
     d: "Aesthetic industrial space with artisan espresso tonics and chill outdoor seating.",
-    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&auto=format&fit=crop&q=75",
     tags: ["🍹 Espresso Tonic", "🌿 Patio", "✨ Minimalist"],
     badge: "⭐ 4.8 New Wave",
     price: "₹350 for two"
@@ -3983,7 +4040,7 @@ const DEFAULT_FD = [
     c: "c",
     a: "East Nagpur",
     d: "Signature cold brews, pista affogatos, and slow morning conversations.",
-    img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=500&auto=format&fit=crop&q=75",
     tags: ["🍨 Affogato", "🧊 Nitro Brew", "📖 Quiet Corner"],
     badge: "⭐ 4.8 Hidden Gem",
     price: "₹300 for two"
@@ -3993,7 +4050,7 @@ const DEFAULT_FD = [
     c: "r",
     a: "Sitabuldi",
     d: "Decades-old legendary establishment for pure veg South Indian meals and crisp vadas.",
-    img: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=500&auto=format&fit=crop&q=75",
     tags: ["🍛 Veg Thali", "🥞 Masala Dosa", "🏛 Heritage Food"],
     badge: "⭐ 4.8 Nagpur Legend",
     price: "₹250 for two"
@@ -4003,7 +4060,7 @@ const DEFAULT_FD = [
     c: "r",
     a: "Civil Lines",
     d: "Nagpur’s oldest Chinese establishment, famed for fiery chilly chicken and hakka noodles.",
-    img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?w=500&auto=format&fit=crop&q=75",
     tags: ["🥢 Indo-Chinese", "🍜 Hakka Noodles", "🍗 Chilly Chicken"],
     badge: "⭐ 4.8 Nostalgic",
     price: "₹700 for two"
@@ -4013,7 +4070,7 @@ const DEFAULT_FD = [
     c: "r",
     a: "Eternity Mall, Sitabuldi",
     d: "Live barbecue grills embedded on your table with unlimited spreads.",
-    img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&auto=format&fit=crop&q=75",
     tags: ["🍢 Live Grill", "🥩 Unlimited Buffet", "🎉 Celebrations"],
     badge: "⭐ 4.7 Crowd Favorite",
     price: "₹800/person"
@@ -4023,7 +4080,7 @@ const DEFAULT_FD = [
     c: "r",
     a: "Nandanvan",
     d: "Handcrafted sushi rolls, pan-Asian wok bowls, and contemporary gourmet dining.",
-    img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500&auto=format&fit=crop&q=75",
     tags: ["🍣 Sushi Rolls", "🍜 Ramen Bowls", "✨ Chic Dining"],
     badge: "⭐ 4.8 Gourmet",
     price: "₹900 for two"
@@ -4033,7 +4090,7 @@ const DEFAULT_FD = [
     c: "b",
     a: "Dharampeth, Sadar, Itwari",
     d: "Fiery spicy mint ragda pani puris, sev batata puris, and dahi bhallas.",
-    img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&auto=format&fit=crop&q=75",
     tags: ["🌶 Spicy Ragda", "💧 Mint Water", "⚡ Street Iconic"],
     badge: "🔥 Local Favorite",
     price: "₹60 for two"
@@ -4043,7 +4100,7 @@ const DEFAULT_FD = [
     c: "b",
     a: "Sitabuldi, Itwari, Sadar",
     d: "Crisp flaky samosas fried fresh and served with tangy tamarind and coriander chutney.",
-    img: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=500&auto=format&fit=crop&q=75",
     tags: ["🥟 Crispy Samosa", "🥣 Khasta Kachori", "🔥 Fresh & Hot"],
     badge: "⭐ 4.8 Must Eat",
     price: "₹40 for two"
@@ -4053,7 +4110,7 @@ const DEFAULT_FD = [
     c: "s",
     a: "Multiple outlets across city",
     d: "The global epicenter of Nagpur Santra Barfi, soan papdi, and savoury namkeens.",
-    img: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=500&auto=format&fit=crop&q=75",
     tags: ["🍊 Santra Barfi", "🍬 Royal Mithai", "🎁 Gift Boxes"],
     badge: "⭐ 4.9 World Icon",
     price: "₹300 for two"
@@ -4063,7 +4120,7 @@ const DEFAULT_FD = [
     c: "s",
     a: "Civil Lines, Dharampeth",
     d: "Nagpur born and bred legacy ice-cream with Belgian chocolate and royal saffron sundaes.",
-    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500&auto=format&fit=crop&q=75",
     tags: ["🍨 Heritage Scoops", "🍫 Sundaes", "🍦 Since 1932"],
     badge: "⭐ 4.9 City Heritage",
     price: "₹180 for two"
@@ -4073,7 +4130,7 @@ const DEFAULT_FD = [
     c: "s",
     a: "Sitabuldi, Itwari",
     d: "Pure citrus velvet fudge prepared using fresh Vidarbha mandarins.",
-    img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=500&auto=format&fit=crop&q=75",
     tags: ["🍊 Nagpur Orange", "🍯 Pure Ghee", "🌟 GI Tagged"],
     badge: "🏆 Nagpur Identity",
     price: "₹250/box"
@@ -4083,7 +4140,7 @@ const DEFAULT_FD = [
     c: "l",
     a: "Mohan Nagar, Ram Nagar, Sitabuldi",
     d: "The unmatched Nagpur morning ritual: steaming kanda poha bathed in explosive spiced tarri.",
-    img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&auto=format&fit=crop&q=75",
     tags: ["🌶 Fiery Tarri", "🍋 Kanda Poha", "⚡ Morning Fuel"],
     badge: "🔥 Unbeatable Cult",
     price: "₹50 for two"
@@ -4093,7 +4150,7 @@ const DEFAULT_FD = [
     c: "l",
     a: "Hingna, Sadar, Itwari",
     d: "Authentic Halba Koshti roasted spice blends creating the fiercely addictive Saoji rassa.",
-    img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&auto=format&fit=crop&q=75",
     tags: ["🔥 Black Masala", "🍛 Saoji Rassa", "🌾 Vidarbha Soul"],
     badge: "⭐ 4.9 Cult Classic",
     price: "₹450 for two"
@@ -4106,7 +4163,7 @@ const DEFAULT_PL = [
     c: "h",
     a: "Abhyankar Nagar",
     d: "The largest hollow Buddhist stupa in Asia, commemorating Dr. B.R. Ambedkar’s historic conversion.",
-    img: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=500&auto=format&fit=crop&q=75",
     tags: ["🏛 Monumental Stupa", "🕊 Peace & Meditation", "🌿 Grand Lawns"],
     badge: "⭐ 4.9 Historic Wonder",
     price: "Free Entry"
@@ -4116,7 +4173,7 @@ const DEFAULT_PL = [
     c: "h",
     a: "Civil Lines",
     d: "British-era sandstone obelisk and four stone horses marking the geographic center of India.",
-    img: "https://images.unsplash.com/photo-1599818816930-8a7e08927429?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1599818816930-8a7e08927429?w=500&auto=format&fit=crop&q=75",
     tags: ["📍 Center of India", "🏛 British Heritage", "📸 Landmark"],
     badge: "⭐ 4.8 Zero Mile",
     price: "Free Entry"
@@ -4126,7 +4183,7 @@ const DEFAULT_PL = [
     c: "h",
     a: "Civil Lines",
     d: "160+ year old colonial treasure house exhibiting dinosaur fossils, weaponry, and regional ethnography.",
-    img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=500&auto=format&fit=crop&q=75",
     tags: ["🦖 Dinosaur Fossils", "⚔️ Ancient Arms", "🎨 Art Gallery"],
     badge: "⭐ 4.7 160+ Yrs Old",
     price: "₹20 entry"
@@ -4136,7 +4193,7 @@ const DEFAULT_PL = [
     c: "h",
     a: "Sitabuldi",
     d: "Historic 1817 battlefield fortress on twin hilltops overseeing the panoramic Nagpur skyline.",
-    img: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?w=500&auto=format&fit=crop&q=75",
     tags: ["🏰 Hilltop Fortress", "🌄 Panoramic View", "⚔️ 1817 Battle"],
     badge: "⭐ 4.8 Iconic Fort",
     price: "Free on holidays"
@@ -4146,7 +4203,7 @@ const DEFAULT_PL = [
     c: "h",
     a: "Mohan Nagar",
     d: "Expansive historic public pavilion ground hosting massive cultural festivals, trade expos, and cricket.",
-    img: "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1519331379826-f10be5486c6f?w=500&auto=format&fit=crop&q=75",
     tags: ["🎪 Cultural Expos", "🏟 Mega Pavilion", "🌳 Open Grounds"],
     badge: "⭐ 4.7 City Hub",
     price: "Free Access"
@@ -4156,7 +4213,7 @@ const DEFAULT_PL = [
     c: "t",
     a: "Sitabuldi Station",
     d: "Nagpur’s self-manifested (Swayambhu) hill temple, overflowing with thousands of devotees on Tuesdays.",
-    img: "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=500&auto=format&fit=crop&q=75",
     tags: ["🛕 Swayambhu Ganesh", "🔔 Tuesday Aarti", "🕊 Sacred Sanctum"],
     badge: "⭐ 4.9 Revered Shrine",
     price: "Free Darshan"
@@ -4166,7 +4223,7 @@ const DEFAULT_PL = [
     c: "t",
     a: "Kamptee",
     d: "Sprawling serene Indo-Japanese Buddhist complex with manicured gardens and sandalwood Buddha shrine.",
-    img: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=500&auto=format&fit=crop&q=75",
     tags: ["🏯 Japanese Gardens", "🌸 Lotus Architecture", "🕊 Serene Zen"],
     badge: "⭐ 4.9 Zen Sanctum",
     price: "Free Entry"
@@ -4176,7 +4233,7 @@ const DEFAULT_PL = [
     c: "t",
     a: "Near VCA Ground, Sadar",
     d: "Majestic marble temple sanctum featuring ecstatic kirtans, spiritual literature, and Govinda's prasadam.",
-    img: "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=500&auto=format&fit=crop&q=75",
     tags: ["🏛 Marble Temple", "🎶 Ecstatic Kirtan", "🍲 Govinda's Prasadam"],
     badge: "⭐ 4.8 Divine Vibe",
     price: "Free Entry"
@@ -4186,7 +4243,7 @@ const DEFAULT_PL = [
     c: "w",
     a: "Sitabuldi",
     d: "Historical Bhosale dynasty botanical paradise and central zoo filled with century-old trees and fauna.",
-    img: "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1534567153574-2b12153a87f0?w=500&auto=format&fit=crop&q=75",
     tags: ["🌳 Heritage Botanicals", "🦚 Royal Zoo", "🚶 Garden Strolls"],
     badge: "⭐ 4.7 Royal Garden",
     price: "₹30 entry"
@@ -4196,7 +4253,7 @@ const DEFAULT_PL = [
     c: "w",
     a: "Gorewada",
     d: "India's largest wildlife safari enclosure with leopard trails, tiger safaris, and twilight bioparks.",
-    img: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=500&auto=format&fit=crop&q=75",
     tags: ["🐅 Tiger Safari", "🚙 Open Gypsies", "🌙 Twilight Safari"],
     badge: "⭐ 4.9 Premier Safari",
     price: "₹250+ booking"
@@ -4206,7 +4263,7 @@ const DEFAULT_PL = [
     c: "p",
     a: "Futala",
     d: "Nagpur’s timeless waterfront sunset destination with cooling breezes, chaat stalls, and vibrant youth scene.",
-    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&auto=format&fit=crop&q=75",
     tags: ["🌅 Golden Sunset", "🥤 Chaat & Shakes", "🌊 Lake Breezes"],
     badge: "⭐ 4.9 Iconic Waterfront",
     price: "Free Access"
@@ -4216,7 +4273,7 @@ const DEFAULT_PL = [
     c: "p",
     a: "Ambazari",
     d: "Tranquil walking trails, pedal boating, and a 750-acre biodiversity haven for migratory birds.",
-    img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&auto=format&fit=crop&q=75",
     tags: ["🦆 Bird Watching", "🛶 Lake Boating", "🌲 Forest Trails"],
     badge: "⭐ 4.8 Nature Haven",
     price: "₹20 entry"
@@ -4226,7 +4283,7 @@ const DEFAULT_PL = [
     c: "p",
     a: "Civil Lines",
     d: "Lush botanical retreat with canopy walkway, blooming roses, and peaceful morning jogging paths.",
-    img: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=500&auto=format&fit=crop&q=75",
     tags: ["🌹 Blooming Roses", "🌲 Canopy Pathway", "🧘 Morning Calm"],
     badge: "⭐ 4.7 Green Oasis",
     price: "Free Access"
@@ -4236,7 +4293,7 @@ const DEFAULT_PL = [
     c: "m",
     a: "Gandhibagh",
     d: "Interactive science park with digital 3D planetarium sky-shows and thrilling physics installations.",
-    img: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?w=500&auto=format&fit=crop&q=75",
     tags: ["🪐 Planetarium Dome", "⚡ Science Park", "🔭 Stargazing"],
     badge: "⭐ 4.8 Interactive",
     price: "₹50 entry"
@@ -4246,7 +4303,7 @@ const DEFAULT_PL = [
     c: "m",
     a: "Wardha Road",
     d: "Premier experiential retail, dining and entertainment destination featuring multi-screen IMAX cinemas.",
-    img: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?w=500&auto=format&fit=crop&q=75",
     tags: ["🛍 Flagship Brands", "🍿 IMAX Cinema", "🍔 Food Hall"],
     badge: "⭐ 4.8 Shopping Epicenter",
     price: "Free Entry"
@@ -4256,7 +4313,7 @@ const DEFAULT_PL = [
     c: "m",
     a: "Sitabuldi",
     d: "Nagpur’s heart-of-the-city retail landmark, buzzes with shoppers, bowling alleys and quick bites.",
-    img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&auto=format&fit=crop&q=80",
+    img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&auto=format&fit=crop&q=75",
     tags: ["🎳 Entertainment Hub", "🛍 City Center", "🍕 Food Court"],
     badge: "⭐ 4.7 Central Classic",
     price: "Free Entry"
@@ -4407,6 +4464,7 @@ const observeCards = () => {
 
 // Interactive 3D Perspective Physics & Specular Lighting on Cards
 function initCardPhysics() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   document.querySelectorAll('.card').forEach(card => {
     if (card._hasPhysics) return;
     card._hasPhysics = true;
@@ -4606,7 +4664,7 @@ function renderEvents() {
       <article class="card r" data-event-idx="${EV.indexOf(e)}" style="--cc:${catColor};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 50}ms;cursor:pointer;">
         ${e.poster ? `
           <div class="card-poster-thumb">
-            <img src="${esc(e.poster)}" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.style.display='none';">
+            <img src="${esc(e.poster)}" alt="" ${idx < 2 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
           </div>
         ` : ''}
         <div class="top">
@@ -4669,7 +4727,7 @@ function renderDirectory(containerId, data, categoryFilter) {
     return `
       <article class="card directory-card r" data-item-name="${esc(item.n)}" style="--cc:${cardColor};--t:${getTilt(idx)};animation-delay:${(idx % 6) * 40}ms">
         <div class="dir-media-box">
-          <img src="${esc(item.img)}" alt="${esc(item.n)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80';">
+          <img src="${esc(item.img)}" alt="${esc(item.n)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&auto=format&fit=crop&q=75';">
           <div class="dir-media-overlay"></div>
           <div class="dir-badge-top-left">
             <span>${catName}</span>
@@ -4743,8 +4801,13 @@ renderChips('fc', FC, () => foodFilter, k => { foodFilter = k; renderDirectory('
 renderChips('pc', PC, () => placeFilter, k => { placeFilter = k; renderDirectory('pl', PL, placeFilter); });
 
 renderEvents();
-renderDirectory('fl', FD, '');
-renderDirectory('pl', PL, '');
+
+// Defer below-the-fold directory initialization so Initial Paint & LCP have 0ms blocking time
+const scheduleInitialIdle = window.requestIdleCallback || (cb => setTimeout(cb, 40));
+scheduleInitialIdle(() => {
+  renderDirectory('fl', FD, '');
+  renderDirectory('pl', PL, '');
+});
 
 // Auto-hide floating action buttons when scrolling down on mobile
 let lastPageScrollY = window.pageYOffset || 0;
@@ -5224,7 +5287,7 @@ function renderAdminFoodList(filterQuery = '') {
       <div class="ar">
         <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
           <span class="ar-priority" title="Display Priority">#${origIndex + 1}</span>
-          <img class="ar-thumb" src="${esc(item.img)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&auto=format&fit=crop&q=80';">
+          <img class="ar-thumb" src="${esc(item.img)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&auto=format&fit=crop&q=75';">
           <div class="ar-info">
             <div class="ar-title">${esc(item.n)} <span style="font-size:11.5px;color:var(--c);font-weight:700;margin-left:6px;">${catName}</span></div>
             <div class="ar-sub">📍 ${esc(item.a)} • 💰 ${esc(item.price || 'Curated')} • ${esc(item.badge || '')}</div>
@@ -5291,7 +5354,7 @@ function renderAdminPlacesList(filterQuery = '') {
       <div class="ar">
         <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
           <span class="ar-priority" title="Display Priority">#${origIndex + 1}</span>
-          <img class="ar-thumb" src="${esc(item.img)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&auto=format&fit=crop&q=80';">
+          <img class="ar-thumb" src="${esc(item.img)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=500&auto=format&fit=crop&q=75';">
           <div class="ar-info">
             <div class="ar-title">${esc(item.n)} <span style="font-size:11.5px;color:var(--c);font-weight:700;margin-left:6px;">${catName}</span></div>
             <div class="ar-sub">📍 ${esc(item.a)} • 🎟 ${esc(item.price || 'Free')} • ${esc(item.badge || '')}</div>
@@ -5357,8 +5420,8 @@ function openDirItemModal(type, index = null, ev) {
     $('dirBadgeInput').value = isFood ? '⭐ 4.8 Top Pick' : '⭐ 4.8 Zero Mile';
     $('dirTagsInput').value = isFood ? '☕ Good Vibe, 🥐 Fresh Bites' : '🏛 Heritage, 🌿 Calm Vibe';
     $('dirImgInput').value = isFood 
-      ? 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&auto=format&fit=crop&q=80' 
-      : 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&auto=format&fit=crop&q=80';
+      ? 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&auto=format&fit=crop&q=75' 
+      : 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=500&auto=format&fit=crop&q=75';
     $('dirImgPreview').src = $('dirImgInput').value;
     $('dirImgPreviewWrap').style.display = 'flex';
   }
@@ -5413,8 +5476,8 @@ $('dirItemForm').onsubmit = e => {
     a: $('dirAddressInput').value.trim(),
     d: $('dirDescInput').value.trim(),
     img: $('dirImgInput').value.trim() || (isFood 
-      ? 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&auto=format&fit=crop&q=80' 
-      : 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=800&auto=format&fit=crop&q=80'),
+      ? 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&auto=format&fit=crop&q=75' 
+      : 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=500&auto=format&fit=crop&q=75'),
     tags: tagsArray.length ? tagsArray : (isFood ? ['☕ Good Vibe'] : ['🏛 Landmark']),
     badge: $('dirBadgeInput').value.trim() || (isFood ? '⭐ 4.8 Top Pick' : '⭐ Curated'),
     price: $('dirPriceInput').value.trim() || (isFood ? 'Curated' : 'Free Entry')
