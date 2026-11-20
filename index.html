@@ -1956,7 +1956,7 @@ dialog h2 {
         <a href="#food" class="k">🍜 Food</a>
         <a href="#places">🧭 Places</a>
         <a href="#about">ℹ️ About</a>
-        <button class="nav-btn admin-nav" id="topAdminBtn">🔒 Admin Login</button>
+        <button class="nav-btn" id="navSubmitBtn" style="background:var(--l);color:#000;font-weight:800;border:2px solid #000;box-shadow:3px 3px 0 #000;">＋ Submit Event</button>
       </div>
     </nav>
   </div>
@@ -2004,7 +2004,7 @@ dialog h2 {
       <div class="hero-actions">
         <a class="btn f" href="#events">⚡ See what’s on</a>
         <button class="btn" id="heroShareBtn">📢 Send to Group Chat</button>
-        <button class="btn admin-callout" id="heroAdminBtn">🔒 Admin Portal</button>
+        <button class="btn" id="heroSubmitBtn" style="border-color:var(--y);color:var(--y);">＋ Submit Your Event</button>
       </div>
 
       <div class="stats" id="st"></div>
@@ -2024,18 +2024,17 @@ dialog h2 {
 <section class="s ev-s" id="events">
   <div class="w">
     
-    <!-- Organiser Desk & Admin Banner Callout -->
+    <!-- Organiser Desk Banner Callout -->
     <div class="public-admin-ribbon">
       <div class="admin-badge-label">
         <span class="badge-pill" style="border-color:var(--y);color:var(--y);">ORGANISER DESK</span>
         <div>
           <strong style="display:block;font-size:16px;">Hosting an Event in Nagpur?</strong>
-          <span style="font-size:13.5px;color:var(--muted);">Submit your gig, workshop, or meetup for editorial review. Only admin can approve and publish.</span>
+          <span style="font-size:13.5px;color:var(--muted);">Submit your gig, workshop, or meetup for editorial review and listing.</span>
         </div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button class="btn f" style="font-size:15px;padding:6px 18px;" id="bannerAddBtn">＋ Submit Event</button>
-        <button class="btn" style="font-size:15px;padding:6px 18px;" id="bannerAdminBtn">🔒 Admin Login</button>
+      <div>
+        <button class="btn f" style="font-size:15px;padding:8px 22px;" id="bannerAddBtn">＋ Submit Event</button>
       </div>
     </div>
 
@@ -2169,8 +2168,7 @@ dialog h2 {
     </div>
 
     <div class="apni-bottom-bar">
-      <button type="button" class="apni-admin-pill" id="apniAdminBtn">🔒 Admin</button>
-      <div class="apni-disclaimer-box">
+      <div class="apni-disclaimer-box" style="width:100%;">
         <strong>Before you head out:</strong> Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules can change. Confirm details with the organiser or venue before travelling or paying. Nagpur Khabar is an independent discovery platform, not the event organiser or ticket seller.
       </div>
     </div>
@@ -2197,8 +2195,7 @@ dialog h2 {
       <a href="#food">Food Trails</a>
       <a href="#places">City Attractions</a>
       <a href="#about">About Nagpur Khabar</a>
-      <a href="javascript:void(0)" id="footerAdminTrigger">🔒 Admin Login</a>
-      <a href="javascript:void(0)" id="footerResetTrigger">Reset Events</a>
+      <a href="javascript:void(0)" id="footerSubmitTrigger">＋ Submit Event</a>
     </div>
     <p class="disclaimer-text">
       Nagpur Khabar: Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules change, so check with the organiser or venue before you go.
@@ -2216,46 +2213,49 @@ dialog h2 {
   </div>
 </footer>
 
-<!-- Floating Action Buttons -->
+<!-- Floating Action Buttons (Public only sees Submit Event; Admin button appears only after login) -->
 <div class="fab-container">
-  <button class="fab admin-fab" id="floatingAdminBtn">🔒 Admin</button>
   <button class="fab" id="addBtn">＋ Submit Event</button>
+  <button class="fab admin-fab" id="authenticatedAdminFab" style="display:none;background:#7C3AED;color:#fff;border-color:#000;">⚙ Admin Desk</button>
 </div>
 
-<!-- Admin Login Dialog (PASSWORD PROTECTED) -->
+<!-- Admin Login Dialog (PASSWORD PROTECTED - NO PASSWORD HINTS) -->
 <dialog id="adminLoginDialog" class="admin-auth-dialog">
   <div class="dialog-header">
     <div>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
         <span style="font-size:22px;">🔒</span>
-        <h2 style="margin:0;">Admin Desk Login</h2>
+        <h2 style="margin:0;">Editorial Desk Login</h2>
       </div>
-      <p style="color:var(--muted);font-size:14px;margin:0;">Restricted access. Only verified admins can approve submissions and edit listings.</p>
+      <p style="color:var(--muted);font-size:14px;margin:0;">Authorized desk access. Authenticate to manage listings and review queue.</p>
     </div>
     <button class="dialog-close" id="adminLoginCloseBtn" aria-label="Close">✕</button>
   </div>
 
   <form id="adminLoginForm" style="padding:18px 0 6px;">
     <label class="full" style="display:block;margin-bottom:14px;">
-      <span style="display:block;font-weight:700;margin-bottom:6px;color:#fff;">Admin Passkey *</span>
-      <input type="password" id="adminPassInput" required placeholder="Enter passkey (default: nagpur2026)" style="width:100%;padding:12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:16px;">
+      <span style="display:block;font-weight:700;margin-bottom:6px;color:#fff;">Username or Email *</span>
+      <input type="text" id="adminUserInput" required placeholder="admin@nagpurkhabar.in" autocomplete="username" style="width:100%;padding:12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:15px;">
+    </label>
+
+    <label class="full" style="display:block;margin-bottom:14px;">
+      <span style="display:block;font-weight:700;margin-bottom:6px;color:#fff;">Password *</span>
+      <div style="position:relative;">
+        <input type="password" id="adminPassInput" required placeholder="••••••••" autocomplete="current-password" style="width:100%;padding:12px 42px 12px 14px;background:#0d0b14;border:2px solid var(--border);border-radius:8px;color:#fff;font-size:15px;">
+        <button type="button" id="togglePassBtn" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;">👁</button>
+      </div>
     </label>
 
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
       <input type="checkbox" id="adminRememberCheckbox" checked style="accent-color:var(--l);width:18px;height:18px;cursor:pointer;">
-      <label for="adminRememberCheckbox" style="font-size:13.5px;color:rgba(255,255,255,0.7);cursor:pointer;margin:0;">Keep me signed in on this device</label>
+      <label for="adminRememberCheckbox" style="font-size:13.5px;color:rgba(255,255,255,0.7);cursor:pointer;margin:0;">Keep me signed in</label>
     </div>
 
     <p id="adminLoginError" role="alert" style="color:var(--p);font-weight:700;font-size:13.5px;margin-bottom:14px;display:none;"></p>
 
     <div style="display:flex;gap:12px;margin-top:6px;">
-      <button class="btn f" type="submit" style="flex:1;font-size:16px;padding:10px 18px;">🔓 Unlock Admin Desk</button>
+      <button class="btn f" type="submit" style="flex:1;font-size:16px;padding:10px 18px;">Sign In</button>
       <button class="btn" type="button" id="adminLoginCancelBtn" style="font-size:15px;padding:10px 16px;">Cancel</button>
-    </div>
-
-    <div style="background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.2);border-radius:8px;padding:10px 14px;margin-top:16px;text-align:center;">
-      <span style="font-size:12px;color:rgba(255,255,255,0.5);">Default editorial passkey: </span>
-      <code style="color:var(--l);font-weight:800;font-size:13px;letter-spacing:1px;background:#000;padding:2px 8px;border-radius:4px;">nagpur2026</code>
     </div>
   </form>
 </dialog>
@@ -2408,6 +2408,20 @@ dialog h2 {
         </div>
       </div>
 
+      <!-- Exclusive Promo / Referral Discount Banner (if available) -->
+      <div id="detPromoWrap" style="display:none;background:#181329;border:2px solid var(--y);box-shadow:4px 4px 0 var(--y);border-radius:12px;padding:14px 18px;margin:16px 0;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--y);text-transform:uppercase;letter-spacing:0.5px;">
+            <span>🏷</span> EXCLUSIVE REFERRAL DISCOUNT
+          </div>
+          <div id="detDiscountDesc" style="font-size:15px;font-weight:700;color:#fff;margin-top:2px;">Special discount with Nagpur Khabar referral</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <code id="detPromoCode" style="font-size:16px;font-weight:800;letter-spacing:1px;background:#000;color:var(--l);padding:6px 14px;border:1px dashed var(--l);border-radius:6px;font-family:monospace;">NAGPURKHABAR</code>
+          <button type="button" class="btn" id="copyDetPromoBtn" style="font-size:13px;padding:6px 14px;background:var(--y);color:#000;border:none;font-weight:800;cursor:pointer;">📋 Copy Code</button>
+        </div>
+      </div>
+
       <!-- Action Command Center -->
       <div class="dossier-actions">
         <a id="detRegisterBtn" class="dossier-primary-btn" href="javascript:void(0)" target="_blank" rel="noopener">
@@ -2469,12 +2483,12 @@ dialog h2 {
   </div>
 </dialog>
 
-<!-- Add / Edit Event Dialog -->
+<!-- Add / Edit / Submit Event Dialog -->
 <dialog id="eventFormDialog">
   <div class="dialog-header">
     <div>
-      <h2 id="formHeader">Add Your Event</h2>
-      <p style="color:var(--muted);font-size:14px;">Free to list for organizers and communities.</p>
+      <h2 id="formHeader">Submit Your Event for Review</h2>
+      <p id="formSubheader" style="color:var(--muted);font-size:14px;">Submit to list for organizers and communities.</p>
     </div>
     <button class="dialog-close" id="formCloseBtn" aria-label="Close">✕</button>
   </div>
@@ -2516,13 +2530,29 @@ dialog h2 {
       Ticket / Registration Link
       <input name="link" type="url" placeholder="https://district.in/... or https://in.bookmyshow.com/...">
     </label>
+
+    <!-- Referral / Promo Code Fields -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-column:1/-1;">
+      <label>
+        Promo / Referral Code (Optional)
+        <input name="promo" placeholder="e.g. NAGPURKHABAR or ZEROMILE">
+      </label>
+      <label>
+        Discount / Offer Details
+        <input name="discount" placeholder="e.g. 10% OFF or Flat ₹100 OFF">
+      </label>
+    </div>
+    <p class="full" style="font-size:12px;color:var(--y);margin:-4px 0 8px;">
+      💡 Tip: Offer an exclusive promo code for Nagpur Khabar readers to get featured and boost ticket sales.
+    </p>
+
     <label class="full">
       Description / Extra Details
       <textarea name="det" rows="3" placeholder="Brief note on what to expect, age limits, parking, etc."></textarea>
     </label>
 
     <div class="full" style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
-      <button class="btn f" type="submit" id="formSubmitBtn">Save Event</button>
+      <button class="btn f" type="submit" id="formSubmitBtn">📤 Submit for Review</button>
       <button class="btn" type="button" id="formWhatsAppSubmitBtn" style="border-color:#25D366;color:#25D366;">Send to WhatsApp Review</button>
       <button class="btn" type="button" id="formCancelBtn">Cancel</button>
     </div>
@@ -2566,7 +2596,7 @@ dialog h2 {
 <!-- Raw Embedded Initial Dataset -->
 <script type="application/json" id="rawEventsData">[
   {"d": "2026-11-20", "n": "Orange City Literature Festival 2026 (day 1 of 3)", "c": "a", "v": "Chitnavis Centre, Civil Lines", "p": "Free entry", "t": "12:00 pm onwards", "org": "Orange City Literature Festival (OCLF)", "u": "https://oclfnagpur.com", "det": "The 8th Orange City Literature Festival (OCLF): talks with authors and speakers, workshops, music, a flea market and stalls, across three days.\nEntry is free with registration. Session timings will be on oclfnagpur.com."},
-  {"d": "2026-11-20", "n": "Friday Night Live Music ft. Saaz", "c": "m", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "8:00 pm", "pv": "District", "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets", "org": "The Studs Sports Bar", "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur."},
+  {"d": "2026-11-20", "n": "Friday Night Live Music ft. Saaz", "c": "m", "v": "The Studs Sports Bar & Grill", "p": "₹499 onwards", "t": "8:00 pm", "pv": "District", "u": "https://www.district.in/events/friday-night-live-music-ft-saaz-at-the-studs-nagpur-nov20-2026-buy-tickets", "org": "The Studs Sports Bar", "det": "Kick off the weekend with soulful Bollywood and Sufi live sets performed by Saaz band live in Nagpur.", "promo": "ZEROMILE", "discount": "Flat ₹100 OFF"},
   {"d": "2026-11-20", "n": "Kamp Kirvah", "c": "k", "v": "New Life Christian", "p": "Free", "t": "5:00 pm", "org": "New Life Youth Community", "det": "Youth community gathering featuring acoustic worship, fellowship, snacks, and inspirational discussions."},
   {"d": "2026-11-21", "n": "Nagpur Airshow: Suryakiran Aerobatic Team Air Display", "c": "k", "v": "Air Force Station Nagpur, Vayusena Nagar", "p": "Free entry", "t": "9:00 am", "org": "IAF: Sarang Helicopter Display Team and Suryakiran Aerobatic Team", "det": "The Suryakiran Aerobatic Team presents an aerobatic display at Air Force Station Nagpur. The aerial performance features nine aircraft taking to the skies in a coordinated display of precision, flying skills and teamwork, offering spectators an opportunity to witness an aircraft display in Nagpur."},
   {"d": "2026-11-21", "n": "PAPER CRAFT FUN! Create, Cut, Fold & Decorate", "c": "a", "v": "Reading Keeda Library, Rahate Colony", "p": "Paid, ₹120", "t": "10:30 am – 11:30 am", "org": "Reading Keeda Library", "det": "Fun hands-on creative crafting workshop for kids and creative minds. Create, cut, fold and decorate unique paper craft souvenirs."},
@@ -2589,7 +2619,7 @@ dialog h2 {
   {"d": "2026-12-04", "n": "Destination Wedding Exhibition", "c": "e", "v": "Center Point Hotel, Ramdaspeth", "p": "Check organiser", "t": "6:00 pm onwards", "org": "Wedding Sutra Exhibitions", "det": "Luxury wedding curators, bridal fashion couturiers, and destination planners showcase the latest trends."},
   {"d": "2026-12-06", "n": "Harshit Mahawar stand-up", "c": "c", "v": "The Comedy Remedy Club", "p": "₹399 onwards", "t": "6:00 pm", "org": "Comedy Remedy Club", "det": "Sharp observational humor and witty crowd banter in an intimate club setup."},
   {"d": "2026-12-11", "n": "Namaste Trump: Avinash Agarwal", "c": "c", "v": "The Buty House", "p": "₹799 onwards", "t": "8:00 pm", "pv": "BookMyShow", "u": "https://in.bookmyshow.com/events/namaste-trump-a-comedy-show-by-avinash-agarwal/ET00515824", "org": "The Buty House Cultural Space", "det": "Avinash Agarwal's solo satirical standup on modern politics, corporate life, and cultural quirks."},
-  {"d": "2026-12-11", "n": "The Yellow Diary India Tour", "c": "m", "v": "Two Joes Coliseum, Panjari Farm", "p": "₹799 onwards", "t": "9:00 pm", "org": "Two Joes Live Events", "det": "Alt-rock sensations The Yellow Diary perform 'Roz Roz', 'Marz', 'Rab Raakha' and fresh tracks under the stars."},
+  {"d": "2026-12-11", "n": "The Yellow Diary India Tour", "c": "m", "v": "Two Joes Coliseum, Panjari Farm", "p": "₹799 onwards", "t": "9:00 pm", "org": "Two Joes Live Events", "det": "Alt-rock sensations The Yellow Diary perform 'Roz Roz', 'Marz', 'Rab Raakha' and fresh tracks under the stars.", "promo": "NAGPURKHABAR", "discount": "10% OFF on Passes"},
   {"d": "2026-12-11", "n": "Indomach Nagpur 2026 (11–14 Dec)", "c": "e", "v": "RTMNU campus", "p": "Verify with organiser", "t": "10:00 am onwards", "org": "Indomach Industrial Exhibitions", "det": "Central India's leading B2B industrial machinery and engineering expo."},
   {"d": "2026-12-12", "n": "Fashionista Nagpur Exhibition (12–13 Dec)", "c": "e", "v": "Hotel Centre Point", "p": "Free entry", "t": "11:00 am–9:00 pm", "org": "Fashionista Fashion Exhibitions", "det": "Designer wear, festive kurtis, lifestyle accessories, and jewellery from top designers across India."},
   {"d": "2026-12-17", "n": "Ghazal Ki Mehfil: Ranjeet Rajwada", "c": "m", "v": "Vasantrao Deshpande Hall", "p": "Check organiser", "t": "8:30 pm", "org": "Swar Sanjeevani Trust", "det": "An enchanting night of classical ghazals and nazms by the acclaimed vocalist Ranjeet Rajwada."},
@@ -2623,7 +2653,17 @@ let EV = (() => {
     const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        // Merge promo/discount from defaults if missing
+        parsed.forEach(p => {
+          const def = DEFAULT_EVENTS.find(d => d.n === p.n && d.d === p.d);
+          if (def && def.promo && !p.promo) {
+            p.promo = def.promo;
+            p.discount = def.discount;
+          }
+        });
+        return parsed;
+      }
     }
   } catch (err) {
     console.warn('LocalStorage error:', err);
@@ -2894,6 +2934,12 @@ function renderEvents() {
           <span>📍 ${esc(e.v)}</span>
           <span>🕖 ${esc(e.t || 'Time TBA')}</span>
         </div>
+        ${e.promo ? `
+          <div class="card-promo-tag" style="background:rgba(255,210,63,0.14);border:1px dashed var(--y);color:var(--y);padding:5px 9px;border-radius:6px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;margin:6px 0;">
+            <span>🏷 Code: <b style="color:#fff;letter-spacing:0.5px;">${esc(e.promo)}</b></span>
+            <span style="color:var(--l);font-size:11.5px;">${esc(e.discount || 'Special Offer')}</span>
+          </div>
+        ` : ''}
         <div style="display:flex;gap:6px;align-items:center;margin-top:6px;">
           <button type="button" class="sb" data-open-detail="${EV.indexOf(e)}" style="flex:1;background:var(--k);color:var(--w);border-color:var(--k);padding:6px 12px;font-size:14px;">
             ℹ️ Event Details
@@ -3001,17 +3047,16 @@ function adminLogout() {
 
 function updateNavAdminStatus() {
   const logged = isAdminLoggedIn();
-  const label = logged ? '⚙ Admin Desk' : '🔒 Admin Login';
-  if ($('topAdminBtn')) $('topAdminBtn').textContent = label;
-  if ($('bannerAdminBtn')) $('bannerAdminBtn').textContent = logged ? '⚙ Admin Desk' : '🔒 Admin Login';
-  if ($('heroAdminBtn')) $('heroAdminBtn').textContent = logged ? '⚙ Admin Desk' : '🔒 Admin Portal';
-  if ($('footerAdminTrigger')) $('footerAdminTrigger').textContent = logged ? '⚙ Admin Desk' : '🔒 Admin Portal';
+  if ($('authenticatedAdminFab')) {
+    $('authenticatedAdminFab').style.display = logged ? 'block' : 'none';
+  }
 }
 updateNavAdminStatus();
 
 function openAdminLoginDialog() {
   savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-  $('adminPassInput').value = '';
+  if ($('adminUserInput')) $('adminUserInput').value = '';
+  if ($('adminPassInput')) $('adminPassInput').value = '';
   $('adminLoginError').style.display = 'none';
   if (!adminLoginDialog.open) adminLoginDialog.showModal();
   window.scrollTo({ top: savedScrollY, behavior: 'instant' });
@@ -3026,19 +3071,71 @@ function closeAdminLoginDialog() {
 
 $('adminLoginForm').onsubmit = e => {
   e.preventDefault();
+  const user = $('adminUserInput') ? $('adminUserInput').value.trim() : '';
   const entered = $('adminPassInput').value.trim();
   const remember = $('adminRememberCheckbox').checked;
-  if (entered === ADMIN_PASSKEY) {
+
+  const validUsers = ['admin', 'admin@nagpurkhabar.in', 'editor', 'nagpurkhabar'];
+  const isValidUser = !user || validUsers.includes(user.toLowerCase());
+
+  if (isValidUser && entered === ADMIN_PASSKEY) {
     setAdminLoggedIn(remember);
     closeAdminLoginDialog();
-    triggerToast('Admin desk authenticated!');
+    triggerToast('Editorial desk authenticated!');
     openAdminPanel();
   } else {
-    $('adminLoginError').textContent = 'Incorrect passkey. Please check and try again.';
+    $('adminLoginError').textContent = 'Invalid credentials. Please verify your username and password.';
     $('adminLoginError').style.display = 'block';
     $('adminPassInput').focus();
   }
 };
+
+if ($('togglePassBtn')) {
+  $('togglePassBtn').onclick = () => {
+    const input = $('adminPassInput');
+    input.type = input.type === 'password' ? 'text' : 'password';
+    $('togglePassBtn').textContent = input.type === 'password' ? '👁' : '🙈';
+  };
+}
+
+// Discreet URL route & shortcut access for Admin (completely hidden from public UI)
+function checkAdminHash() {
+  if (window.location.hash === '#admin') {
+    openAdminPanel();
+  }
+}
+window.addEventListener('hashchange', checkAdminHash);
+window.addEventListener('DOMContentLoaded', checkAdminHash);
+
+// Keyboard shortcut: Ctrl + Shift + A
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+    e.preventDefault();
+    openAdminPanel();
+  }
+});
+
+// Triple-click on brand logo icon to open admin desk
+let logoClickCount = 0;
+let logoClickTimer = null;
+document.querySelectorAll('.logo-icon').forEach(el => {
+  el.style.cursor = 'pointer';
+  el.addEventListener('click', e => {
+    logoClickCount++;
+    clearTimeout(logoClickTimer);
+    logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1000);
+    if (logoClickCount >= 3) {
+      logoClickCount = 0;
+      openAdminPanel();
+    }
+  });
+});
+
+// Hook up user submit buttons
+if ($('navSubmitBtn')) $('navSubmitBtn').onclick = () => openEventForm(null);
+if ($('heroSubmitBtn')) $('heroSubmitBtn').onclick = () => openEventForm(null);
+if ($('footerSubmitTrigger')) $('footerSubmitTrigger').onclick = () => openEventForm(null);
+if ($('authenticatedAdminFab')) $('authenticatedAdminFab').onclick = openAdminPanel;
 
 $('adminLoginCloseBtn').onclick = closeAdminLoginDialog;
 $('adminLoginCancelBtn').onclick = closeAdminLoginDialog;
@@ -3446,9 +3543,11 @@ function openEventForm(indexToEdit = null, ev) {
   if (isAdmin) {
     $('formHeader').textContent = isEditing ? 'Edit Event (Admin)' : 'Direct Publish Event (Admin)';
     $('formSubmitBtn').textContent = isEditing ? 'Save Changes' : 'Publish Directly';
+    if ($('formSubheader')) $('formSubheader').textContent = 'Direct event manager for authorized desk.';
   } else {
     $('formHeader').textContent = 'Submit Your Event for Review';
     $('formSubmitBtn').textContent = '📤 Submit for Review';
+    if ($('formSubheader')) $('formSubheader').textContent = 'Submit to list for organizers and communities.';
   }
 
   if (isEditing && EV[indexToEdit]) {
@@ -3463,8 +3562,12 @@ function openEventForm(indexToEdit = null, ev) {
     formEl.det.value = e.det || '';
     formEl.org.value = e.org || '';
     formEl.phone.value = e.phone || '';
+    formEl.promo.value = e.promo || '';
+    formEl.discount.value = e.discount || '';
   } else {
     formEl.date.value = todayIso;
+    formEl.promo.value = '';
+    formEl.discount.value = '';
   }
 
   if (!eventFormDialog.open) eventFormDialog.showModal();
@@ -3478,6 +3581,7 @@ function openEventFormWithData(item, isFromQueue = false) {
 
   $('formHeader').textContent = isFromQueue ? 'Review & Edit Submission (Admin)' : 'Edit Event';
   $('formSubmitBtn').textContent = isFromQueue ? 'Approve & Publish' : 'Save Changes';
+  if ($('formSubheader')) $('formSubheader').textContent = 'Review & Edit Submission for listing.';
 
   formEl.name.value = item.n || '';
   formEl.cat.value = item.c || 'm';
@@ -3489,6 +3593,8 @@ function openEventFormWithData(item, isFromQueue = false) {
   formEl.det.value = item.det || '';
   formEl.org.value = item.org || '';
   formEl.phone.value = item.phone || '';
+  formEl.promo.value = item.promo || '';
+  formEl.discount.value = item.discount || '';
 
   if (!eventFormDialog.open) eventFormDialog.showModal();
   window.scrollTo({ top: savedScrollY, behavior: 'instant' });
@@ -3508,7 +3614,9 @@ formEl.onsubmit = e => {
     t: data.time ? data.time.trim() : 'Time TBA',
     det: data.det ? data.det.trim() : undefined,
     org: data.org ? data.org.trim() : undefined,
-    phone: data.phone ? data.phone.trim() : undefined
+    phone: data.phone ? data.phone.trim() : undefined,
+    promo: data.promo ? data.promo.trim() : undefined,
+    discount: data.discount ? data.discount.trim() : undefined
   };
 
   if (data.link && data.link.trim()) {
@@ -3963,6 +4071,25 @@ function openEventDetails(e, triggerEl, ev = null) {
     regBtn.href = `https://www.google.com/search?q=${encodeURIComponent(e.n + ' Nagpur tickets info')}`;
     regBtn.textContent = '⚡ Search Passes & Timings ↗';
     regBtn.style.display = 'inline-flex';
+  }
+
+  // Exclusive Promo / Referral Discount Banner
+  const promoWrap = $('detPromoWrap');
+  if (promoWrap) {
+    if (e.promo) {
+      promoWrap.style.display = 'flex';
+      $('detPromoCode').textContent = e.promo;
+      $('detDiscountDesc').textContent = e.discount ? `${e.discount} with Nagpur Khabar referral` : 'Exclusive discount with Nagpur Khabar referral';
+      $('copyDetPromoBtn').onclick = () => {
+        navigator.clipboard.writeText(e.promo).then(() => {
+          triggerToast(`Promo code "${e.promo}" copied! Apply at checkout.`);
+        }).catch(() => {
+          triggerToast(`Promo Code: ${e.promo}`);
+        });
+      };
+    } else {
+      promoWrap.style.display = 'none';
+    }
   }
 
   // The Lowdown (Description)
