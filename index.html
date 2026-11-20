@@ -648,18 +648,19 @@ h1 {
 
 /* Hazard Caution Tape */
 .tape {
-  height: 18px;
-  background: repeating-linear-gradient(-45deg, var(--k) 0 12px, var(--y) 12px 24px);
-  background-size: 34px 34px;
-  animation: tapeShift 1.2s linear infinite;
+  height: 12px;
+  background: repeating-linear-gradient(-45deg, var(--k) 0 10px, var(--y) 10px 20px);
+  background-size: 28px 28px;
+  animation: tapeShift 3s linear infinite;
   position: relative;
   z-index: 3;
+  opacity: 0.85;
 }
-@keyframes tapeShift { to { background-position: 34px 0; } }
+@keyframes tapeShift { to { background-position: 28px 0; } }
 
 /* Sections */
 .s {
-  padding: clamp(52px, 8vw, 92px) 0;
+  padding: clamp(34px, 5vw, 60px) 0;
   position: relative;
   z-index: 2;
 }
@@ -669,18 +670,18 @@ h1 {
 
 h2 {
   font-weight: 800;
-  font-size: clamp(38px, 6.5vw, 84px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 h2 em {
   font-style: normal;
   display: inline-block;
-  animation: wiggle 3.2s ease-in-out infinite;
+  animation: wiggle 4s ease-in-out infinite;
 }
 @keyframes wiggle {
   0%, 100% { transform: rotate(0) scale(1); }
-  50% { transform: rotate(-10deg) scale(1.15); }
+  50% { transform: rotate(-5deg) scale(1.06); }
 }
 
 .sh {
@@ -688,14 +689,14 @@ h2 em {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px;
-  margin-bottom: 26px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 .sh p {
   max-width: 48ch;
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 15px;
 }
 .when {
   font: 700 18px 'Baloo 2';
@@ -1010,46 +1011,53 @@ h2 em {
   background: #FF3D8B;
   color: #FFFFFF;
 }
-  background: #ff5c9e;
-}
 
 /* Must Eat Highlights */
 .must {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
   width: 100%;
-  margin: 10px 0 44px;
+  margin: 10px 0 28px;
 }
 .must div {
-  background: var(--k);
+  background: rgba(18, 14, 26, 0.7);
   color: var(--w);
-  border: 3px solid rgba(255,255,255,0.15);
-  border-radius: 28px;
-  padding: 24px;
-  transform: rotate(var(--t, 0deg));
-  transition: all 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
-  box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 16px 18px;
+  transform: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
 }
 .must div:hover {
-  transform: rotate(0deg) scale(1.06);
+  transform: translateY(-3px);
   border-color: var(--l);
-  box-shadow: 8px 8px 0 var(--p);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4), 0 0 16px rgba(198, 255, 61, 0.15);
 }
 .must b {
-  font-size: 52px;
-  display: block;
-  animation: floatEmoji 4s ease-in-out infinite;
+  font-size: 26px;
+  display: inline-block;
+  margin-bottom: 6px;
+  animation: none;
+  transition: transform 0.2s ease;
+}
+.must div:hover b {
+  transform: scale(1.15);
 }
 .must h3 {
-  font-size: 28px;
+  font-size: 18px;
   color: var(--l);
-  line-height: 1.1;
-  margin: 8px 0 4px;
+  line-height: 1.2;
+  margin: 0 0 4px;
 }
 .must p {
-  font-size: 15px;
+  font-size: 13.5px;
+  line-height: 1.4;
   color: var(--muted);
+  margin: 0;
 }
 
 /* =========================================================================
@@ -1985,6 +1993,11 @@ dialog h2 {
   .hero-actions .btn { width: 100%; justify-content: center; font-size: 15px; padding: 11px 16px; }
   #heroSubmitBtn { display: none; }
   .card:hover { transform: none; }
+  .must { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 20px; }
+  .must div { padding: 12px 14px; border-radius: 14px; }
+  .must b { font-size: 22px; margin-bottom: 3px; }
+  .must h3 { font-size: 15px; }
+  .must p { font-size: 12px; line-height: 1.35; }
   .fab-container { bottom: 18px; right: 16px; }
   .fab { font-size: 14px; padding: 12px 18px; box-shadow: 3px 3px 0 #000; }
   .public-admin-ribbon { padding: 18px 16px; margin: 24px 0; border-radius: 12px; flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -2347,22 +2360,22 @@ dialog h2 {
     </div>
 
     <div class="must">
-      <div style="--t:-2deg">
+      <div>
         <b>🌶</b>
         <h3>Tarri poha</h3>
         <p>Spicy chana tarri poured over soft kanda poha.</p>
       </div>
-      <div style="--t:2deg">
+      <div>
         <b>🍛</b>
         <h3>Saoji</h3>
         <p>Vidarbha’s legendary, fire-roasted black masala curries.</p>
       </div>
-      <div style="--t:-1.5deg">
+      <div>
         <b>🥣</b>
         <h3>Patodi rassa</h3>
         <p>Steamed gram-flour rolls immersed in fiery rassa.</p>
       </div>
-      <div style="--t:3deg">
+      <div>
         <b>🍊</b>
         <h3>Santra barfi</h3>
         <p>Velvety fudge crafted from Nagpur’s signature oranges.</p>
