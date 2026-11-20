@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Nagpur Khabar">
 <meta property="og:title" content="Nagpur Khabar • City ka scene, sabse pehle | Zero Mile Guide">
 <meta property="og:description" content="Discover upcoming events, live gigs, comedy shows, artisanal cafes, food trails and iconic landmarks in Nagpur. Curated for your mood.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1599818816930-8a7e08927429?w=1200&h=630&auto=format&fit=crop&q=85">
+<meta property="og:image" content="https://nagpurkhabar.in/logo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
@@ -26,7 +26,7 @@
 <meta name="twitter:url" content="https://nagpurkhabar.in/">
 <meta name="twitter:title" content="Nagpur Khabar • City ka scene, sabse pehle | Zero Mile Guide">
 <meta name="twitter:description" content="Discover upcoming events, live gigs, comedy shows, artisanal cafes, food trails and iconic landmarks in Nagpur.">
-<meta name="twitter:image" content="https://images.unsplash.com/photo-1599818816930-8a7e08927429?w=1200&h=630&auto=format&fit=crop&q=85">
+<meta name="twitter:image" content="https://nagpurkhabar.in/logo.png">
 
 <!-- Geo / Local SEO (Nagpur, Maharashtra, India) -->
 <meta name="geo.region" content="IN-MH">
@@ -39,7 +39,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nagpur Khabar">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF6B1A'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='38' font-weight='800' fill='%230D0B14'%3E0%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 
 <!-- Schema.org JSON-LD Structured Data for Google Rich Results (Events, SearchAction, LocalBusiness) -->
 <script type="application/ld+json">
@@ -265,6 +266,23 @@ h1, h2, h3, h4, .brand, .btn, .chip, .tag, .dt, .badge-txt, .stat-num {
   justify-content: space-between;
   align-items: center;
   padding: 14px 0;
+}
+
+.brand-logo-img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  background: #FFFFFF;
+  padding: 3px 8px;
+  border-radius: 10px;
+  border: 2.5px solid #0D0B14;
+  box-shadow: 2.5px 2.5px 0 var(--v);
+  display: block;
+  transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.brand-logo-img:hover {
+  transform: translateY(-2px) scale(1.04) rotate(-1deg);
+  box-shadow: 4px 4px 0 var(--l);
 }
 .brand-link {
   display: flex;
@@ -2559,13 +2577,11 @@ dialog h2 {
     font-size: 16px;
     border-radius: 9px;
   }
-  .brand-title {
-    font-size: 17.5px;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-  }
-  .brand-sub {
-    display: none !important;
+  .brand-logo-img {
+    height: 35px !important;
+    padding: 2px 6px !important;
+    border-radius: 8px !important;
+    border-width: 2px !important;
   }
   .nav-links {
     display: flex !important;
@@ -2816,12 +2832,8 @@ dialog h2 {
 <header class="nav-wrap">
   <div class="w">
     <nav class="nav">
-      <a href="#" class="brand-link">
-        <div class="logo-icon">0</div>
-        <div>
-          <span class="brand-title">Nagpur<span>Khabar</span></span>
-          <span class="brand-sub">nagpurkhabar.in • Zero Mile</span>
-        </div>
+      <a href="#" class="brand-link" aria-label="Nagpur Khabar Home">
+        <img src="logo.png" alt="Nagpur Khabar" class="brand-logo-img">
       </a>
       <div class="nav-links">
         <a href="#events" class="k">🔥 Events</a>
@@ -3101,7 +3113,10 @@ dialog h2 {
   <div class="mq"><div class="t"></div></div>
   <div class="w">
     <div class="foot-top-row">
-      <span class="brand">Nagpur Khabar • <span style="color:var(--o);">Zero Mile Scene</span></span>
+      <div style="display:flex;align-items:center;gap:12px;margin:8px 0;">
+        <img src="logo.png" alt="Nagpur Khabar" style="height:44px;width:auto;background:#fff;padding:3px 8px;border-radius:10px;border:2px solid #000;box-shadow:3px 3px 0 var(--v);">
+        <span class="brand" style="margin:0;font-size:18px;">Nagpur Khabar • <span style="color:var(--o);">Zero Mile Scene</span></span>
+      </div>
       <div class="visitor-counter-badge" title="Live visitor counter (starts at 7,000)">
         <span class="vc-pulse"></span>
         <span class="vc-label">Live Visitor Counter:</span>
