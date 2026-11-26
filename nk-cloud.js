@@ -1,0 +1,273 @@
+/* Nagpur Khabar cloud layer: shared events, directory (Food & Places), review queue, analytics & real admin login.
+   Loaded after the main page script; overrides its localStorage-only functions. */
+(() => {
+  const NK = { queue: [], loaded: false, dirLoaded: false, handled: new Set(), stats: {}, owners: {} };
+  const tokenKey = 'nk_token';
+  const getToken = () => {
+    const t = sessionStorage.getItem(tokenKey) || localStorage.getItem(tokenKey);
+    if (!t) return null;
+    try { if (JSON.parse(atob(t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).exp < Date.now()) throw 0; return t; }
+    catch { sessionStorage.removeItem(tokenKey); localStorage.removeItem(tokenKey); return null; }
+  };
+  const api = async (path, opts = {}) => {
+    const t = getToken();
+    const r = await fetch('/api' + path, { ...opts, headers: { 'content-type': 'application/json', ...(t ? { authorization: 'Bearer ' + t } : {}) } });
+    if (r.status === 401 && t) { sessionStorage.removeItem(tokenKey); localStorage.removeItem(tokenKey); updateNavAdminStatus(); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Request failed');
+    return j;
+  };
+  const toast = (m) => (typeof triggerToast === 'function' ? triggerToast(m) : console.log(m));
+
+  // 1. Public events & directory (Food / Places) come from the shared database.
+  async function loadEvents() {
+    try {
+      const list = await api('/events');
+      if (Array.isArray(list)) {
+        NK.loaded = true;
+        if (list.length) {
+          EV.length = 0; EV.push(...list); EV.sort((a, b) => a.d.localeCompare(b.d));
+          recalculateMonths(); renderEvents(); renderStats(); updateQueueBadge();
+          if (getToken() && typeof renderAdminList === 'function') renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
+        }
+      }
+    } catch (e) { console.warn('Cloud events unavailable, using built-in list', e); }
+  }
+
+  async function loadDirectory() {
+    try {
+      const d = await api('/directory');
+      if (d && typeof d === 'object') {
+        NK.dirLoaded = true;
+        let changed = false;
+        if (Array.isArray(d.food) && d.food.length) {
+          FD.length = 0; FD.push(...d.food); changed = true;
+          if (typeof renderDirectory === 'function') renderDirectory('fl', FD, typeof foodFilter !== 'undefined' ? foodFilter : '');
+        }
+        if (Array.isArray(d.places) && d.places.length) {
+          PL.length = 0; PL.push(...d.places); changed = true;
+          if (typeof renderDirectory === 'function') renderDirectory('pl', PL, typeof placeFilter !== 'undefined' ? placeFilter : '');
+        }
+        if (changed) {
+          renderStats(); updateQueueBadge();
+          if (getToken() && typeof renderAdminFoodList === 'function') renderAdminFoodList($('adminFoodFilterInput') ? $('adminFoodFilterInput').value : '');
+          if (getToken() && typeof renderAdminPlacesList === 'function') renderAdminPlacesList($('adminPlacesFilterInput') ? $('adminPlacesFilterInput').value : '');
+        }
+      }
+    } catch (e) { console.warn('Cloud directory unavailable, using built-in list', e); }
+  }
+
+  // 2. Admin changes (events, food, places) are saved to the database.
+  let syncT, dirSyncT = {};
+  const syncNow = () => api('/admin/events', { method: 'PUT', body: JSON.stringify({ events: EV }) });
+  const _save = saveEventsToStorage;
+  saveEventsToStorage = function () {
+    _save();
+    if (!getToken() || !NK.loaded) return;
+    clearTimeout(syncT);
+    syncT = setTimeout(() => syncNow().then(loadEvents).catch((e) => toast('Could not save to the cloud: ' + e.message)), 500);
+  };
+
+  const syncDir = (kind, list) => api('/directory', { method: 'PUT', body: JSON.stringify({ kind, items: list }) });
+  const wrapDirSave = (origFn, kind, getList) => function () {
+    origFn();
+    if (!getToken() || !NK.dirLoaded) return;
+    clearTimeout(dirSyncT[kind]);
+    dirSyncT[kind] = setTimeout(() => syncDir(kind, getList()).catch((e) => toast(`Could not save ${kind}: ` + e.message)), 500);
+  };
+  if (typeof saveFoodToStorage === 'function') saveFoodToStorage = wrapDirSave(saveFoodToStorage, 'food', () => FD);
+  if (typeof savePlacesToStorage === 'function') savePlacesToStorage = wrapDirSave(savePlacesToStorage, 'places', () => PL);
+
+  // 3. Review queue lives in the database.
+  async function loadQueue() {
+    if (!getToken()) return;
+    try { NK.queue = await api('/admin/submissions'); updateQueueBadge(); if (typeof renderQueueList === 'function') renderQueueList(); } catch {}
+  }
+  getPendingSubmissions = () => NK.queue;
+  savePendingSubmissions = (list) => {
+    const keep = new Set(list.map((s) => s.id));
+    NK.queue.filter((s) => !keep.has(s.id) && !NK.handled.has(s.id)).forEach((s) => api('/admin/review', { method: 'POST', body: JSON.stringify({ id: s.id, action: 'done' }) }).catch(() => {}));
+    NK.queue = list; updateQueueBadge();
+  };
+
+  async function publishFromQueue(id, ev) {
+    const before = EV.slice();
+    EV.push(ev); EV.sort((a, b) => a.d.localeCompare(b.d));
+    try {
+      await syncNow(); _save(); NK.handled.add(id);
+      const r = await api('/admin/review', { method: 'POST', body: JSON.stringify({ id, action: 'approve', event: ev }) });
+      await loadEvents();
+      NK.queue = NK.queue.filter((s) => s.id !== id);
+      recalculateMonths(); renderEvents(); renderStats(); renderQueueList(); renderAdminList(); updateQueueBadge(); burstConfetti();
+      toast(`"${ev.n}" is live!` + (r.notified ? ' Organiser notified on WhatsApp.' : ''));
+    } catch (e) {
+      EV.length = 0; EV.push(...before);
+      toast('Could not publish: ' + e.message);
+    }
+  }
+
+  approveSubmission = async function (id) {
+    const item = NK.queue.find((s) => s.id === id); if (!item) return;
+    const ev = { d: item.d, n: item.n, c: item.c, v: item.v, p: item.p || 'Free Entry', t: item.t || 'Time TBA', u: item.u || undefined, pv: item.pv || (item.u ? 'Ticket Link' : undefined), det: item.det || undefined, org: item.org || undefined, phone: item.phone || undefined, promo: item.promo || undefined, discount: item.discount || undefined, poster: item.poster || undefined };
+    await publishFromQueue(id, ev);
+  };
+  window.nkApproveEditedSubmission = async (id, ev) => publishFromQueue(id, ev);
+
+  rejectSubmission = async function (id) {
+    const item = NK.queue.find((s) => s.id === id); if (!item || !confirm(`Reject submission "${item.n}"?`)) return;
+    try { NK.handled.add(id); await api('/admin/review', { method: 'POST', body: JSON.stringify({ id, action: 'reject' }) }); NK.queue = NK.queue.filter((s) => s.id !== id); renderQueueList(); updateQueueBadge(); toast('Submission rejected.'); }
+    catch (e) { toast('Could not reject: ' + e.message); }
+  };
+
+  // 4. Visitors' submissions go to the database.
+  window.nkSubmit = async (obj) => {
+    const { id, submittedAt, ...body } = obj;
+    try { await api('/submit', { method: 'POST', body: JSON.stringify(body) }); }
+    catch (e) { toast('Could not submit: ' + e.message + ' Please use "Send to WhatsApp Review".'); }
+  };
+
+  // 5. Real admin login & logout (checked on the server).
+  isAdminLoggedIn = () => !!getToken();
+  updateNavAdminStatus();
+  const _logout = adminLogout;
+  adminLogout = function () {
+    sessionStorage.removeItem(tokenKey); localStorage.removeItem(tokenKey);
+    NK.queue = []; NK.stats = {}; NK.owners = {};
+    _logout();
+  };
+  const form = document.getElementById('adminLoginForm');
+  if (form) form.onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('adminLoginError');
+    try {
+      const j = await api('/admin/login', { method: 'POST', body: JSON.stringify({ email: document.getElementById('adminUserInput').value, password: document.getElementById('adminPassInput').value }) });
+      (document.getElementById('adminRememberCheckbox').checked ? localStorage : sessionStorage).setItem(tokenKey, j.token);
+      updateNavAdminStatus(); closeAdminLoginDialog(); await Promise.all([loadQueue(), loadAdminStats()]); openAdminPanel(); toast('Welcome, Editorial Desk!');
+    } catch (x) { if (err) { err.textContent = 'Invalid credentials.'; err.style.display = 'block'; } }
+  };
+
+  // 6. Analytics dashboard in Admin Desk + inline stats on published events.
+  function renderAdminStatsList(filterQuery = '') {
+    const listEl = document.getElementById('adminStatsList');
+    const sumEl = document.getElementById('statsSummaryRow');
+    if (!listEl || !sumEl) return;
+    const rows = EV.map((ev) => {
+      const s = (ev.k && NK.stats[ev.k]) || { views: 0, wa_shares: 0, other_shares: 0, ticket_clicks: 0 };
+      const owner = ev.k && NK.owners[ev.k];
+      return { ev, ...s, owner };
+    });
+    const tot = rows.reduce((a, r) => ({
+      views: a.views + (r.views || 0),
+      wa: a.wa + (r.wa_shares || 0),
+      other: a.other + (r.other_shares || 0),
+      ticket: a.ticket + (r.ticket_clicks || 0)
+    }), { views: 0, wa: 0, other: 0, ticket: 0 });
+    const card = (label, val, color) => `<div style="background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 12px;"><div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">${label}</div><div style="font-size:22px;font-weight:800;color:${color};margin-top:2px;">${val}</div></div>`;
+    sumEl.innerHTML = card('👁 Views', tot.views, 'var(--l)') + card('💬 WA Shares', tot.wa, '#25D366') + card('🔗 Other Shares', tot.other, 'var(--y)') + card('🎟 Ticket Clicks', tot.ticket, 'var(--c)');
+
+    const q = String(filterQuery || '').toLowerCase().trim();
+    const filtered = rows
+      .filter((r) => !q || (r.ev.n + ' ' + r.ev.v + ' ' + r.ev.d).toLowerCase().includes(q))
+      .sort((a, b) => (b.views - a.views) || (b.wa_shares - a.wa_shares) || a.ev.d.localeCompare(b.ev.d));
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<p style="padding:20px;text-align:center;color:var(--muted)">No events match your filter.</p>';
+      return;
+    }
+    listEl.innerHTML = filtered.map((r) => {
+      const waNote = r.owner
+        ? (r.owner.stats_sent_at ? '<span style="color:#25D366;font-size:11px;">• ✅ WA wrap-up sent</span>' : '<span style="color:var(--y);font-size:11px;">• ⏳ WA wrap-up scheduled</span>')
+        : '';
+      return `<div class="ar" style="align-items:center;">
+        <div class="ar-info">
+          <div class="ar-title">${esc(r.ev.n)} ${waNote}</div>
+          <div class="ar-sub">📅 ${esc(r.ev.d)} • 📍 ${esc(r.ev.v)}</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">
+          <span title="Event Page Views">👁 ${r.views}</span>
+          <span title="WhatsApp Shares" style="color:#25D366;">💬 ${r.wa_shares}</span>
+          <span title="Copies & Flyer Downloads" style="color:var(--y);">🔗 ${r.other_shares}</span>
+          <span title="Ticket Clicks" style="color:var(--c);">🎟 ${r.ticket_clicks}</span>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  async function loadAdminStats() {
+    if (!getToken()) return;
+    try {
+      const res = await api('/admin/stats');
+      NK.stats = Object.fromEntries((res.stats || []).map((s) => [s.k, s]));
+      NK.owners = res.owners || {};
+      const inp = document.getElementById('adminStatsFilterInput');
+      renderAdminStatsList(inp ? inp.value : '');
+      if (typeof renderAdminList === 'function') renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
+    } catch {}
+  }
+  window.nkLoadStats = loadAdminStats;
+  const statsInp = document.getElementById('adminStatsFilterInput');
+  if (statsInp) statsInp.oninput = (e) => renderAdminStatsList(e.target.value);
+  const refreshStatsBtn = document.getElementById('refreshStatsBtn');
+  if (refreshStatsBtn) refreshStatsBtn.onclick = () => loadAdminStats().then(() => toast('Analytics refreshed!'));
+
+  if (typeof renderAdminList === 'function') {
+    const _renderAdmin = renderAdminList;
+    renderAdminList = function (filterQuery = '') {
+      _renderAdmin.apply(this, arguments);
+      const listEl = document.getElementById('adminList');
+      if (!listEl) return;
+      const q = String(filterQuery || '').toLowerCase();
+      const filtered = EV.filter((e) => (e.n + ' ' + e.v + ' ' + e.d).toLowerCase().includes(q));
+      listEl.querySelectorAll('.ar').forEach((row, i) => {
+        const ev = filtered[i];
+        const s = ev?.k && NK.stats[ev.k];
+        if (!s) return;
+        const sub = row.querySelector('.ar-sub');
+        if (sub && !row.querySelector('.nk-inline-stat')) {
+          const span = document.createElement('span');
+          span.className = 'nk-inline-stat';
+          span.style.cssText = 'margin-left:8px;color:var(--l);font-weight:700;';
+          span.textContent = `• 👁 ${s.views} • 💬 ${s.wa_shares} • 🎟 ${s.ticket_clicks}`;
+          sub.appendChild(span);
+        }
+      });
+    };
+  }
+
+  // 7. Stats: page views, WhatsApp shares, other shares, ticket clicks.
+  const ping = (k, t) => {
+    if (!k || getToken() || navigator.webdriver || /bot|crawl|spider|preview/i.test(navigator.userAgent)) return;
+    const body = JSON.stringify({ k, t });
+    try { navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' })); } catch { fetch('/api/track', { method: 'POST', body, keepalive: true }).catch(() => {}); }
+  };
+  let cur = null;
+  const _open = openEventDetails;
+  openEventDetails = function (e) {
+    const r = _open.apply(this, arguments);
+    cur = e;
+    const seen = 'nk_v_' + (e && e.k);
+    if (e && e.k && !sessionStorage.getItem(seen)) { sessionStorage.setItem(seen, '1'); ping(e.k, 'view'); }
+    return r;
+  };
+  const kOf = () => ((typeof activeShareEvent !== 'undefined' && activeShareEvent && activeShareEvent.k) || (cur && cur.k));
+  document.addEventListener('click', (e) => {
+    const id = e.target.closest('[id]')?.id;
+    if (id === 'shareWhatsAppWebBtn') ping(kOf(), 'wa');
+    else if (id === 'shareCopyTextBtn' || id === 'shareDownloadImgBtn' || id === 'shareNativeBtn') ping(kOf(), 'other');
+    else if (id === 'detRegisterBtn') ping(cur && cur.k, 'ticket');
+  }, true);
+  // Shared links carry the event key so they open the event directly (and count as a view).
+  if (typeof createEventShareText === 'function') {
+    const _txt = createEventShareText;
+    createEventShareText = (ev) => _txt(ev) + (ev && ev.k ? '\n🔗 https://nagpurkhabar.in/?e=' + ev.k : '');
+  }
+  const openLinked = () => {
+    const k = new URLSearchParams(location.search).get('e'); if (!k) return;
+    const ev = EV.find((x) => x.k === k); if (ev) openEventDetails(ev, null);
+  };
+  loadEvents().then(openLinked);
+  loadDirectory();
+  loadQueue();
+  loadAdminStats();
+  setInterval(loadQueue, 20000);
+})();

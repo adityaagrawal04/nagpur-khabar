@@ -3212,6 +3212,7 @@ dialog h2 {
   <div class="admin-tabs" style="display:flex;gap:10px;border-bottom:2px solid var(--border);padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap;">
     <button class="btn f admin-tab-btn active" id="tabQueueBtn">📥 Submissions Queue (<span id="queueBadge">0</span>)</button>
     <button class="btn admin-tab-btn" id="tabPublishedBtn">📋 Published Events (<span id="publishedBadge">0</span>)</button>
+    <button class="btn admin-tab-btn" id="tabStatsBtn">📊 Analytics</button>
     <button class="btn admin-tab-btn" id="tabFoodBtn">🍜 Food CMS (<span id="foodBadge">0</span>)</button>
     <button class="btn admin-tab-btn" id="tabPlacesBtn">🧭 Places CMS (<span id="placesBadge">0</span>)</button>
     <button class="btn admin-tab-btn" id="tabWhatsAppBtn">📢 WhatsApp Broadcast</button>
@@ -3298,6 +3299,19 @@ dialog h2 {
 
     <p id="adminPlacesStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
     <div class="admin-list-container" id="adminPlacesList"></div>
+  </div>
+
+  <!-- Tab 6: Event Analytics View -->
+  <div id="statsView" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+      <p style="margin:0;color:var(--muted);font-size:13.5px;">Live page views, share clicks, ticket clicks &amp; WhatsApp after-event wrap-up status:</p>
+      <button class="btn" id="refreshStatsBtn" style="font-size:13px;padding:5px 12px;">↺ Refresh Stats</button>
+    </div>
+    <div id="statsSummaryRow" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px;"></div>
+    <div style="margin: 10px 0;">
+      <input type="text" id="adminStatsFilterInput" class="admin-filter-input" placeholder="Filter analytics by event name...">
+    </div>
+    <div class="admin-list-container" id="adminStatsList"></div>
   </div>
 </dialog>
 
@@ -4658,7 +4672,8 @@ const CC = {
 };
 
 const $ = id => document.getElementById(id);
-const esc = s => (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const safeUrl = u => /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(String(u || '').trim()) ? String(u).trim() : '';
 const maps = s => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s + ' Nagpur');
 
 const now = new Date();
@@ -5080,33 +5095,21 @@ const adminDialog = $('adminDialog');
 const eventFormDialog = $('eventFormDialog');
 const formEl = $('fm');
 
-// Secure cryptographic hash validation (keeps email and password secret)
-const ADMIN_EMAIL_HASH = '6616c4547b2f5edafbf2cfa6e6971ab31709e143239be65c7798c4ebf9723477';
-const ADMIN_PASS_HASH = 'ede7076c821e3bec3cc8ffb5718a900b9f852521f143cc2b7872b8cd85b2bb96';
-
-async function sha256Hex(str) {
-  try {
-    const enc = new TextEncoder();
-    const data = enc.encode(str);
-    const buf = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-  } catch (err) {
-    return '';
-  }
-}
 const PENDING_STORAGE_KEY = 'nk_pending_submissions_v1';
 
 function isAdminLoggedIn() {
-  return sessionStorage.getItem('nk_admin_auth') === 'true' || localStorage.getItem('nk_admin_auth_persistent') === 'true';
-}
-
-function setAdminLoggedIn(persistent = true) {
-  sessionStorage.setItem('nk_admin_auth', 'true');
-  if (persistent) localStorage.setItem('nk_admin_auth_persistent', 'true');
-  updateNavAdminStatus();
+  const t = sessionStorage.getItem('nk_token') || localStorage.getItem('nk_token');
+  if (!t) return false;
+  try {
+    return JSON.parse(atob(t.split('.')[0].replace(/-/g, '+').replace(/_/g, '/'))).exp > Date.now();
+  } catch {
+    return false;
+  }
 }
 
 function adminLogout() {
+  sessionStorage.removeItem('nk_token');
+  localStorage.removeItem('nk_token');
   sessionStorage.removeItem('nk_admin_auth');
   localStorage.removeItem('nk_admin_auth_persistent');
   updateNavAdminStatus();
@@ -5138,25 +5141,10 @@ function closeAdminLoginDialog() {
   window.scrollTo({ top: targetY, behavior: 'instant' });
 }
 
-$('adminLoginForm').onsubmit = async e => {
+$('adminLoginForm').onsubmit = e => {
   e.preventDefault();
-  const enteredEmail = $('adminUserInput') ? $('adminUserInput').value.trim().toLowerCase() : '';
-  const enteredPass = $('adminPassInput') ? $('adminPassInput').value.trim() : '';
-  const remember = $('adminRememberCheckbox').checked;
-
-  const emailHash = await sha256Hex(enteredEmail);
-  const passHash = await sha256Hex(enteredPass);
-
-  if (emailHash === ADMIN_EMAIL_HASH && passHash === ADMIN_PASS_HASH) {
-    setAdminLoggedIn(remember);
-    closeAdminLoginDialog();
-    triggerToast('Welcome, Editorial Desk! Admin authenticated.');
-    openAdminPanel();
-  } else {
-    $('adminLoginError').textContent = 'Invalid credentials. Access restricted to authorized email and password.';
-    $('adminLoginError').style.display = 'block';
-    $('adminPassInput').focus();
-  }
+  $('adminLoginError').textContent = 'Backend login unavailable. Make sure nk-cloud.js and /api/admin/login are loaded.';
+  $('adminLoginError').style.display = 'block';
 };
 
 if ($('togglePassBtn')) {
@@ -5272,18 +5260,21 @@ function switchAdminTab(tabName) {
   $('whatsAppView').style.display = tabName === 'whatsapp' ? 'block' : 'none';
   if ($('foodView')) $('foodView').style.display = tabName === 'food' ? 'block' : 'none';
   if ($('placesView')) $('placesView').style.display = tabName === 'places' ? 'block' : 'none';
+  if ($('statsView')) $('statsView').style.display = tabName === 'stats' ? 'block' : 'none';
 
   $('tabQueueBtn').classList.toggle('f', tabName === 'queue');
   $('tabPublishedBtn').classList.toggle('f', tabName === 'published');
   $('tabWhatsAppBtn').classList.toggle('f', tabName === 'whatsapp');
   if ($('tabFoodBtn')) $('tabFoodBtn').classList.toggle('f', tabName === 'food');
   if ($('tabPlacesBtn')) $('tabPlacesBtn').classList.toggle('f', tabName === 'places');
+  if ($('tabStatsBtn')) $('tabStatsBtn').classList.toggle('f', tabName === 'stats');
 
   if (tabName === 'queue') renderQueueList();
   if (tabName === 'published') renderAdminList();
   if (tabName === 'food') renderAdminFoodList();
   if (tabName === 'places') renderAdminPlacesList();
   if (tabName === 'whatsapp') generateWhatsAppBlast();
+  if (tabName === 'stats' && typeof window.nkLoadStats === 'function') window.nkLoadStats();
 }
 
 $('tabQueueBtn').onclick = () => switchAdminTab('queue');
@@ -5291,6 +5282,7 @@ $('tabPublishedBtn').onclick = () => switchAdminTab('published');
 $('tabWhatsAppBtn').onclick = () => switchAdminTab('whatsapp');
 if ($('tabFoodBtn')) $('tabFoodBtn').onclick = () => switchAdminTab('food');
 if ($('tabPlacesBtn')) $('tabPlacesBtn').onclick = () => switchAdminTab('places');
+if ($('tabStatsBtn')) $('tabStatsBtn').onclick = () => switchAdminTab('stats');
 $('adminLogoutBtn').onclick = adminLogout;
 
 // Render Pending Submissions Queue
@@ -5309,13 +5301,22 @@ function renderQueueList() {
     return;
   }
 
-  listEl.innerHTML = queue.map((sub, qIdx) => `
+  listEl.innerHTML = queue.map((sub) => {
+    const posterUrl = safeUrl(sub.poster);
+    const ticketUrl = safeUrl(sub.u);
+    const srcBadge = sub.src === 'whatsapp'
+      ? '<span class="badge-pill" style="border-color:#25D366;color:#25D366;font-size:11px;margin-left:6px;display:inline-block;">📱 WhatsApp</span>'
+      : '<span class="badge-pill" style="border-color:rgba(255,255,255,0.25);color:rgba(255,255,255,0.7);font-size:11px;margin-left:6px;display:inline-block;">🌐 Web</span>';
+    return `
     <div class="queue-card">
       <div class="queue-header">
-        <div>
-          <span class="badge-pill" style="border-color:var(--y);color:var(--y);font-size:11px;margin-bottom:6px;display:inline-block;">${EC[sub.c] || 'Event'}</span>
-          <div class="queue-title">${esc(sub.n)}</div>
-          <div class="queue-meta">📅 ${sub.d} (${esc(sub.t || 'Time TBA')}) • 📍 ${esc(sub.v)} • 🎟 ${esc(sub.p || 'Free Entry')}</div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          ${posterUrl ? `<img src="${esc(posterUrl)}" alt="Poster" style="width:64px;height:80px;object-fit:cover;border-radius:8px;border:1.5px solid rgba(255,255,255,0.18);flex-shrink:0;">` : ''}
+          <div>
+            <span class="badge-pill" style="border-color:var(--y);color:var(--y);font-size:11px;margin-bottom:6px;display:inline-block;">${EC[sub.c] || 'Event'}</span>${srcBadge}
+            <div class="queue-title">${esc(sub.n)}</div>
+            <div class="queue-meta">📅 ${esc(sub.d)} (${esc(sub.t || 'Time TBA')}) • 📍 ${esc(sub.v)} • 🎟 ${esc(sub.p || 'Free Entry')}</div>
+          </div>
         </div>
         <span style="font-size:12px;color:rgba(255,255,255,0.4);">Submitted: ${sub.submittedAt ? new Date(sub.submittedAt).toLocaleDateString('en-IN', { month:'short', day:'numeric' }) : 'Recent'}</span>
       </div>
@@ -5323,20 +5324,21 @@ function renderQueueList() {
       <div class="queue-org-box">
         <div>
           <strong>👤 Organiser:</strong> ${esc(sub.org || 'Not provided')}
-          ${sub.phone ? ` • 📞 <a href="https://wa.me/${sub.phone.replace(/[^0-9]/g, '')}" target="_blank" style="color:#25D366;text-decoration:underline;">${esc(sub.phone)}</a>` : ''}
+          ${sub.phone ? ` • 📞 <a href="https://wa.me/${esc(String(sub.phone).replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener" style="color:#25D366;text-decoration:underline;">${esc(sub.phone)}</a>` : ''}
         </div>
-        ${sub.u ? `<div>🔗 <a href="${esc(sub.u)}" target="_blank" style="color:var(--l);text-decoration:underline;">Ticket Link</a></div>` : ''}
+        ${ticketUrl ? `<div>🔗 <a href="${esc(ticketUrl)}" target="_blank" rel="noopener" style="color:var(--l);text-decoration:underline;">Ticket Link</a></div>` : ''}
       </div>
 
       ${sub.det ? `<p style="font-size:13px;color:rgba(255,255,255,0.75);margin:0;line-height:1.4;">${esc(sub.det)}</p>` : ''}
 
       <div class="queue-actions">
-        <button class="btn f" style="font-size:13px;padding:6px 14px;" onclick="approveSubmission('${sub.id}')">✅ Approve & Publish</button>
-        <button class="btn" style="font-size:13px;padding:6px 14px;" onclick="editSubmissionBeforePublish('${sub.id}')">✏ Edit Details</button>
-        <button class="btn" style="font-size:13px;padding:6px 14px;border-color:var(--p);color:var(--p);" onclick="rejectSubmission('${sub.id}')">❌ Reject</button>
+        <button class="btn f" style="font-size:13px;padding:6px 14px;" onclick="approveSubmission('${esc(sub.id)}')">✅ Approve & Publish</button>
+        <button class="btn" style="font-size:13px;padding:6px 14px;" onclick="editSubmissionBeforePublish('${esc(sub.id)}')">✏ Edit Details</button>
+        <button class="btn" style="font-size:13px;padding:6px 14px;border-color:var(--p);color:var(--p);" onclick="rejectSubmission('${esc(sub.id)}')">❌ Reject</button>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function approveSubmission(subId) {
@@ -5688,9 +5690,24 @@ $('dirImgFileInput').onchange = e => {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = ev => {
-    $('dirImgInput').value = ev.target.result;
-    $('dirImgPreview').src = ev.target.result;
-    $('dirImgPreviewWrap').style.display = 'flex';
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 800;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const compressed = canvas.toDataURL('image/jpeg', 0.82);
+      $('dirImgInput').value = compressed;
+      $('dirImgPreview').src = compressed;
+      $('dirImgPreviewWrap').style.display = 'flex';
+    };
+    img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 };
@@ -5886,21 +5903,6 @@ function resetToDefaults() {
 $('adminResetBtn').onclick = resetToDefaults;
 if ($('footerResetTrigger')) $('footerResetTrigger').onclick = resetToDefaults;
 
-function deleteEvent(idx) {
-  const event = EV[idx];
-  if (!event) return;
-  if (confirm(`Are you sure you want to delete "${event.n}"?`)) {
-    EV.splice(idx, 1);
-    saveEventsToStorage();
-    recalculateMonths();
-    renderEvents();
-    renderStats();
-    renderAdminList($('adminFilterInput').value);
-    updateQueueBadge();
-    triggerToast('Event deleted.');
-  }
-}
-
 // WhatsApp Broadcast Generator
 function generateWhatsAppBlast() {
   const upcoming = EV.filter(e => e.d >= todayIso).slice(0, 8);
@@ -6094,15 +6096,26 @@ formEl.onsubmit = e => {
 
   // CHECK PERMISSION: ADMIN VS PUBLIC SUBMISSION
   if (isAdminLoggedIn()) {
-    // If editing from queue
+    if (currentEditingIndex !== null && EV[currentEditingIndex]?.k) {
+      eventObj.k = EV[currentEditingIndex].k;
+    }
+
+    // If editing from queue, route through cloud approval so WhatsApp & event_owners stay in sync
     if (currentEditingQueueId) {
+      const qId = currentEditingQueueId;
+      currentEditingQueueId = null;
+      if (typeof window.nkApproveEditedSubmission === 'function') {
+        currentEditingIndex = null;
+        closeEventFormDialog();
+        window.nkApproveEditedSubmission(qId, eventObj);
+        return;
+      }
       const queue = getPendingSubmissions();
-      const qIdx = queue.findIndex(s => s.id === currentEditingQueueId);
+      const qIdx = queue.findIndex(s => s.id === qId);
       if (qIdx !== -1) {
         queue.splice(qIdx, 1);
         savePendingSubmissions(queue);
       }
-      currentEditingQueueId = null;
     }
 
     if (currentEditingIndex !== null) {
@@ -6126,9 +6139,7 @@ formEl.onsubmit = e => {
     eventObj.id = 'sub_' + Date.now();
     eventObj.submittedAt = new Date().toISOString();
 
-    const queue = getPendingSubmissions();
-    queue.unshift(eventObj);
-    savePendingSubmissions(queue);
+    nkSubmit(eventObj);
     updateQueueBadge();
 
     // Trigger automated Email Dispatch to admin (966524b@gmail.com)
@@ -7023,5 +7034,6 @@ function burstConfetti() {
   render();
 }
 </script>
+<script src="/nk-cloud.js"></script>
 </body>
 </html>
