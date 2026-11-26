@@ -19,6 +19,69 @@
   };
   const toast = (m) => (typeof triggerToast === 'function' ? triggerToast(m) : console.log(m));
 
+  const updateSchemaJsonLd = () => {
+    const el = document.getElementById('nkSchemaJsonLd');
+    if (!el) return;
+    try {
+      const doc = JSON.parse(el.textContent);
+      const listNode = Array.isArray(doc['@graph']) && doc['@graph'].find((x) => x['@type'] === 'ItemList');
+      if (!listNode) return;
+      const today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+      const upcoming = EV.filter((e) => e.d >= today).slice(0, 5);
+      if (!upcoming.length) return;
+      const toTime = (t) => {
+        const m = String(t || '').match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+        if (!m) return { h: 18, min: 0 };
+        let h = parseInt(m[1], 10) % 12;
+        if (m[3].toLowerCase() === 'pm') h += 12;
+        return { h, min: parseInt(m[2] || '0', 10) };
+      };
+      const isoAt = (d, h, min) => `${d}T${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}:00+05:30`;
+      const parsePrice = (p) => {
+        const s = String(p || '').toLowerCase();
+        if (!s || s.includes('free')) return '0';
+        const m = s.replace(/,/g, '').match(/\d+(?:\.\d+)?/);
+        return m ? m[0] : '0';
+      };
+      listNode.itemListElement = upcoming.map((e, i) => {
+        const { h, min } = toTime(e.t);
+        const endH = Math.min(23, h + 2);
+        const evUrl = e.k ? `https://nagpurkhabar.in/?e=${e.k}` : 'https://nagpurkhabar.in/';
+        const img = e.poster && /^https?:\/\//i.test(e.poster) ? e.poster : 'https://nagpurkhabar.in/logo.png';
+        return {
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': 'Event',
+            name: e.n,
+            startDate: isoAt(e.d, h, min),
+            endDate: isoAt(e.d, endH, min),
+            eventStatus: 'https://schema.org/EventScheduled',
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            location: {
+              '@type': 'Place',
+              name: e.v,
+              address: { '@type': 'PostalAddress', addressLocality: 'Nagpur', addressRegion: 'Maharashtra', addressCountry: 'IN' }
+            },
+            image: [img],
+            description: e.det || `${e.n} at ${e.v}, Nagpur.`,
+            performer: { '@type': 'PerformingGroup', name: e.org || e.n },
+            offers: {
+              '@type': 'Offer',
+              url: e.u && /^https?:\/\//i.test(e.u) ? e.u : evUrl,
+              price: parsePrice(e.p),
+              priceCurrency: 'INR',
+              availability: 'https://schema.org/InStock',
+              validFrom: `${today}T00:00:00+05:30`
+            },
+            organizer: { '@type': 'Organization', name: e.org || 'Nagpur Khabar', url: evUrl }
+          }
+        };
+      });
+      el.textContent = JSON.stringify(doc);
+    } catch {}
+  };
+
   // 1. Public events & directory (Food / Places) come from the shared database.
   async function loadEvents() {
     try {
@@ -27,7 +90,7 @@
         NK.loaded = true;
         if (list.length) {
           EV.length = 0; EV.push(...list); EV.sort((a, b) => a.d.localeCompare(b.d));
-          recalculateMonths(); renderEvents(); renderStats(); updateQueueBadge();
+          recalculateMonths(); renderEvents(); renderStats(); updateQueueBadge(); updateSchemaJsonLd();
           if (getToken() && typeof renderAdminList === 'function') renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
         }
       }
