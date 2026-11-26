@@ -1,0 +1,18 @@
+import crypto from 'node:crypto';
+import { sb, json } from './_lib/db.js';
+const str = (v, n) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
+export async function POST(request) {
+  let b; try { b = await request.json(); } catch { return json({ error: 'bad json' }, 400); }
+  if (b.website) return json({ ok: true }); // honeypot
+  const data = { d: str(b.d, 10), n: str(b.n, 120), c: 'mcakesf'.includes(b.c) && b.c ? b.c : 'k', v: str(b.v, 160), p: str(b.p, 60) || 'Free Entry', t: str(b.t, 40) || 'Time TBA', det: str(b.det, 1500), org: str(b.org, 100), phone: str(b.phone, 30), promo: str(b.promo, 40), discount: str(b.discount, 120), u: /^https?:\/\//i.test(b.u || '') ? str(b.u, 400) : undefined, pv: str(b.pv, 40) };
+  if (typeof b.poster === 'string' && b.poster.length < 700000 && /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(b.poster)) data.poster = b.poster;
+  if (!data.n || !data.v || !/^\d{4}-\d{2}-\d{2}$/.test(data.d || '')) return json({ error: 'Name, date and venue are required.' }, 400);
+  Object.keys(data).forEach((k) => data[k] === undefined && delete data[k]);
+  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
+  const ip_hash = crypto.createHash('sha256').update(ip + (process.env.ADMIN_TOKEN_SECRET || '')).digest('hex').slice(0, 24);
+  const since = new Date(Date.now() - 10 * 60e3).toISOString();
+  const { count } = await sb().from('submissions').select('id', { count: 'exact', head: true }).eq('ip_hash', ip_hash).gte('created_at', since);
+  if ((count || 0) >= 5) return json({ error: 'Too many submissions. Try again in a few minutes.' }, 429);
+  const { error } = await sb().from('submissions').insert({ source: 'web', ip_hash, data });
+  return error ? json({ error: 'db' }, 500) : json({ ok: true });
+}
