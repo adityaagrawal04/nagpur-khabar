@@ -54,6 +54,7 @@
           item: {
             '@type': 'Event',
             name: e.n,
+            url: evUrl,
             startDate: isoAt(e.d, h, min),
             endDate: isoAt(e.d, endH, min),
             eventStatus: 'https://schema.org/EventScheduled',
