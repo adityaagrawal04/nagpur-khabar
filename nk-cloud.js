@@ -78,10 +78,69 @@
   if (typeof saveFoodToStorage === 'function') saveFoodToStorage = wrapDirSave(saveFoodToStorage, 'food', () => FD);
   if (typeof savePlacesToStorage === 'function') savePlacesToStorage = wrapDirSave(savePlacesToStorage, 'places', () => PL);
 
-  // 3. Review queue lives in the database.
+  // 3. Review queue lives in the database + browser notification alerts for admins.
+  const baseTitle = document.title;
+  const knownSubIds = new Set();
+  let queueInit = false;
+
+  const updateTitleBadge = () => {
+    document.title = getToken() && NK.queue.length ? `(${NK.queue.length}) Pending • ${baseTitle}` : baseTitle;
+  };
+  if (typeof updateQueueBadge === 'function') {
+    const _uq = updateQueueBadge;
+    updateQueueBadge = function () { _uq.apply(this, arguments); updateTitleBadge(); };
+  }
+  const updateNotifBtn = () => {
+    const btn = document.getElementById('adminNotifBtn');
+    if (!btn) return;
+    if (!('Notification' in window)) { btn.style.display = 'none'; return; }
+    const p = Notification.permission;
+    btn.textContent = p === 'granted' ? '🔔 Alerts On' : p === 'denied' ? '🔕 Alerts Blocked' : '🔔 Enable Alerts';
+    btn.style.borderColor = p === 'granted' ? '#25D366' : p === 'denied' ? '#ff6b6b' : 'rgba(255,255,255,0.3)';
+    btn.style.color = p === 'granted' ? '#25D366' : p === 'denied' ? '#ff6b6b' : 'rgba(255,255,255,0.85)';
+  };
+  const notifBtn = document.getElementById('adminNotifBtn');
+  if (notifBtn) {
+    updateNotifBtn();
+    notifBtn.onclick = async () => {
+      if (!('Notification' in window)) return;
+      if (Notification.permission === 'denied') return toast('Notifications blocked in browser site settings.');
+      const res = await Notification.requestPermission();
+      updateNotifBtn();
+      if (res === 'granted') {
+        toast('Browser alerts enabled for new event submissions!');
+        try { new Notification('Nagpur Khabar Admin', { body: 'You will get a browser alert whenever a new event is submitted.', icon: '/logo.png', tag: 'nk-test' }); } catch {}
+      }
+    };
+  }
+  const notifyNewSub = (s) => {
+    toast(`📥 New submission: ${s.n}`);
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    try {
+      const n = new Notification(`🍊 New Event: ${s.n}`, {
+        body: `${s.d || ''} • ${s.v || ''}${s.org ? ' • by ' + s.org : ''}`,
+        icon: '/logo.png',
+        tag: 'nk-sub-' + s.id
+      });
+      n.onclick = () => { window.focus(); if (typeof openAdminPanel === 'function') openAdminPanel(); n.close(); };
+    } catch {}
+  };
+
   async function loadQueue() {
     if (!getToken()) return;
-    try { NK.queue = await api('/admin/submissions'); updateQueueBadge(); if (typeof renderQueueList === 'function') renderQueueList(); } catch {}
+    try {
+      const list = await api('/admin/submissions');
+      if (queueInit) {
+        list.filter((s) => !knownSubIds.has(s.id)).forEach(notifyNewSub);
+      }
+      knownSubIds.clear();
+      list.forEach((s) => knownSubIds.add(s.id));
+      queueInit = true;
+      NK.queue = list;
+      updateQueueBadge();
+      updateTitleBadge();
+      if (typeof renderQueueList === 'function') renderQueueList();
+    } catch {}
   }
   getPendingSubmissions = () => NK.queue;
   savePendingSubmissions = (list) => {
@@ -122,8 +181,8 @@
   // 4. Visitors' submissions go to the database.
   window.nkSubmit = async (obj) => {
     const { id, submittedAt, ...body } = obj;
-    try { await api('/submit', { method: 'POST', body: JSON.stringify(body) }); }
-    catch (e) { toast('Could not submit: ' + e.message + ' Please use "Send to WhatsApp Review".'); }
+    try { return await api('/submit', { method: 'POST', body: JSON.stringify(body) }); }
+    catch (e) { toast('Could not submit: ' + e.message + ' Please use "Send to WhatsApp Review".'); return null; }
   };
 
   // 5. Real admin login & logout (checked on the server).
@@ -132,7 +191,7 @@
   const _logout = adminLogout;
   adminLogout = function () {
     sessionStorage.removeItem(tokenKey); localStorage.removeItem(tokenKey);
-    NK.queue = []; NK.stats = {}; NK.owners = {};
+    NK.queue = []; NK.stats = {}; NK.owners = {}; queueInit = false; knownSubIds.clear(); updateTitleBadge();
     _logout();
   };
   const form = document.getElementById('adminLoginForm');
@@ -142,7 +201,7 @@
     try {
       const j = await api('/admin/login', { method: 'POST', body: JSON.stringify({ email: document.getElementById('adminUserInput').value, password: document.getElementById('adminPassInput').value }) });
       (document.getElementById('adminRememberCheckbox').checked ? localStorage : sessionStorage).setItem(tokenKey, j.token);
-      updateNavAdminStatus(); closeAdminLoginDialog(); await Promise.all([loadQueue(), loadAdminStats()]); openAdminPanel(); toast('Welcome, Editorial Desk!');
+      updateNavAdminStatus(); updateNotifBtn(); closeAdminLoginDialog(); await Promise.all([loadQueue(), loadAdminStats()]); openAdminPanel(); toast('Welcome, Editorial Desk!');
     } catch (x) { if (err) { err.textContent = 'Invalid credentials.'; err.style.display = 'block'; } }
   };
 

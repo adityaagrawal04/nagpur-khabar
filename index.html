@@ -3202,7 +3202,8 @@ dialog h2 {
       </div>
       <p style="color:var(--muted);font-size:14px;margin:0;">Review submissions, manage live events, and broadcast updates to WhatsApp.</p>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button class="btn" id="adminNotifBtn" style="font-size:13px;padding:5px 12px;border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);">🔔 Alerts</button>
       <button class="btn" id="adminLogoutBtn" style="font-size:13px;padding:5px 12px;border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);">🚪 Logout</button>
       <button class="dialog-close" id="adminCloseBtn" aria-label="Close">✕</button>
     </div>
@@ -6139,10 +6140,10 @@ formEl.onsubmit = e => {
     eventObj.id = 'sub_' + Date.now();
     eventObj.submittedAt = new Date().toISOString();
 
-    nkSubmit(eventObj);
+    const submitPromise = Promise.resolve(nkSubmit(eventObj));
     updateQueueBadge();
 
-    // Trigger automated Email Dispatch to admin (966524b@gmail.com)
+    // Trigger automated Email Dispatch to admin (966524b@gmail.com) unless server already emailed
     const emailPayload = {
       _subject: `🔥 New Nagpur Khabar Event Submission: ${eventObj.n}`,
       "Event Name": eventObj.n,
@@ -6164,13 +6165,16 @@ formEl.onsubmit = e => {
       _captcha: "false"
     };
 
-    fetch("https://formsubmit.co/ajax/966524b@gmail.com", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify(emailPayload)
+    submitPromise.then((res) => {
+      if (res && res.emailed) return;
+      return fetch("https://formsubmit.co/ajax/966524b@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(emailPayload)
+      });
     }).catch(err => console.warn("Email notification error:", err));
 
     const waText = [
