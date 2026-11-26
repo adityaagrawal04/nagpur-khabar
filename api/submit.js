@@ -1,6 +1,42 @@
 import crypto from 'node:crypto';
 import { sb, json } from './_lib/db.js';
 const str = (v, n) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
+
+async function sendEmailAlert(data) {
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.NOTIFY_EMAIL || process.env.ADMIN_EMAIL;
+  if (!key || !to) return false;
+  const lines = [
+    `New event submission on Nagpur Khabar`,
+    ``,
+    `Event: ${data.n}`,
+    `Date: ${data.d} (${data.t || 'Time TBA'})`,
+    `Venue: ${data.v}`,
+    `Price: ${data.p || 'Free Entry'}`,
+    `Organiser: ${data.org || 'Not specified'} (${data.phone || 'No phone'})`,
+    data.u ? `Link: ${data.u}` : '',
+    data.det ? `Details: ${data.det}` : '',
+    ``,
+    `Review & approve: https://nagpurkhabar.in/#admin`
+  ].filter(Boolean).join('\n');
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM || 'Nagpur Khabar <onboarding@resend.dev>',
+        to: [to],
+        subject: `New Event Submission: ${data.n}`,
+        text: lines
+      })
+    });
+    return r.ok;
+  } catch (e) {
+    console.error('email alert failed', e?.message);
+    return false;
+  }
+}
+
 export async function POST(request) {
   let b; try { b = await request.json(); } catch { return json({ error: 'bad json' }, 400); }
   if (b.website) return json({ ok: true }); // honeypot
@@ -14,5 +50,7 @@ export async function POST(request) {
   const { count } = await sb().from('submissions').select('id', { count: 'exact', head: true }).eq('ip_hash', ip_hash).gte('created_at', since);
   if ((count || 0) >= 5) return json({ error: 'Too many submissions. Try again in a few minutes.' }, 429);
   const { error } = await sb().from('submissions').insert({ source: 'web', ip_hash, data });
-  return error ? json({ error: 'db' }, 500) : json({ ok: true });
+  if (error) return json({ error: 'db' }, 500);
+  const emailed = await sendEmailAlert(data);
+  return json({ ok: true, emailed });
 }
