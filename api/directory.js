@@ -13,7 +13,7 @@ export async function GET() {
     if (row.kind === 'food') food.push(row.data);
     else if (row.kind === 'places') places.push(row.data);
   }
-  return json({ food, places }, 200, { 'cache-control': 'public, s-maxage=30, stale-while-revalidate=120' });
+  return json({ food, places }, 200, { 'cache-control': 'public, s-maxage=300, stale-while-revalidate=86400' });
 }
 
 export async function PUT(request) {
