@@ -884,6 +884,8 @@ h1 {
   z-index: 3;
 }
 .mq {
+  min-height: 48px;
+  contain: layout paint;
   overflow: hidden;
   white-space: nowrap;
   font-weight: 800;
@@ -1119,7 +1121,7 @@ h2 em {
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    animation: borderRotate 6s linear infinite;
+    /* animation on hover only to avoid non-composited continuous repaints */
     pointer-events: none;
     opacity: 0.5;
   }
@@ -3023,9 +3025,9 @@ dialog h2 {
   </div>
 
   <!-- Infinite Running Marquee -->
-  <div class="mqw">
-    <div class="mq m1"><div class="t"></div></div>
-    <div class="mq m2"><div class="t"></div></div>
+  <div class="mqw" aria-hidden="true">
+    <div class="mq m1"><div class="t">🍊 NAGPUR KHABAR ✦ ZERO MILE SCENE ✦ ☕ SPECIALTY ROASTS ✦ 🍛 SAOJI HEAT ✦ 🎭 THEATRE &amp; COMEDY ✦ 🐅 TIGER COUNTRY TRAILS ✦ 🔥 UPCOMING GIGS ✦ 🏛 DEEKSHABHOOMI ✦ 🍊 NAGPUR KHABAR ✦ ZERO MILE SCENE ✦ ☕ SPECIALTY ROASTS ✦ 🍛 SAOJI HEAT ✦ 🎭 THEATRE &amp; COMEDY ✦ 🐅 TIGER COUNTRY TRAILS ✦ 🔥 UPCOMING GIGS ✦ 🏛 DEEKSHABHOOMI</div></div>
+    <div class="mq m2"><div class="t">🍊 NAGPUR KHABAR ✦ ZERO MILE SCENE ✦ ☕ SPECIALTY ROASTS ✦ 🍛 SAOJI HEAT ✦ 🎭 THEATRE &amp; COMEDY ✦ 🐅 TIGER COUNTRY TRAILS ✦ 🔥 UPCOMING GIGS ✦ 🏛 DEEKSHABHOOMI ✦ 🍊 NAGPUR KHABAR ✦ ZERO MILE SCENE ✦ ☕ SPECIALTY ROASTS ✦ 🍛 SAOJI HEAT ✦ 🎭 THEATRE &amp; COMEDY ✦ 🐅 TIGER COUNTRY TRAILS ✦ 🔥 UPCOMING GIGS ✦ 🏛 DEEKSHABHOOMI</div></div>
   </div>
 </section>
 
@@ -5083,6 +5085,7 @@ renderStats();
 
 // Render Marquee
 function renderMarquee() {
+  if (document.querySelector('.mq .t') && document.querySelector('.mq .t').textContent.trim().length > 10) return;
   const phrases = [
     '🍊 NAGPUR KHABAR', '✦ ZERO MILE SCENE', '☕ SPECIALTY ROASTS', '🍛 SAOJI HEAT',
     '🎭 THEATRE & COMEDY', '🐅 WILDLIFE SAFARIS', '🎸 INDIE GIGS', 'nagpurkhabar.in',
