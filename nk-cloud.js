@@ -90,9 +90,14 @@
       if (Array.isArray(list)) {
         NK.loaded = true;
         if (list.length) {
-          EV.length = 0; EV.push(...list); EV.sort((a, b) => a.d.localeCompare(b.d));
-          recalculateMonths(); renderEvents(); renderStats(); updateQueueBadge(); updateSchemaJsonLd();
-          if (getToken() && typeof renderAdminList === 'function') renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
+          const isSame = EV.length === list.length && EV.every((e, idx) => e.n === list[idx].n && e.d === list[idx].d && e.v === list[idx].v && e.u === list[idx].u && e.p === list[idx].p);
+          if (!isSame) {
+            EV.length = 0; EV.push(...list); EV.sort((a, b) => a.d.localeCompare(b.d));
+            recalculateMonths(); renderEvents(); renderStats(); updateQueueBadge(); updateSchemaJsonLd();
+            if (getToken() && typeof renderAdminList === 'function') renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
+          } else {
+            updateQueueBadge(); updateSchemaJsonLd();
+          }
         }
       }
     } catch (e) { console.warn('Cloud events unavailable, using built-in list', e); }
@@ -105,12 +110,18 @@
         NK.dirLoaded = true;
         let changed = false;
         if (Array.isArray(d.food) && d.food.length) {
-          FD.length = 0; FD.push(...d.food); changed = true;
-          if (typeof renderDirectory === 'function') renderDirectory('fl', FD, typeof foodFilter !== 'undefined' ? foodFilter : '');
+          const isSameFood = FD.length === d.food.length && FD.every((f, idx) => f.n === d.food[idx].n && f.a === d.food[idx].a);
+          if (!isSameFood) {
+            FD.length = 0; FD.push(...d.food); changed = true;
+            if (typeof renderDirectory === 'function') renderDirectory('fl', FD, typeof foodFilter !== 'undefined' ? foodFilter : '');
+          }
         }
         if (Array.isArray(d.places) && d.places.length) {
-          PL.length = 0; PL.push(...d.places); changed = true;
-          if (typeof renderDirectory === 'function') renderDirectory('pl', PL, typeof placeFilter !== 'undefined' ? placeFilter : '');
+          const isSamePlaces = PL.length === d.places.length && PL.every((p, idx) => p.n === d.places[idx].n && p.a === d.places[idx].a);
+          if (!isSamePlaces) {
+            PL.length = 0; PL.push(...d.places); changed = true;
+            if (typeof renderDirectory === 'function') renderDirectory('pl', PL, typeof placeFilter !== 'undefined' ? placeFilter : '');
+          }
         }
         if (changed) {
           renderStats(); updateQueueBadge();
