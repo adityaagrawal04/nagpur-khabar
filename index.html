@@ -465,10 +465,12 @@ h1, h2, h3, h4, .brand, .btn, .chip, .tag, .dt, .badge-txt, .stat-num {
   opacity: 0.5;
   pointer-events: none;
   animation: blobMotion 16s ease-in-out infinite alternate;
+  contain: strict;
+  will-change: transform;
 }
 .b1 { width: 440px; height: 440px; background: var(--o); left: -140px; top: -70px; }
 .b2 { width: 400px; height: 400px; background: var(--v); right: -120px; top: 110px; animation-delay: -5s; }
-.b3 { width: 320px; height: 320px; background: var(--p); left: 35%; top: 40%; animation-delay: -9s; opacity: 0.35; }
+.b3 { width: 320px; height: 320px; background: var(--p); left: 35%; top: 160px; animation-delay: -9s; opacity: 0.35; }
 
 @keyframes blobMotion {
   0% { transform: translate(0, 0) scale(1); }
@@ -2936,9 +2938,9 @@ dialog h2 {
 <!-- Hero Section with Animated Typography and Floating Elements -->
 <main>
 <section class="hero">
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div>
 
   <!-- Animated Floating City Emojis -->
   <span class="fl f1" title="Nagpur Santra">🍊</span>
