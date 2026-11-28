@@ -5147,14 +5147,30 @@ dialog h2 {
       <select name="cat" id="formCatSelect" required></select>
     </label>
     <label>
-      Date * <span style="font-size:11px;color:var(--muted);font-weight:400;">(DD-MM-YYYY)</span>
-      <input type="date" name="date" required>
-    </label>
-    <label>
       Time
       <input name="time" placeholder="e.g. 7:00 pm">
     </label>
     <label>
+      Primary Date * <span style="font-size:11px;color:var(--muted);font-weight:400;">(DD-MM-YYYY)</span>
+      <input type="date" name="date" id="formDateInput" required>
+    </label>
+    <label>
+      End Date <span style="font-size:11px;color:var(--muted);font-weight:400;">(If Multi-Day Range)</span>
+      <input type="date" name="endDate" id="formEndDateInput">
+    </label>
+    <div class="full" style="margin-top:-6px;margin-bottom:8px;">
+      <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">
+        📅 Specific Multiple Dates (Optional for Multi-Day Events):
+        <span style="font-size:11.5px;color:var(--muted);display:block;font-weight:400;margin-top:1px;">
+          Mention comma-separated dates (e.g. <code>28-11-2026, 29-11-2026, 30-11-2026</code>) or select an End Date above.
+        </span>
+      </label>
+      <input name="extraDates" id="formExtraDatesInput" placeholder="e.g. 28-11-2026, 29-11-2026, 30-11-2026" style="font-size:13px;">
+      <span style="font-size:11px;color:var(--y);display:block;margin-top:3px;font-weight:500;">
+        💡 Multi-day events will automatically appear on all specified dates across the calendar — no need to submit multiple times!
+      </span>
+    </div>
+    <label class="full">
       Price
       <input name="price" placeholder="Free or ₹299 onwards">
     </label>
@@ -7561,6 +7577,8 @@ function openEventForm(indexToEdit = null, ev) {
     formEl.name.value = e.n || '';
     formEl.cat.value = e.c || 'm';
     formEl.date.value = e.d || todayIso;
+    if (formEl.endDate) formEl.endDate.value = '';
+    if (formEl.extraDates) formEl.extraDates.value = '';
     formEl.time.value = e.t || '';
     formEl.price.value = e.p || '';
     formEl.venue.value = e.v || '';
@@ -7614,6 +7632,8 @@ function openEventFormWithData(item, isFromQueue = false) {
   formEl.name.value = item.n || '';
   formEl.cat.value = item.c || 'm';
   formEl.date.value = item.d || todayIso;
+  if (formEl.endDate) formEl.endDate.value = '';
+  if (formEl.extraDates) formEl.extraDates.value = '';
   formEl.time.value = item.t || '';
   formEl.price.value = item.p || '';
   formEl.venue.value = item.v || '';
@@ -7645,6 +7665,57 @@ function openEventFormWithData(item, isFromQueue = false) {
   window.scrollTo({ top: savedScrollY, behavior: 'instant' });
 }
 
+function parseMultiDates(primaryDate, endDate, extraDatesStr) {
+  const dates = new Set();
+  if (primaryDate && /^\d{4}-\d{2}-\d{2}$/.test(primaryDate)) {
+    dates.add(primaryDate);
+  }
+
+  // Handle End Date range: from primaryDate to endDate
+  if (primaryDate && endDate && /^\d{4}-\d{2}-\d{2}$/.test(endDate) && endDate >= primaryDate) {
+    const pParts = primaryDate.split('-').map(Number);
+    const eParts = endDate.split('-').map(Number);
+    const cur = new Date(pParts[0], pParts[1] - 1, pParts[2]);
+    const end = new Date(eParts[0], eParts[1] - 1, eParts[2]);
+    let count = 0;
+    while (cur <= end && count < 60) {
+      const y = cur.getFullYear();
+      const m = String(cur.getMonth() + 1).padStart(2, '0');
+      const day = String(cur.getDate()).padStart(2, '0');
+      dates.add(`${y}-${m}-${day}`);
+      cur.setDate(cur.getDate() + 1);
+      count++;
+    }
+  }
+
+  // Handle extraDatesStr: comma, semicolon, space or newline separated
+  if (extraDatesStr && typeof extraDatesStr === 'string') {
+    const tokens = extraDatesStr.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+    tokens.forEach(tok => {
+      // Check DD-MM-YYYY
+      const dmy = tok.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
+      if (dmy) {
+        const dd = dmy[1].padStart(2, '0');
+        const mm = dmy[2].padStart(2, '0');
+        const yyyy = dmy[3];
+        dates.add(`${yyyy}-${mm}-${dd}`);
+        return;
+      }
+      // Check YYYY-MM-DD
+      const ymd = tok.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
+      if (ymd) {
+        const yyyy = ymd[1];
+        const mm = ymd[2].padStart(2, '0');
+        const dd = ymd[3].padStart(2, '0');
+        dates.add(`${yyyy}-${mm}-${dd}`);
+      }
+    });
+  }
+
+  return Array.from(dates).sort();
+}
+window.parseMultiDates = parseMultiDates;
+
 formEl.onsubmit = e => {
   e.preventDefault();
   const formData = new FormData(formEl);
@@ -7660,8 +7731,11 @@ formEl.onsubmit = e => {
     finalPoster = $('formPosterVal').value;
   }
 
-  const eventObj = {
-    d: data.date,
+  const allDates = parseMultiDates(data.date, data.endDate, data.extraDates);
+  const targetDates = allDates.length ? allDates : [data.date];
+
+  const baseEventObj = {
+    d: targetDates[0],
     n: data.name.trim(),
     c: data.cat,
     v: data.venue.trim(),
@@ -7676,17 +7750,17 @@ formEl.onsubmit = e => {
   };
 
   if (data.link && data.link.trim()) {
-    eventObj.u = data.link.trim();
-    if (/district\.in/i.test(data.link)) eventObj.pv = 'District';
-    else if (/bookmyshow\.in|bookmyshow\.com/i.test(data.link)) eventObj.pv = 'BookMyShow';
-    else if (/insider\.in|paytm/i.test(data.link)) eventObj.pv = 'Paytm Insider';
-    else eventObj.pv = 'Official Link';
+    baseEventObj.u = data.link.trim();
+    if (/district\.in/i.test(data.link)) baseEventObj.pv = 'District';
+    else if (/bookmyshow\.in|bookmyshow\.com/i.test(data.link)) baseEventObj.pv = 'BookMyShow';
+    else if (/insider\.in|paytm/i.test(data.link)) baseEventObj.pv = 'Paytm Insider';
+    else baseEventObj.pv = 'Official Link';
   }
 
   // CHECK PERMISSION: ADMIN VS PUBLIC SUBMISSION
   if (isAdminLoggedIn()) {
     if (currentEditingIndex !== null && EV[currentEditingIndex]?.k) {
-      eventObj.k = EV[currentEditingIndex].k;
+      baseEventObj.k = EV[currentEditingIndex].k;
     }
 
     // If editing from queue, route through cloud approval so WhatsApp & event_owners stay in sync
@@ -7696,7 +7770,7 @@ formEl.onsubmit = e => {
       if (typeof window.nkApproveEditedSubmission === 'function') {
         currentEditingIndex = null;
         closeEventFormDialog();
-        window.nkApproveEditedSubmission(qId, eventObj);
+        window.nkApproveEditedSubmission(qId, baseEventObj);
         return;
       }
       const queue = getPendingSubmissions();
@@ -7708,11 +7782,28 @@ formEl.onsubmit = e => {
     }
 
     if (currentEditingIndex !== null) {
-      EV[currentEditingIndex] = eventObj;
-      triggerToast('Event updated successfully!');
+      EV[currentEditingIndex] = { ...baseEventObj, d: targetDates[0] };
+      if (targetDates.length > 1) {
+        for (let i = 1; i < targetDates.length; i++) {
+          const dNext = targetDates[i];
+          if (!EV.some(e => e.n.toLowerCase() === baseEventObj.n.toLowerCase() && e.d === dNext)) {
+            EV.push({ ...baseEventObj, d: dNext });
+          }
+        }
+        triggerToast(`Updated event and scheduled across ${targetDates.length} dates!`);
+      } else {
+        triggerToast('Event updated successfully!');
+      }
     } else {
-      EV.unshift(eventObj);
-      triggerToast('Event published live to calendar!');
+      // New Event Direct Publish: publish across all specified dates
+      targetDates.forEach(d => {
+        EV.unshift({ ...baseEventObj, d });
+      });
+      if (targetDates.length > 1) {
+        triggerToast(`Published multi-day event on all ${targetDates.length} dates!`);
+      } else {
+        triggerToast('Event published live to calendar!');
+      }
       burstConfetti();
     }
     saveEventsToStorage();
@@ -7725,57 +7816,62 @@ formEl.onsubmit = e => {
     closeEventFormDialog();
   } else {
     // PUBLIC ORGANISER SUBMISSION (GOES TO PENDING QUEUE)
-    eventObj.id = 'sub_' + Date.now();
-    eventObj.submittedAt = new Date().toISOString();
-
-    const submitPromise = Promise.resolve(nkSubmit(eventObj));
+    targetDates.forEach((d, idx) => {
+      const subItem = {
+        ...baseEventObj,
+        d,
+        id: 'sub_' + Date.now() + '_' + idx,
+        submittedAt: new Date().toISOString()
+      };
+      Promise.resolve(nkSubmit(subItem));
+    });
     updateQueueBadge();
 
-    // Trigger automated Email Dispatch to admin (966524b@gmail.com) unless server already emailed
+    const formattedDatesList = targetDates.map(formatDateDMY).join(', ');
+
+    // Trigger automated Email Dispatch to admin (966524b@gmail.com)
     const emailPayload = {
-      _subject: `🔥 New Nagpur Khabar Event Submission: ${eventObj.n}`,
-      "Event Name": eventObj.n,
-      "Date": eventObj.d,
-      "Time": eventObj.t || "Time TBA",
-      "Venue": eventObj.v,
-      "Price": eventObj.p || "Free Entry",
-      "Category": EC[eventObj.c] || eventObj.c,
-      "Organiser": eventObj.org || "Not specified",
-      "WhatsApp / Phone": eventObj.phone || "Not provided",
-      "Ticket Link": eventObj.u || "None",
-      "Promo Code": eventObj.promo || "None",
-      "Discount": eventObj.discount || "None",
-      "Description": eventObj.det || "None",
-      "Poster": eventObj.poster && !eventObj.poster.startsWith('data:') ? eventObj.poster : (eventObj.poster ? "Attached image uploaded" : "None"),
+      _subject: `🔥 New Nagpur Khabar Event Submission: ${baseEventObj.n} (${targetDates.length > 1 ? targetDates.length + ' Dates' : targetDates[0]})`,
+      "Event Name": baseEventObj.n,
+      "Dates": formattedDatesList,
+      "Primary Date": targetDates[0],
+      "Time": baseEventObj.t || "Time TBA",
+      "Venue": baseEventObj.v,
+      "Price": baseEventObj.p || "Free Entry",
+      "Category": EC[baseEventObj.c] || baseEventObj.c,
+      "Organiser": baseEventObj.org || "Not specified",
+      "WhatsApp / Phone": baseEventObj.phone || "Not provided",
+      "Ticket Link": baseEventObj.u || "None",
+      "Promo Code": baseEventObj.promo || "None",
+      "Discount": baseEventObj.discount || "None",
+      "Description": baseEventObj.det || "None",
+      "Poster": baseEventObj.poster && !baseEventObj.poster.startsWith('data:') ? baseEventObj.poster : (baseEventObj.poster ? "Attached image uploaded" : "None"),
       "Submitted At": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
       "Admin Approval Link": "https://nagpurkhabar.in/#admin",
       _template: "table",
       _captcha: "false"
     };
 
-    submitPromise.then((res) => {
-      if (res && res.emailed) return;
-      return fetch("https://formsubmit.co/ajax/966524b@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(emailPayload)
-      });
+    fetch("https://formsubmit.co/ajax/966524b@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(emailPayload)
     }).catch(err => console.warn("Email notification error:", err));
 
     const waText = [
       '🔥 *NEW EVENT SUBMISSION ON NAGPUR KHABAR*',
-      `📌 *Event:* ${eventObj.n}`,
-      `📅 *Date:* ${eventObj.d} (${eventObj.t || 'Time TBA'})`,
-      `📍 *Venue:* ${eventObj.v}`,
-      `🎟 *Price:* ${eventObj.p || 'Free'}`,
-      `🏷 *Category:* ${EC[eventObj.c] || eventObj.c}`,
-      `👤 *Organiser:* ${eventObj.org || 'Not stated'} (${eventObj.phone || 'No phone'})`,
-      eventObj.u ? `🔗 *Tickets:* ${eventObj.u}` : '',
-      eventObj.promo ? `🏷 *Promo:* ${eventObj.promo} (${eventObj.discount || ''})` : '',
-      eventObj.det ? `📝 *Details:* ${eventObj.det}` : '',
+      `📌 *Event:* ${baseEventObj.n}`,
+      `📅 *Dates:* ${formattedDatesList} (${baseEventObj.t || 'Time TBA'})`,
+      `📍 *Venue:* ${baseEventObj.v}`,
+      `🎟 *Price:* ${baseEventObj.p || 'Free'}`,
+      `🏷 *Category:* ${EC[baseEventObj.c] || baseEventObj.c}`,
+      `👤 *Organiser:* ${baseEventObj.org || 'Not stated'} (${baseEventObj.phone || 'No phone'})`,
+      baseEventObj.u ? `🔗 *Tickets:* ${baseEventObj.u}` : '',
+      baseEventObj.promo ? `🏷 *Promo:* ${baseEventObj.promo} (${baseEventObj.discount || ''})` : '',
+      baseEventObj.det ? `📝 *Details:* ${baseEventObj.det}` : '',
       '',
       '👉 Review & Publish: https://nagpurkhabar.in/#admin'
     ].filter(Boolean).join('\n');
@@ -7785,7 +7881,7 @@ formEl.onsubmit = e => {
         <div style="font-size:28px;margin-bottom:6px;">🎉</div>
         <strong style="color:var(--l);font-size:16px;display:block;">Submitted to Editorial Queue!</strong>
         <p style="font-size:13.5px;color:rgba(255,255,255,0.85);margin:6px 0 14px;line-height:1.5;">
-          Thanks for submitting "<strong>${esc(eventObj.n)}</strong>". An email notification has been dispatched to the editorial desk.
+          Thanks for submitting "<strong>${esc(baseEventObj.n)}</strong>" across <strong>${targetDates.length} date(s)</strong> (${formattedDatesList}). An email notification has been dispatched to the editorial desk.
         </p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
           <a href="https://wa.me/919420519047?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener" class="btn f" style="background:#25D366;border-color:#25D366;color:#0b3416;font-size:13.5px;padding:8px 16px;">
@@ -7795,7 +7891,7 @@ formEl.onsubmit = e => {
         </div>
       </div>
     `;
-    triggerToast('Event submitted & email notification sent!');
+    triggerToast(targetDates.length > 1 ? `Event submitted across ${targetDates.length} dates!` : 'Event submitted & email notification sent!');
   }
 };
 
@@ -7808,12 +7904,16 @@ $('formWhatsAppSubmitBtn').onclick = () => {
     return;
   }
 
+  const allDates = parseMultiDates(data.date, data.endDate, data.extraDates);
+  const targetDates = allDates.length ? allDates : [data.date];
+  const datesFormatted = targetDates.map(formatDateDMY).join(', ');
+
   const message = [
     '🔥 *New Event Submission for Nagpur Khabar*',
     '🌐 *nagpurkhabar.in*',
     '',
     `📌 *Event:* ${data.name}`,
-    `📅 *Date:* ${data.date} (${data.time || 'TBA'})`,
+    `📅 *Dates:* ${datesFormatted} (${data.time || 'TBA'})`,
     `📍 *Venue:* ${data.venue}`,
     `🎟 *Price:* ${data.price || 'Free'}`,
     `🏷 *Category:* ${EC[data.cat] || data.cat}`,
