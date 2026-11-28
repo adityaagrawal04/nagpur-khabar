@@ -5309,6 +5309,13 @@ dialog h2 {
 
 <script>
 var savedScrollY = 0;
+function formatDateDMY(d) {
+  if (!d) return '';
+  const m = String(d).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  return d;
+}
+window.formatDateDMY = formatDateDMY;
 /* =========================================================================
    Nagpur Khabar • Core Application Logic & Public Admin
    City discovery guide for Nagpur
@@ -5876,9 +5883,11 @@ const parseDate = d => {
     mon: x.toLocaleDateString('en-IN', { weekday: 'short', month: 'short' })
   };
 };
-const fullDateStr = d => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', {
-  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-});
+const fullDateStr = d => {
+  const x = new Date(d + 'T00:00:00');
+  const weekday = x.toLocaleDateString('en-IN', { weekday: 'long' });
+  return `${formatDateDMY(d)} (${weekday})`;
+};
 const formatMonthTitle = m => new Date(m + '-01T00:00:00').toLocaleDateString('en-IN', {
   month: 'long', year: 'numeric'
 });
@@ -6579,7 +6588,7 @@ function renderQueueList() {
           <div>
             <span class="badge-pill" style="border-color:var(--y);color:var(--y);font-size:11px;margin-bottom:6px;display:inline-block;">${EC[sub.c] || 'Event'}</span>${srcBadge}
             <div class="queue-title">${esc(sub.n)}</div>
-            <div class="queue-meta">📅 ${esc(sub.d)} (${esc(sub.t || 'Time TBA')}) • 📍 ${esc(sub.v)} • 🎟 ${esc(sub.p || 'Free Entry')}</div>
+            <div class="queue-meta">📅 ${esc(formatDateDMY(sub.d))} (${esc(sub.t || 'Time TBA')}) • 📍 ${esc(sub.v)} • 🎟 ${esc(sub.p || 'Free Entry')}</div>
           </div>
         </div>
         <span style="font-size:12px;color:rgba(255,255,255,0.4);">Submitted: ${sub.submittedAt ? new Date(sub.submittedAt).toLocaleDateString('en-IN', { month:'short', day:'numeric' }) : 'Recent'}</span>
@@ -6753,7 +6762,7 @@ function renderAdminList(filterQuery = '') {
           <img class="ar-thumb" src="${esc(posterSrc)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';">
           <div class="ar-info">
             <div class="ar-title">${esc(e.n)} <span style="font-size:11px;color:var(--v);font-weight:700;">${EC[e.c] || e.c}</span>${statusChip}</div>
-            <div class="ar-sub">📅 ${e.d} ${e.t ? '• 🕖 ' + esc(e.t) : ''} • 📍 ${esc(e.v)} • 🎟 ${esc(e.p || 'Free')}</div>
+            <div class="ar-sub">📅 ${formatDateDMY(e.d)} ${e.t ? '• 🕖 ' + esc(e.t) : ''} • 📍 ${esc(e.v)} • 🎟 ${esc(e.p || 'Free')}</div>
           </div>
         </div>
         <div class="ar-actions">
@@ -7202,7 +7211,7 @@ function generateWhatsAppBlast() {
   ];
   upcoming.forEach(e => {
     lines.push(`⚡ *${e.n}*`);
-    lines.push(`📅 ${e.d} (${e.t || 'TBA'}) • 📍 ${e.v}`);
+    lines.push(`📅 ${formatDateDMY(e.d)} (${e.t || 'TBA'}) • 📍 ${e.v}`);
     lines.push(`🎟 ${e.p || 'Free Entry'}${e.u ? ' • Ticket: ' + e.u : ''}`);
     lines.push('');
   });
@@ -7905,7 +7914,7 @@ function openEventDetails(e, triggerEl, ev = null) {
   const weekday = new Date(e.d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase();
 
   // Badges & Categories
-  $('detDateBadge').textContent = `📅 ${p.day} ${p.mon.toUpperCase()} • ${weekday}`;
+  $('detDateBadge').textContent = `📅 ${formatDateDMY(e.d)} • ${weekday}`;
   $('detTimeBadge').textContent = `🕖 ${e.t || 'TIME TBA'}`;
   
   const isFree = (e.p || '').toLowerCase().includes('free') || !e.p;
@@ -7990,7 +7999,7 @@ function openEventDetails(e, triggerEl, ev = null) {
   $('detDescription').textContent = fullDesc;
 
   // Hotline Pre-filled Messages
-  const deskQuery = `Hi Nagpur Khabar City Desk! I have an inquiry/update regarding "${e.n}" (${e.d} at ${e.v}):`;
+  const deskQuery = `Hi Nagpur Khabar City Desk! I have an inquiry/update regarding "${e.n}" (${formatDateDMY(e.d)} at ${e.v}):`;
   $('detWaMsgBtn').href = `https://wa.me/919420519047?text=${encodeURIComponent(deskQuery)}`;
   $('detEmailBtn').href = `mailto:desk@nagpurkhabar.in?subject=${encodeURIComponent('Nagpur Khabar Dispatch: ' + e.n)}&body=${encodeURIComponent(deskQuery)}`;
 

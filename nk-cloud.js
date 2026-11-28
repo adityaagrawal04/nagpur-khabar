@@ -1,3 +1,9 @@
+function formatDateDMY(d) {
+  if (!d) return '';
+  const m = String(d).trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  return d;
+}
 /* Nagpur Khabar cloud layer: shared events, directory (Food & Places), review queue, analytics & real admin login.
    Loaded after the main page script; overrides its localStorage-only functions. */
 (() => {
@@ -315,7 +321,7 @@
       return `<div class="ar" style="align-items:center;">
         <div class="ar-info">
           <div class="ar-title">${esc(r.ev.n)} ${waNote}</div>
-          <div class="ar-sub">📅 ${esc(r.ev.d)} • 📍 ${esc(r.ev.v)}</div>
+          <div class="ar-sub">📅 ${esc(formatDateDMY(r.ev.d))} • 📍 ${esc(r.ev.v)}</div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;">
           <span title="Event Page Views">👁 ${r.views}</span>
