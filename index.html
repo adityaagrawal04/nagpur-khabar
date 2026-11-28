@@ -3009,11 +3009,51 @@ dialog h2 {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   font-size: 15px;
-  transition: all 0.2s;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  cursor: grab;
+  position: relative;
+  user-select: none;
 }
 .ar:hover {
   background: rgba(255, 255, 255, 0.09);
   border-color: var(--c);
+}
+.ar:active {
+  cursor: grabbing;
+}
+.ar.dragging {
+  opacity: 0.35;
+  background: rgba(124, 58, 237, 0.15) !important;
+  border: 2px dashed var(--c) !important;
+  transform: scale(0.985);
+}
+.ar.drag-over-top {
+  border-top: 3px solid var(--v) !important;
+  box-shadow: 0 -4px 14px rgba(124, 58, 237, 0.5);
+}
+.ar.drag-over-bottom {
+  border-bottom: 3px solid var(--v) !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.5);
+}
+.ar-drag-handle {
+  cursor: grab;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+.ar:hover .ar-drag-handle {
+  color: var(--c);
+  background: rgba(255, 255, 255, 0.08);
+}
+.ar-drag-handle:active {
+  cursor: grabbing;
 }
 .ar-info {
   display: flex;
@@ -4869,6 +4909,7 @@ dialog h2 {
 
     <div style="margin: 12px 0;">
       <input type="text" id="adminFilterInput" class="admin-filter-input" placeholder="Filter published listings by name or venue...">
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;">💡 Tip: Drag & drop ⠿ rows to reorder display priority, or use ▲/▼.</div>
     </div>
 
     <p id="adminStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
@@ -4905,6 +4946,7 @@ dialog h2 {
 
     <div style="margin: 12px 0;">
       <input type="text" id="adminFoodFilterInput" class="admin-filter-input" placeholder="Filter food spots by name, area, or tag...">
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;">💡 Tip: Drag & drop ⠿ rows to reorder display priority, or use ▲/▼.</div>
     </div>
 
     <p id="adminFoodStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
@@ -4922,6 +4964,7 @@ dialog h2 {
 
     <div style="margin: 12px 0;">
       <input type="text" id="adminPlacesFilterInput" class="admin-filter-input" placeholder="Filter places by name, area, or tag...">
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;">💡 Tip: Drag & drop ⠿ rows to reorder display priority, or use ▲/▼.</div>
     </div>
 
     <p id="adminPlacesStatusMsg" role="status" style="font-weight:700;color:var(--l);margin:6px 0;"></p>
@@ -6720,18 +6763,14 @@ function deleteEvent(origIndex) {
 }
 
 function sortEventsForAdmin(list) {
-  return list.slice().sort((a, b) => {
-    const aPast = a.d < todayIso ? 1 : 0;
-    const bPast = b.d < todayIso ? 1 : 0;
-    if (aPast !== bPast) return aPast - bPast; // Upcoming events (0) on top, Past events (1) on bottom
-    if (!aPast) {
-      // Both upcoming: soonest date first (ascending)
-      return (a.d || '').localeCompare(b.d || '') || (a.t || '').localeCompare(b.t || '');
-    } else {
-      // Both past: most recently passed first, older past events at bottom
-      return (b.d || '').localeCompare(a.d || '') || (b.t || '').localeCompare(a.t || '');
-    }
+  // Partition upcoming on top and past on bottom, preserving manual priority order
+  const upcoming = [];
+  const past = [];
+  list.forEach(e => {
+    if (e.d >= todayIso) upcoming.push(e);
+    else past.push(e);
   });
+  return upcoming.concat(past);
 }
 window.sortEventsForAdmin = sortEventsForAdmin;
 
@@ -6759,9 +6798,20 @@ function renderAdminList(filterQuery = '') {
         ? '<span class="badge-pill" style="border-color:rgba(255,255,255,0.25);color:rgba(255,255,255,0.5);padding:1px 6px;font-size:10px;margin-left:6px;display:inline-block;">Past Event</span>'
         : '<span class="badge-pill" style="border-color:var(--v);color:var(--v);padding:1px 6px;font-size:10px;margin-left:6px;display:inline-block;">Upcoming</span>');
 
-    return `
-      <div class="ar" style="${isPast ? 'opacity:0.72;' : ''}">
-        <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
+    const prevEvent = displayIdx > 0 ? filtered[displayIdx - 1] : null;
+    const isFirstPast = isPast && prevEvent && prevEvent.d >= todayIso;
+    const dividerHtml = isFirstPast ? `
+      <div style="display:flex;align-items:center;gap:12px;margin:16px 0 10px;padding:4px 0;opacity:0.75;">
+        <div style="height:1px;background:rgba(255,255,255,0.18);flex:1;"></div>
+        <span style="font-size:11.5px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;">▼ Past Events Archive</span>
+        <div style="height:1px;background:rgba(255,255,255,0.18);flex:1;"></div>
+      </div>
+    ` : '';
+
+    return dividerHtml + `
+      <div class="ar" draggable="true" data-drag-type="event" data-orig-index="${origIndex}" style="${isPast ? 'opacity:0.72;' : ''}">
+        <div style="display:flex;align-items:center;gap:10px;overflow:hidden;flex:1;">
+          <span class="ar-drag-handle" title="Drag to reorder priority" aria-label="Drag handle">⠿</span>
           <span class="ar-priority" title="Display Order #${displayIdx + 1} (Priority index #${origIndex + 1})">#${displayIdx + 1}</span>
           <img class="ar-thumb" src="${esc(posterSrc)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';">
           <div class="ar-info">
@@ -6833,8 +6883,9 @@ function renderAdminFoodList(filterQuery = '') {
     const origIndex = FD.indexOf(item);
     const catName = FC[item.c] || 'Food';
     return `
-      <div class="ar">
-        <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
+      <div class="ar" draggable="true" data-drag-type="food" data-orig-index="${origIndex}">
+        <div style="display:flex;align-items:center;gap:10px;overflow:hidden;flex:1;">
+          <span class="ar-drag-handle" title="Drag to reorder priority" aria-label="Drag handle">⠿</span>
           <span class="ar-priority" title="Display Priority">#${origIndex + 1}</span>
           <img class="ar-thumb" src="${esc(item.img)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&auto=format&fit=crop&q=75';">
           <div class="ar-info">
@@ -6900,8 +6951,9 @@ function renderAdminPlacesList(filterQuery = '') {
     const origIndex = PL.indexOf(item);
     const catName = PC[item.c] || 'Place';
     return `
-      <div class="ar">
-        <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
+      <div class="ar" draggable="true" data-drag-type="places" data-orig-index="${origIndex}">
+        <div style="display:flex;align-items:center;gap:10px;overflow:hidden;flex:1;">
+          <span class="ar-drag-handle" title="Drag to reorder priority" aria-label="Drag handle">⠿</span>
           <span class="ar-priority" title="Display Priority">#${origIndex + 1}</span>
           <img class="ar-thumb" src="${esc(item.img)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=500&auto=format&fit=crop&q=75';">
           <div class="ar-info">
@@ -6919,6 +6971,200 @@ function renderAdminPlacesList(filterQuery = '') {
     `;
   }).join('');
 }
+
+/* =========================================================================
+   DRAG AND DROP PRIORITY REORDERING (EVENTS, FOOD, PLACES)
+   ========================================================================= */
+
+function getReorderTargetIndex(fromIdx, targetIdx, isBelow) {
+  if (fromIdx === targetIdx) return fromIdx;
+  let insertIdx = targetIdx;
+  if (isBelow) {
+    insertIdx = fromIdx < targetIdx ? targetIdx : targetIdx + 1;
+  } else {
+    insertIdx = fromIdx < targetIdx ? targetIdx - 1 : targetIdx;
+  }
+  return insertIdx;
+}
+
+function reorderItem(type, fromIdx, targetIdx, isBelow) {
+  if (isNaN(fromIdx) || isNaN(targetIdx)) return;
+  const newIdx = getReorderTargetIndex(fromIdx, targetIdx, isBelow);
+  if (newIdx === fromIdx) return;
+
+  if (type === 'event') {
+    if (fromIdx < 0 || fromIdx >= EV.length || newIdx < 0 || newIdx >= EV.length) return;
+    const [moved] = EV.splice(fromIdx, 1);
+    EV.splice(newIdx, 0, moved);
+    saveEventsToStorage();
+    recalculateMonths();
+    renderEvents();
+    renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
+    triggerToast(`Moved "${moved.n}" to #${newIdx + 1}!`);
+  } else if (type === 'food') {
+    if (fromIdx < 0 || fromIdx >= FD.length || newIdx < 0 || newIdx >= FD.length) return;
+    const [moved] = FD.splice(fromIdx, 1);
+    FD.splice(newIdx, 0, moved);
+    saveFoodToStorage();
+    renderDirectory('fl', FD, foodFilter);
+    renderAdminFoodList($('adminFoodFilterInput') ? $('adminFoodFilterInput').value : '');
+    triggerToast(`Moved "${moved.n}" to #${newIdx + 1}!`);
+  } else if (type === 'places') {
+    if (fromIdx < 0 || fromIdx >= PL.length || newIdx < 0 || newIdx >= PL.length) return;
+    const [moved] = PL.splice(fromIdx, 1);
+    PL.splice(newIdx, 0, moved);
+    savePlacesToStorage();
+    renderDirectory('pl', PL, placeFilter);
+    renderAdminPlacesList($('adminPlacesFilterInput') ? $('adminPlacesFilterInput').value : '');
+    triggerToast(`Moved "${moved.n}" to #${newIdx + 1}!`);
+  }
+}
+window.reorderItem = reorderItem;
+
+// Global Drag and Drop handlers for Admin Desk
+let activeDraggedRow = null;
+let activeDraggedType = null;
+let activeFromIndex = null;
+let activeDropTarget = null;
+
+document.addEventListener('dragstart', e => {
+  if (e.target.closest('button, input, a, select')) {
+    e.preventDefault();
+    return;
+  }
+  const row = e.target.closest('.ar[draggable="true"]');
+  if (!row) return;
+  activeDraggedRow = row;
+  activeDraggedType = row.dataset.dragType;
+  activeFromIndex = parseInt(row.dataset.origIndex, 10);
+  row.classList.add('dragging');
+  if (e.dataTransfer) {
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', activeFromIndex.toString());
+  }
+});
+
+document.addEventListener('dragover', e => {
+  if (!activeDraggedRow) return;
+  const targetRow = e.target.closest('.ar');
+  if (!targetRow || targetRow === activeDraggedRow || targetRow.dataset.dragType !== activeDraggedType) {
+    return;
+  }
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+
+  const rect = targetRow.getBoundingClientRect();
+  const isBelow = (e.clientY - rect.top) > rect.height / 2;
+
+  document.querySelectorAll('.ar.drag-over-top, .ar.drag-over-bottom').forEach(el => {
+    if (el !== targetRow) el.classList.remove('drag-over-top', 'drag-over-bottom');
+  });
+
+  if (isBelow) {
+    targetRow.classList.remove('drag-over-top');
+    targetRow.classList.add('drag-over-bottom');
+  } else {
+    targetRow.classList.remove('drag-over-bottom');
+    targetRow.classList.add('drag-over-top');
+  }
+  activeDropTarget = { row: targetRow, isBelow };
+});
+
+document.addEventListener('dragleave', e => {
+  const targetRow = e.target.closest('.ar');
+  if (targetRow && !targetRow.contains(e.relatedTarget)) {
+    targetRow.classList.remove('drag-over-top', 'drag-over-bottom');
+    if (activeDropTarget && activeDropTarget.row === targetRow) {
+      activeDropTarget = null;
+    }
+  }
+});
+
+document.addEventListener('drop', e => {
+  if (!activeDraggedRow) return;
+  e.preventDefault();
+  const targetRow = e.target.closest('.ar');
+  if (targetRow && targetRow !== activeDraggedRow && targetRow.dataset.dragType === activeDraggedType) {
+    const toIndex = parseInt(targetRow.dataset.origIndex, 10);
+    const rect = targetRow.getBoundingClientRect();
+    const isBelow = (e.clientY - rect.top) > rect.height / 2;
+    reorderItem(activeDraggedType, activeFromIndex, toIndex, isBelow);
+  } else if (activeDropTarget && activeDropTarget.row) {
+    const toIndex = parseInt(activeDropTarget.row.dataset.origIndex, 10);
+    reorderItem(activeDraggedType, activeFromIndex, toIndex, activeDropTarget.isBelow);
+  }
+  cleanupDragState();
+});
+
+document.addEventListener('dragend', () => {
+  cleanupDragState();
+});
+
+function cleanupDragState() {
+  if (activeDraggedRow) activeDraggedRow.classList.remove('dragging');
+  document.querySelectorAll('.ar.drag-over-top, .ar.drag-over-bottom').forEach(el => {
+    el.classList.remove('drag-over-top', 'drag-over-bottom');
+  });
+  activeDraggedRow = null;
+  activeDraggedType = null;
+  activeFromIndex = null;
+  activeDropTarget = null;
+}
+
+// Mobile touch drag handle support
+let touchDragRow = null;
+let touchDragType = null;
+let touchFromIndex = null;
+let touchCurrentTarget = null;
+
+document.addEventListener('touchstart', e => {
+  const handle = e.target.closest('.ar-drag-handle');
+  if (!handle) return;
+  const row = handle.closest('.ar');
+  if (!row) return;
+  touchDragRow = row;
+  touchDragType = row.dataset.dragType;
+  touchFromIndex = parseInt(row.dataset.origIndex, 10);
+  row.classList.add('dragging');
+}, { passive: true });
+
+document.addEventListener('touchmove', e => {
+  if (!touchDragRow) return;
+  const touch = e.touches[0];
+  const elem = document.elementFromPoint(touch.clientX, touch.clientY);
+  const targetRow = elem ? elem.closest('.ar') : null;
+
+  document.querySelectorAll('.ar.drag-over-top, .ar.drag-over-bottom').forEach(el => {
+    el.classList.remove('drag-over-top', 'drag-over-bottom');
+  });
+
+  if (targetRow && targetRow !== touchDragRow && targetRow.dataset.dragType === touchDragType) {
+    const rect = targetRow.getBoundingClientRect();
+    const isBelow = (touch.clientY - rect.top) > rect.height / 2;
+    targetRow.classList.add(isBelow ? 'drag-over-bottom' : 'drag-over-top');
+    touchCurrentTarget = { row: targetRow, isBelow };
+  } else {
+    touchCurrentTarget = null;
+  }
+}, { passive: true });
+
+document.addEventListener('touchend', () => {
+  if (!touchDragRow) return;
+  touchDragRow.classList.remove('dragging');
+  document.querySelectorAll('.ar.drag-over-top, .ar.drag-over-bottom').forEach(el => {
+    el.classList.remove('drag-over-top', 'drag-over-bottom');
+  });
+
+  if (touchCurrentTarget && touchCurrentTarget.row) {
+    const toIndex = parseInt(touchCurrentTarget.row.dataset.origIndex, 10);
+    reorderItem(touchDragType, touchFromIndex, toIndex, touchCurrentTarget.isBelow);
+  }
+
+  touchDragRow = null;
+  touchDragType = null;
+  touchFromIndex = null;
+  touchCurrentTarget = null;
+});
 
 // Directory Item Form Handling (Food & Places)
 function openDirItemModal(type, index = null, ev) {
