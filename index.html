@@ -4759,7 +4759,7 @@ dialog h2 {
       <a href="#places">City Attractions</a>
       <a href="#about">About Nagpur Khabar</a>
       <a href="#events" id="footerSubmitTrigger" onclick="openEventForm(null);return false;">＋ Submit Event</a>
-      <!-- Admin Portal accessible via #admin or Ctrl+Shift+A -->
+      <a href="#admin" id="footerAdminTrigger" onclick="openAdminPanel(event);return false;" style="color:rgba(255,255,255,0.45);font-size:12.5px;">⚙ Admin Desk</a>
     </div>
     <p class="disclaimer-text">
       Nagpur Khabar: Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules change, so check with the organiser or venue before you go.
@@ -6320,14 +6320,17 @@ function adminLogout() {
 }
 
 function updateNavAdminStatus() {
-  // Admin desk is strictly accessed via Ctrl+Shift+A or #admin hash URL
+  const logged = isAdminLoggedIn();
   if ($('authenticatedAdminFab')) {
-    $('authenticatedAdminFab').style.display = 'none';
+    $('authenticatedAdminFab').style.display = logged ? 'block' : 'none';
   }
 }
 updateNavAdminStatus();
 
+window.openAdminLoginDialog = openAdminLoginDialog;
 function openAdminLoginDialog() {
+  const adminLoginDialog = $('adminLoginDialog');
+  if (!adminLoginDialog) return;
   savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
   if ($('adminUserInput')) $('adminUserInput').value = '';
   if ($('adminPassInput')) $('adminPassInput').value = '';
@@ -6357,14 +6360,22 @@ if ($('togglePassBtn')) {
   };
 }
 
-// Discreet URL route & shortcut access for Admin (completely hidden from public UI)
+// Discreet URL route & shortcut access for Admin
 function checkAdminHash() {
-  if (window.location.hash === '#admin') {
-    openAdminPanel();
+  if (window.location.hash === '#admin' || window.location.search.includes('admin=') || window.location.search.includes('desk=')) {
+    setTimeout(() => {
+      openAdminPanel();
+    }, 100);
   }
 }
 window.addEventListener('hashchange', checkAdminHash);
 window.addEventListener('DOMContentLoaded', checkAdminHash);
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  checkAdminHash();
+} else {
+  window.addEventListener('load', checkAdminHash);
+}
+checkAdminHash();
 
 // Deep-linking & URL parameter routing (?e=slug, ?q=query, ?c=category)
 function initDeepLinks() {
@@ -6403,7 +6414,7 @@ window.addEventListener('DOMContentLoaded', initDeepLinks);
 
 // Keyboard shortcut: Ctrl + Shift + A
 window.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.code === 'KeyA')) {
     e.preventDefault();
     openAdminPanel();
   }
@@ -6470,7 +6481,9 @@ function updateQueueBadge() {
 }
 updateQueueBadge();
 
+window.openAdminPanel = openAdminPanel;
 function openAdminPanel(ev) {
+  const adminDialog = $('adminDialog');
   if (ev) {
     if (ev.preventDefault) ev.preventDefault();
     if (ev.stopPropagation) ev.stopPropagation();
