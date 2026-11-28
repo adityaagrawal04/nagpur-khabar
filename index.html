@@ -4351,7 +4351,7 @@ dialog h2 {
       </article>
 
       <div style="grid-column: 1 / -1; text-align: center; margin-top: 24px;">
-        <button class="btn f" style="font-size:15px;padding:10px 28px;" onclick="foodShowAll=!foodShowAll;renderDirectory('fl',FD,'')">
+        <button class="btn f" style="font-size:15px;padding:10px 28px;" onclick="window.foodShowAll=!(window.foodShowAll||false);if(typeof foodShowAll!=='undefined')foodShowAll=window.foodShowAll;renderDirectory('fl',FD,'')">
           Show All 23 Curated Spots (15 more) ↓
         </button>
       </div>
@@ -4628,7 +4628,7 @@ dialog h2 {
       </article>
 
       <div style="grid-column: 1 / -1; text-align: center; margin-top: 24px;">
-        <button class="btn f" style="font-size:15px;padding:10px 28px;" onclick="placeShowAll=!placeShowAll;renderDirectory('pl',PL,'')">
+        <button class="btn f" style="font-size:15px;padding:10px 28px;" onclick="window.placeShowAll=!(window.placeShowAll||false);if(typeof placeShowAll!=='undefined')placeShowAll=window.placeShowAll;renderDirectory('pl',PL,'')">
           Show All 16 Curated Spots (8 more) ↓
         </button>
       </div>
@@ -5961,12 +5961,23 @@ setInterval(() => {
 // Render Stats
 function renderStats() {
   const activeEventsCount = EV.filter(e => e.d >= todayIso).length;
-  $('st').innerHTML = `
-    <span><b>${activeEventsCount}</b> Upcoming Events</span>
-    <span><b>${FD.length}</b> Food Stops</span>
-    <span><b>${PL.length}</b> Places</span>
-    <span><b><span class="visitor-count-value">${activeVisitorCount.toLocaleString('en-IN')}</span></b> Visitors</span>
-  `;
+  const stEl = $('st') || document.querySelector('.hero-stats');
+  if (stEl) {
+    if (stEl.classList.contains('hero-stats')) {
+      stEl.innerHTML = `
+        <div class="stat-pill"><b>${activeEventsCount}</b> Events this month</div>
+        <div class="stat-pill"><b>${FD.length}</b> Food spots</div>
+        <div class="stat-pill"><b>${PL.length}</b> Weekend places</div>
+      `;
+    } else {
+      stEl.innerHTML = `
+        <span><b>${activeEventsCount}</b> Upcoming Events</span>
+        <span><b>${FD.length}</b> Food Stops</span>
+        <span><b>${PL.length}</b> Places</span>
+        <span><b><span class="visitor-count-value">${activeVisitorCount.toLocaleString('en-IN')}</span></b> Visitors</span>
+      `;
+    }
+  }
   updateVisitorCounters(activeVisitorCount);
 }
 renderStats();
@@ -6106,14 +6117,19 @@ function renderEvents() {
 }
 
 // Render Food & Places Directory with HD Visuals, Vibe Chips & Micro-Animations
+window.foodShowAll = false;
+window.placeShowAll = false;
 let foodShowAll = false, placeShowAll = false;
 
 function renderDirectory(containerId, data, categoryFilter) {
+  window.renderDirectory = renderDirectory;
+  window.foodShowAll = typeof window.foodShowAll !== 'undefined' ? window.foodShowAll : foodShowAll;
+  window.placeShowAll = typeof window.placeShowAll !== 'undefined' ? window.placeShowAll : placeShowAll;
   const container = $(containerId);
   const isFood = containerId === 'fl';
   const isAll = !categoryFilter;
   const filtered = data.filter(item => !categoryFilter || item.c === categoryFilter);
-  const showAll = isFood ? foodShowAll : placeShowAll;
+  const showAll = isFood ? (window.foodShowAll || foodShowAll) : (window.placeShowAll || placeShowAll);
   
   // When 'All' is selected, show top 8 curated picks
   const displayItems = (isAll && !showAll) ? filtered.slice(0, 8) : filtered;
@@ -6164,7 +6180,7 @@ function renderDirectory(containerId, data, categoryFilter) {
   if (isAll && filtered.length > 8) {
     expandToggle = `
       <div style="grid-column:1/-1;text-align:center;margin-top:24px;">
-        <button class="btn f" style="font-size:15px;padding:10px 28px;" onclick="${isFood ? 'foodShowAll=!foodShowAll;renderDirectory(\'fl\',FD,\'\')' : 'placeShowAll=!placeShowAll;renderDirectory(\'pl\',PL,\'\')'}">
+        <button class="btn f" style="font-size:15px;padding:10px 28px;" onclick="${isFood ? 'window.foodShowAll=!(window.foodShowAll||false);if(typeof foodShowAll!=\'undefined\')foodShowAll=window.foodShowAll;renderDirectory(\'fl\',FD,\'\')' : 'window.placeShowAll=!(window.placeShowAll||false);if(typeof placeShowAll!=\'undefined\')placeShowAll=window.placeShowAll;renderDirectory(\'pl\',PL,\'\')'}">
           ${showAll ? 'Show Fewer Highlights ↑' : `Show All ${filtered.length} Curated Spots (${filtered.length - 8} more) ↓`}
         </button>
       </div>
