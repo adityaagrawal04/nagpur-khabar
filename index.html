@@ -3370,6 +3370,199 @@ dialog h2 {
   white-space: nowrap;
   border: 0;
 }
+
+/* --- LIVEYOURCITY & NAGPUREVENTS CINEMATIC STYLING --- */
+.hero-cinematic {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 50px 0 60px;
+  background: var(--k);
+}
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  filter: saturate(1.15) brightness(0.9);
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 16, 21, 0.45) 0%, rgba(14, 16, 21, 0.82) 65%, #0E1015 100%);
+}
+.hero-content-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+}
+
+/* Event Cards - 16:9 Live Your City / NagpurEvents Style */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--k-card);
+  color: var(--w);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px -4px rgba(0, 0, 0, 0.7);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card-media-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #14171F;
+  overflow: hidden;
+}
+.card-media-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.card:hover .card-media-wrap img {
+  transform: scale(1.04);
+}
+
+.card-date-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(14, 16, 21, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 4px 10px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  pointer-events: none;
+}
+.card-date-day {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+.card-date-mon {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.card-cat-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  background: rgba(14, 16, 21, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #E5E7EB;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card-content-wrap {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.card-content-wrap h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--w);
+  line-height: 1.35;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 46px;
+  cursor: pointer;
+}
+.card-content-wrap h3:hover {
+  color: var(--accent);
+}
+
+.card-content-wrap .meta-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.card-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.card-footer-row .pr {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+.card-footer-row .map-link {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.card-footer-row .map-link:hover {
+  color: var(--accent);
+}
+
+.card-action-btns {
+  display: flex;
+  gap: 6px;
+}
+.card-action-btns .sb {
+  flex: 1;
+}
+
 </style>
 </head>
 <body>
@@ -3401,88 +3594,32 @@ dialog h2 {
 
 <!-- Hero Section with Animated Typography and Floating Elements -->
 <main>
-<section class="hero">
-  <div class="blob b1" aria-hidden="true"></div>
-  <div class="blob b2" aria-hidden="true"></div>
-  <div class="blob b3" aria-hidden="true"></div>
-
-  <div class="w hero-grid-wrap">
-    <div class="hd">
-      <div class="badge-pill">
-        <span class="pulse-dot"></span>
-        <span>Zero Mile Nagpur • 21.1458° N, 79.0882° E</span>
-      </div>
-      
-      <h1>
-        <span class="sr-only">Nagpur Khabar — Events, Cafes, Food and Things to Do in Nagpur</span>
-        <span class="dv" lang="mr" aria-hidden="true">नागपूर</span>
-        <span class="en" aria-hidden="true">
-          <span>K</span><span>H</span><span>A</span><span>B</span><span>A</span><span>R</span>
-        </span>
-      </h1>
-
-      <p class="lead">The independent guide to live gigs, food trails, and weekend places across Nagpur.</p>
-
-      <div class="hero-actions">
-        <a class="btn f" href="#events">⚡ See what’s on</a>
-        <button class="btn" id="heroShareBtn">📢 Send to Group Chat</button>
-        <button class="btn" id="heroSubmitBtn" style="border-color:rgba(255,255,255,0.35);color:#FFFFFF;background:rgba(255,255,255,0.06);box-shadow:3px 3px 0 rgba(0,0,0,0.5);">＋ Submit Your Event</button>
-      </div>
-
-      <div class="stats" id="st"></div>
-    </div>
-
-    <!-- Right Column: Interactive 3D Holographic Zero Mile Scene Stage -->
-    <div class="hero-visual" aria-hidden="true">
-      <div class="radar-stage-card">
-        <div class="stage-top-bar">
-          <div class="stage-live-indicator">
-            <span class="pulse-dot"></span>
-            <span>Zero Mile Live Radar</span>
-          </div>
-          <div class="stage-coords">📍 21.1458° N, 79.0882° E</div>
-        </div>
-
-        <div class="stage-radar-wrap">
-          <div class="sonar-ring sonar-ring-1"></div>
-          <div class="sonar-ring sonar-ring-2"></div>
-          <div class="sonar-ring sonar-ring-3"></div>
-          <div class="sonar-crosshair-h"></div>
-          <div class="sonar-crosshair-v"></div>
-          <div class="sonar-beam"></div>
-
-          <!-- Central 3D Zero Mile Pod with Bouncing Orange -->
-          <div class="zero-mile-pod" title="Zero Mile Nagpur">
-            <span class="pod-orange">🍊</span>
-            <span class="pod-num">0</span>
-            <span class="pod-label">Zero Mile</span>
-          </div>
-
-          <!-- Orbiting Interactive Scene Hotspots -->
-          <a href="#events" class="orbit-badge ob-1">🎸 Live Gigs Tonight</a>
-          <a href="#food" class="orbit-badge ob-2">☕ Specialty Roasts & Poha</a>
-          <a href="#places" class="orbit-badge ob-3">🐅 Tiger Safaris</a>
-          <a href="#events" class="orbit-badge ob-4">🎭 Art & Lit Fairs</a>
-        </div>
-
-        <div class="stage-footer">
-          <div class="stage-equalizer">
-            <div class="eq-bar"></div>
-            <div class="eq-bar"></div>
-            <div class="eq-bar"></div>
-            <div class="eq-bar"></div>
-            <div class="eq-bar"></div>
-          </div>
-          <span class="stage-ticker-text">Central India's #1 Scene Guide • 40+ Venues Active</span>
-        </div>
-      </div>
-    </div>
+<section class="hero hero-cinematic">
+  <div class="hero-bg-overlay" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1600&auto=format&fit=crop&q=80" alt="Nagpur Events & Experiences" class="hero-bg-img" fetchpriority="high" width="1600" height="900" />
+    <div class="hero-scrim"></div>
   </div>
 
-  <!-- Infinite Running Marquee -->
-  <div class="mqw" aria-hidden="true">
-    <div class="mq m1"><div class="t">🍊 NAGPUR KHABAR ✦ ZERO MILE SCENE ✦ ☕ SPECIALTY ROASTS ✦ 🍛 SAOJI HEAT ✦ 🎭 THEATRE &amp; COMEDY ✦ 🐅 TIGER COUNTRY TRAILS ✦ 🔥 UPCOMING GIGS ✦ 🏛 DEEKSHABHOOMI ✦ 🍊 NAGPUR KHABAR ✦ ZERO MILE SCENE ✦ ☕ SPECIALTY ROASTS ✦ 🍛 SAOJI HEAT ✦ 🎭 THEATRE &amp; COMEDY ✦ 🐅 TIGER COUNTRY TRAILS ✦ 🔥 UPCOMING GIGS ✦ 🏛 DEEKSHABHOOMI</div></div>
-    <div class="mq m2"><div class="t">🍊 NAGPUR KHABAR ✦ ZERO MILE SCENE ✦ ☕ SPECIALTY ROASTS ✦ 🍛 SAOJI HEAT ✦ 🎭 THEATRE &amp; COMEDY ✦ 🐅 TIGER COUNTRY TRAILS ✦ 🔥 UPCOMING GIGS ✦ 🏛 DEEKSHABHOOMI ✦ 🍊 NAGPUR KHABAR ✦ ZERO MILE SCENE ✦ ☕ SPECIALTY ROASTS ✦ 🍛 SAOJI HEAT ✦ 🎭 THEATRE &amp; COMEDY ✦ 🐅 TIGER COUNTRY TRAILS ✦ 🔥 UPCOMING GIGS ✦ 🏛 DEEKSHABHOOMI</div></div>
+  <div class="w hero-content-wrap">
+    <div class="badge-pill">
+      <span class="pulse-dot"></span>
+      <span>Discover Experiences in Nagpur • 21.1458° N, 79.0882° E</span>
+    </div>
+    
+    <h1>
+      <span class="sr-only">Nagpur Khabar — Events, Cafes, Food and Things to Do in Nagpur</span>
+      <span class="dv" lang="mr" aria-hidden="true">नागपूर</span>
+      <span class="en" aria-hidden="true">
+        <span>K</span><span>H</span><span>A</span><span>B</span><span>A</span><span>R</span>
+      </span>
+    </h1>
+
+    <p class="lead">The city's finest live gigs, standup comedy, food festivals, and weekend experiences — curated for your mood.</p>
+
+    <div class="hero-actions">
+      <a class="btn f" href="#events">Explore events</a>
+      <button class="btn" id="heroShareBtn">Share with friends</button>
+    </div>
   </div>
 </section>
 
@@ -3516,529 +3653,480 @@ dialog h2 {
 
     <!-- Events Grid (Prerendered for instant first paint and zero layout shift) -->
     <div class="grid" id="el">
-      <article class="card r in" data-event-idx="56" style="--t:0deg;cursor:pointer;">
-        
-          <div class="card-poster-thumb">
-            <img src="https://scontent.fnag9-1.fna.fbcdn.net/v/t39.30808-6/557705121_801803682591181_9181909046042911012_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx400x400&amp;ctp=s400x400&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=6ee11a&amp;_nc_ohc=TN4zt4rzcbMQ7kNvwGgXbwi&amp;_nc_oc=Adr_TOgTCPkC6PRlIWbHenj0WUzel87TUX8oW-Zh6nIE_DK4kkP2FEJu_DTWmSmmpzg&amp;_nc_zt=23&amp;_nc_ht=scontent.fnag9-1.fna&amp;_nc_gid=QzHt60Xfrt7BHTloPhjdSg&amp;_nc_ss=7b2a8&amp;oh=00_AQRr9hi5DbtuRCCaDq0Yf8j3ZbQiWlYcKdsUuzvWYboVbw&amp;oe=6B07793B" alt="NAGPEX 2026: Philatelic (stamp) Exhibition" fetchpriority="high" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
+      <article class="card r in" data-event-idx="56" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://scontent.fnag9-1.fna.fbcdn.net/v/t39.30808-6/557705121_801803682591181_9181909046042911012_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx400x400&amp;ctp=s400x400&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=6ee11a&amp;_nc_ohc=TN4zt4rzcbMQ7kNvwGgXbwi&amp;_nc_oc=Adr_TOgTCPkC6PRlIWbHenj0WUzel87TUX8oW-Zh6nIE_DK4kkP2FEJu_DTWmSmmpzg&amp;_nc_zt=23&amp;_nc_ht=scontent.fnag9-1.fna&amp;_nc_gid=QzHt60Xfrt7BHTloPhjdSg&amp;_nc_ss=7b2a8&amp;oh=00_AQRr9hi5DbtuRCCaDq0Yf8j3ZbQiWlYcKdsUuzvWYboVbw&amp;oe=6B07793B" alt="NAGPEX 2026: Philatelic (stamp) Exhibition" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">28</span>
+            <span class="card-date-mon">NOV</span>
           </div>
-        
-        <div class="top">
-          <span class="dt"><b>28</b>NOV</span>
-          <span class="tag">Art & Craft</span>
+          <div class="card-cat-badge">Art & Workshop</div>
         </div>
-        <h3 style="cursor:pointer;" data-open-detail="56">NAGPEX 2026: Philatelic (stamp) Exhibition</h3>
-        <div class="meta-info">
-          <span>📍 Auditorium, VNIT, Bajaj Nagar</span>
-          <span>🕖 10:00 am</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="56">
-          Details
-        </button>
-        <a class="tk" href="https://www.indiapost.gov.in/ministry/ourorganisation" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">Free entry</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Auditorium%2C%20VNIT%2C%20Bajaj%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="56">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="56">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="57" style="--t:0deg;cursor:pointer;">
-        
-          <div class="card-poster-thumb">
-            <img src="https://drive.google.com/file/d/1JCKywfpXJ37qt1ws1PIQE_9-K-eW3DrF/view?usp=sharing" alt="Orange City Fountain Pen Show 2026" fetchpriority="high" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="56">NAGPEX 2026: Philatelic (stamp) Exhibition</h3>
+          <div class="meta-info">
+            <span>📍 Auditorium, VNIT, Bajaj Nagar</span>
+            <span>🕖 10:00 am</span>
           </div>
-        
-        <div class="top">
-          <span class="dt"><b>28</b>NOV</span>
-          <span class="tag">Art & Craft</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="57">Orange City Fountain Pen Show 2026</h3>
-        <div class="meta-info">
-          <span>📍 Government Arts College, Diksha Bhoomi</span>
-          <span>🕖 10:00 am</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="57">
-          Details
-        </button>
-        <a class="tk" href="https://www.facebook.com/p/Akshar-Foundation-100079890875303/" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">Free entry</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Government%20Arts%20College%2C%20Diksha%20Bhoomi%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="57">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="57">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="58" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>28</b>NOV</span>
-          <span class="tag">Art & Craft</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="58">Creative Fabric Collage Workshop for Kids</h3>
-        <div class="meta-info">
-          <span>📍 Reading Keeda, Rahate Colony</span>
-          <span>🕖 4:00 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="58">
-          Details
-        </button>
-        <a class="tk" href="http://wa.me/+917020014712" target="_blank" rel="noopener">Book on WhatsApp Desk ↗</a>
-        <div class="bot">
-          <span class="pr">₹399</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Reading%20Keeda%2C%20Rahate%20Colony%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="58">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="58">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="59" style="--t:0deg;cursor:pointer;">
-        
-          <div class="card-poster-thumb">
-            <img src="https://drive.google.com/file/d/1Mlj07BiGrsACGKk2HiktLN2KTtd7Fxpx/view?usp=sharing" alt="Swapbook: November Meet-Up" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
+          
+          <a class="tk" href="https://www.indiapost.gov.in/ministry/ourorganisation" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">Free entry</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Auditorium%2C%20VNIT%2C%20Bajaj%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
           </div>
-        
-        <div class="top">
-          <span class="dt"><b>28</b>NOV</span>
-          <span class="tag">Art & Craft</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="59">Swapbook: November Meet-Up</h3>
-        <div class="meta-info">
-          <span>📍 Chitnavis Centre, Civil Lines</span>
-          <span>🕖 5:00 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="59">
-          Details
-        </button>
-        <a class="tk" href="Just show up with a book to swap." target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">Free entry</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Chitnavis%20Centre%2C%20Civil%20Lines%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="59">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="59">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="60" style="--t:0deg;cursor:pointer;">
-        
-          <div class="card-poster-thumb">
-            <img src="https://cdn.district.in/assets/events/publisher/event_cover_image_horizontal/01M7TJ12N53GA098HTRKH8SNHZ.png" alt="Senseless - Standup Comedy Lineup Show" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="56">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="56">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="56">Details</button>
           </div>
-        
-        <div class="top">
-          <span class="dt"><b>28</b>NOV</span>
-          <span class="tag">Standup Comedy</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="60">Senseless - Standup Comedy Lineup Show</h3>
-        <div class="meta-info">
-          <span>📍 Villa 167 cafe, Bajaj Nagar</span>
-          <span>🕖 8:00 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="60">
-          Details
-        </button>
-        <a class="tk" href="https://link.district.in/DSTRKT/jp83fynk" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">₹119</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Villa%20167%20cafe%2C%20Bajaj%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="60">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="60">
-            Instagram
-          </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="61" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Event</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="61">Open Mic by Arz Kiya Hai</h3>
-        <div class="meta-info">
-          <span>📍 West Coast Cafe</span>
-          <span>🕖 5:00–7:00 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="61">
-          Details
-        </button>
-        <a class="tk" href="https://in.bookmyshow.com/events/open-mic-nagpur-by-arz-kiya-hai/ET00455359" target="_blank" rel="noopener">Book on BookMyShow ↗</a>
-        <div class="bot">
-          <span class="pr">₹149 onwards</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=West%20Coast%20Cafe%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="61">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="61">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="62" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Event</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="62">Vipul Goyal live in Nagpur</h3>
-        <div class="meta-info">
-          <span>📍 Chitnavis Center</span>
-          <span>🕖 6:15 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="62">
-          Details
-        </button>
-        <a class="tk" href="https://in.bookmyshow.com/events/vipul-goyal-live-in-nagpur/ET00391343" target="_blank" rel="noopener">Book on BookMyShow ↗</a>
-        <div class="bot">
-          <span class="pr">₹1,099</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Chitnavis%20Center%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="62">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="62">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="63" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Event</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="63">Arogya Classic: bodybuilding &amp; fitness expo</h3>
-        <div class="meta-info">
-          <span>📍 Parwana Bhawan</span>
-          <span>🕖 9:00 am–10:00 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="63">
-          Details
-        </button>
-        <a class="tk" href="https://www.district.in/events/arogya-classic-season-5-bodybuilding-championship-fitness-expo-2026-nov29-2026-buy-tickets" target="_blank" rel="noopener">Book on District ↗</a>
-        <div class="bot">
-          <span class="pr">₹300 onwards</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Parwana%20Bhawan%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="63">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="63">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="64" style="--t:0deg;cursor:pointer;">
-        
-          <div class="card-poster-thumb">
-            <img src="https://instagram.fnag9-1.fna.fbcdn.net/v/t51.82787-19/580799794_17900109594318067_6791475916057831295_n.jpg?_nc_cat=1&amp;ig_cache_key=GDJNniLzVM8JDpg-AH9nP_VcK0BebmNDAQAB0j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45MjUuQzMifQ%3D%3D&amp;_nc_ohc=Vs7RfydRzYAQ7kNvwHCupfw&amp;_nc_oc=Adpi5ZiHhmyqqZAxo4huqu3WWWRSpge5WfPgimylbk0IaaE4XSEMKl-ZymcPgY95k8k&amp;_nc_zt=24&amp;_nc_ht=instagram.fnag9-1.fna&amp;_nc_gid=bnvpmEQpZFiekUvW68zzAw&amp;_nc_ss=7b6a8&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQQJRP8V9V_a5F50w7QVkZnRLLbMy45PB1X5crRfft8HWA&amp;oe=6B09F9CE" alt="Bird Walk at Gorewada Biopark Nature Trail" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
+      <article class="card r in" data-event-idx="57" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://drive.google.com/file/d/1JCKywfpXJ37qt1ws1PIQE_9-K-eW3DrF/view?usp=sharing" alt="Orange City Fountain Pen Show 2026" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">28</span>
+            <span class="card-date-mon">NOV</span>
           </div>
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Art & Craft</span>
+          <div class="card-cat-badge">Art & Workshop</div>
         </div>
-        <h3 style="cursor:pointer;" data-open-detail="64">Bird Walk at Gorewada Biopark Nature Trail</h3>
-        <div class="meta-info">
-          <span>📍 Gorewada Nature Trail, Mankapur Ring Rd</span>
-          <span>🕖 6:30 am</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="64">
-          Details
-        </button>
-        <a class="tk" href="https://forms.gle/4NQ5jCZvqDVGfhVk8" target="_blank" rel="noopener">Book on Registration Form ↗</a>
-        <div class="bot">
-          <span class="pr">₹300</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Gorewada%20Nature%20Trail%2C%20Mankapur%20Ring%20Rd%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="64">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="64">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="65" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Community</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="65">Nagpur Reads 121st edition: Poetry की गोष्टी</h3>
-        <div class="meta-info">
-          <span>📍 Shivaji Nagar Park, Shivaji Nagar</span>
-          <span>🕖 8:00 am</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="65">
-          Details
-        </button>
-        <a class="tk" href="https://www.instagram.com/nagpurreads/" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">Free entry</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Shivaji%20Nagar%20Park%2C%20Shivaji%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="65">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="65">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="66" style="--t:0deg;cursor:pointer;">
-        
-          <div class="card-poster-thumb">
-            <img src="https://drive.google.com/file/d/1JCKywfpXJ37qt1ws1PIQE_9-K-eW3DrF/view?usp=sharing" alt="Orange City Fountain Pen Show 2026" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="57">Orange City Fountain Pen Show 2026</h3>
+          <div class="meta-info">
+            <span>📍 Government Arts College, Diksha Bhoomi</span>
+            <span>🕖 10:00 am</span>
           </div>
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Art & Craft</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="66">Orange City Fountain Pen Show 2026</h3>
-        <div class="meta-info">
-          <span>📍 Government Arts College, Diksha Bhoomi</span>
-          <span>🕖 10:00 am</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="66">
-          Details
-        </button>
-        <a class="tk" href="https://www.facebook.com/p/Akshar-Foundation-100079890875303/" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">Free entry</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Government%20Arts%20College%2C%20Diksha%20Bhoomi%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="66">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="66">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="67" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Food Fest</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="67">COFFEE. CHAOS. CHECKMATE.</h3>
-        <div class="meta-info">
-          <span>📍 LOC Premium cafe, Trimurti Nagar</span>
-          <span>🕖 10:00 am</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="67">
-          Details
-        </button>
-        <a class="tk" href="https://rzp.io/rzp/gmbt-loc" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">₹256.69</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LOC%20Premium%20cafe%2C%20Trimurti%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="67">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="67">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="68" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Live Music</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="68">HEROES SMASH: My Hero Academia Edition</h3>
-        <div class="meta-info">
-          <span>📍 Betwyn, Ravi Nagar</span>
-          <span>🕖 11:00 am</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="68">
-          Details
-        </button>
-        <a class="tk" href="http://tally.so/r/X54KbL" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">₹99</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Betwyn%2C%20Ravi%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="68">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="68">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="69" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Live Music</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="69">Sound of Making: Craft of Musical Instruments</h3>
-        <div class="meta-info">
-          <span>📍 Pablo - The Art Cafe' Lounge, Civil Lines</span>
-          <span>🕖 4:00 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="69">
-          Details
-        </button>
-        <a class="tk" href="https://urbanaut.app/spot/lecture-16-the-secret-soundtrack-of-nature" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">₹550</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pablo%20-%20The%20Art%20Cafe'%20Lounge%2C%20Civil%20Lines%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="69">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="69">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="70" style="--t:0deg;cursor:pointer;">
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Art & Craft</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="70">Writing Party</h3>
-        <div class="meta-info">
-          <span>📍 Rangmandap, Bajaj Nagar</span>
-          <span>🕖 4:00 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="70">
-          Details
-        </button>
-        <a class="tk" href="https://ig.me/m/firstdraft.nagpur" target="_blank" rel="noopener">Book on Official ↗</a>
-        <div class="bot">
-          <span class="pr">Free entry</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Rangmandap%2C%20Bajaj%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="70">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="70">
-            Instagram
-          </button>
-        </div>
-      </article>
-      <article class="card r in" data-event-idx="71" style="--t:0deg;cursor:pointer;">
-        
-          <div class="card-poster-thumb">
-            <img src="https://assets.nagpurevents.in/events/f1b76eaa-d65b-4179-821a-263af13b3ddf/7eb7111f-2d1c-44df-8816-b71aac0afc39.webp" alt="French Bead Flower Workshop" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
+          
+          <a class="tk" href="https://www.facebook.com/p/Akshar-Foundation-100079890875303/" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">Free entry</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Government%20Arts%20College%2C%20Diksha%20Bhoomi%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
           </div>
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Art & Craft</span>
-        </div>
-        <h3 style="cursor:pointer;" data-open-detail="71">French Bead Flower Workshop</h3>
-        <div class="meta-info">
-          <span>📍 Beond Cafe, Nagpur</span>
-          <span>🕖 12:00 pm</span>
-        </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="71">
-          Details
-        </button>
-        <a class="tk" href="https://www.nagpurevents.in/events/french-bead-flower-workshop" target="_blank" rel="noopener">Book on NagpurEvents ↗</a>
-        <div class="bot">
-          <span class="pr">Paid (All Materials Included)</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Beond%20Cafe%2C%20Nagpur%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
-        </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="71">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="71">
-            Instagram
-          </button>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="57">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="57">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="57">Details</button>
+          </div>
         </div>
       </article>
-      <article class="card r in" data-event-idx="72" style="--t:0deg;cursor:pointer;">
-        
-          <div class="card-poster-thumb">
-            <img src="https://assets.nagpurevents.in/events/825d831b-bdce-43da-af37-a4c6959023b3/3c626b8f-6676-4d3d-8a9f-e499cd17554f.webp" alt="Shiv Rang - Bhajan Jamming" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
+      <article class="card r in" data-event-idx="58" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="Creative Fabric Collage Workshop for Kids" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">28</span>
+            <span class="card-date-mon">NOV</span>
           </div>
-        
-        <div class="top">
-          <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Live Music</span>
+          <div class="card-cat-badge">Art & Workshop</div>
         </div>
-        <h3 style="cursor:pointer;" data-open-detail="72">Shiv Rang - Bhajan Jamming</h3>
-        <div class="meta-info">
-          <span>📍 Kalyaneshwar Shiv Temple, Nagpur</span>
-          <span>🕖 07:00 pm</span>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="58">Creative Fabric Collage Workshop for Kids</h3>
+          <div class="meta-info">
+            <span>📍 Reading Keeda, Rahate Colony</span>
+            <span>🕖 4:00 pm</span>
+          </div>
+          
+          <a class="tk" href="http://wa.me/+917020014712" target="_blank" rel="noopener">Book on WhatsApp Desk ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹399</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Reading%20Keeda%2C%20Rahate%20Colony%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="58">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="58">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="58">Details</button>
+          </div>
         </div>
-        
-        <button type="button" class="btn-event-detail" data-open-detail="72">
-          Details
-        </button>
-        <a class="tk" href="https://www.nagpurevents.in/events/shiv-rang-bhajan-jamming" target="_blank" rel="noopener">Book on NagpurEvents ↗</a>
-        <div class="bot">
-          <span class="pr">Free entry</span>
-          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kalyaneshwar%20Shiv%20Temple%2C%20Nagpur%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+      </article>
+      <article class="card r in" data-event-idx="59" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://drive.google.com/file/d/1Mlj07BiGrsACGKk2HiktLN2KTtd7Fxpx/view?usp=sharing" alt="Swapbook: November Meet-Up" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">28</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Art & Workshop</div>
         </div>
-        <div class="sr">
-          <button class="sb wa-btn" data-share-wa="72">
-            WhatsApp
-          </button>
-          <button class="sb ig-btn" data-share-ig="72">
-            Instagram
-          </button>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="59">Swapbook: November Meet-Up</h3>
+          <div class="meta-info">
+            <span>📍 Chitnavis Centre, Civil Lines</span>
+            <span>🕖 5:00 pm</span>
+          </div>
+          
+          <a class="tk" href="Just show up with a book to swap." target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">Free entry</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Chitnavis%20Centre%2C%20Civil%20Lines%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="59">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="59">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="59">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="60" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://cdn.district.in/assets/events/publisher/event_cover_image_horizontal/01M7TJ12N53GA098HTRKH8SNHZ.png" alt="Senseless - Standup Comedy Lineup Show" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">28</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Standup Comedy</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="60">Senseless - Standup Comedy Lineup Show</h3>
+          <div class="meta-info">
+            <span>📍 Villa 167 cafe, Bajaj Nagar</span>
+            <span>🕖 8:00 pm</span>
+          </div>
+          
+          <a class="tk" href="https://link.district.in/DSTRKT/jp83fynk" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹119</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Villa%20167%20cafe%2C%20Bajaj%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="60">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="60">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="60">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="61" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="Open Mic by Arz Kiya Hai" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Live Event</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="61">Open Mic by Arz Kiya Hai</h3>
+          <div class="meta-info">
+            <span>📍 West Coast Cafe</span>
+            <span>🕖 5:00–7:00 pm</span>
+          </div>
+          
+          <a class="tk" href="https://in.bookmyshow.com/events/open-mic-nagpur-by-arz-kiya-hai/ET00455359" target="_blank" rel="noopener">Book on BookMyShow ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹149 onwards</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=West%20Coast%20Cafe%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="61">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="61">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="61">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="62" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="Vipul Goyal live in Nagpur" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Live Event</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="62">Vipul Goyal live in Nagpur</h3>
+          <div class="meta-info">
+            <span>📍 Chitnavis Center</span>
+            <span>🕖 6:15 pm</span>
+          </div>
+          
+          <a class="tk" href="https://in.bookmyshow.com/events/vipul-goyal-live-in-nagpur/ET00391343" target="_blank" rel="noopener">Book on BookMyShow ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹1,099</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Chitnavis%20Center%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="62">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="62">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="62">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="63" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="Arogya Classic: bodybuilding &amp; fitness expo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Live Event</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="63">Arogya Classic: bodybuilding &amp; fitness expo</h3>
+          <div class="meta-info">
+            <span>📍 Parwana Bhawan</span>
+            <span>🕖 9:00 am–10:00 pm</span>
+          </div>
+          
+          <a class="tk" href="https://www.district.in/events/arogya-classic-season-5-bodybuilding-championship-fitness-expo-2026-nov29-2026-buy-tickets" target="_blank" rel="noopener">Book on District ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹300 onwards</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Parwana%20Bhawan%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="63">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="63">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="63">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="64" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://instagram.fnag9-1.fna.fbcdn.net/v/t51.82787-19/580799794_17900109594318067_6791475916057831295_n.jpg?_nc_cat=1&amp;ig_cache_key=GDJNniLzVM8JDpg-AH9nP_VcK0BebmNDAQAB0j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45MjUuQzMifQ%3D%3D&amp;_nc_ohc=Vs7RfydRzYAQ7kNvwHCupfw&amp;_nc_oc=Adpi5ZiHhmyqqZAxo4huqu3WWWRSpge5WfPgimylbk0IaaE4XSEMKl-ZymcPgY95k8k&amp;_nc_zt=24&amp;_nc_ht=instagram.fnag9-1.fna&amp;_nc_gid=bnvpmEQpZFiekUvW68zzAw&amp;_nc_ss=7b6a8&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQQJRP8V9V_a5F50w7QVkZnRLLbMy45PB1X5crRfft8HWA&amp;oe=6B09F9CE" alt="Bird Walk at Gorewada Biopark Nature Trail" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Art & Workshop</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="64">Bird Walk at Gorewada Biopark Nature Trail</h3>
+          <div class="meta-info">
+            <span>📍 Gorewada Nature Trail, Mankapur Ring Rd</span>
+            <span>🕖 6:30 am</span>
+          </div>
+          
+          <a class="tk" href="https://forms.gle/4NQ5jCZvqDVGfhVk8" target="_blank" rel="noopener">Book on Registration Form ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹300</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Gorewada%20Nature%20Trail%2C%20Mankapur%20Ring%20Rd%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="64">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="64">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="64">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="65" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="Nagpur Reads 121st edition: Poetry की गोष्टी" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Community</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="65">Nagpur Reads 121st edition: Poetry की गोष्टी</h3>
+          <div class="meta-info">
+            <span>📍 Shivaji Nagar Park, Shivaji Nagar</span>
+            <span>🕖 8:00 am</span>
+          </div>
+          
+          <a class="tk" href="https://www.instagram.com/nagpurreads/" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">Free entry</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Shivaji%20Nagar%20Park%2C%20Shivaji%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="65">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="65">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="65">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="66" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://drive.google.com/file/d/1JCKywfpXJ37qt1ws1PIQE_9-K-eW3DrF/view?usp=sharing" alt="Orange City Fountain Pen Show 2026" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Art & Workshop</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="66">Orange City Fountain Pen Show 2026</h3>
+          <div class="meta-info">
+            <span>📍 Government Arts College, Diksha Bhoomi</span>
+            <span>🕖 10:00 am</span>
+          </div>
+          
+          <a class="tk" href="https://www.facebook.com/p/Akshar-Foundation-100079890875303/" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">Free entry</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Government%20Arts%20College%2C%20Diksha%20Bhoomi%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="66">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="66">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="66">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="67" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="COFFEE. CHAOS. CHECKMATE." loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Food Fest</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="67">COFFEE. CHAOS. CHECKMATE.</h3>
+          <div class="meta-info">
+            <span>📍 LOC Premium cafe, Trimurti Nagar</span>
+            <span>🕖 10:00 am</span>
+          </div>
+          
+          <a class="tk" href="https://rzp.io/rzp/gmbt-loc" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹256.69</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=LOC%20Premium%20cafe%2C%20Trimurti%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="67">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="67">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="67">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="68" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="HEROES SMASH: My Hero Academia Edition" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Live Music</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="68">HEROES SMASH: My Hero Academia Edition</h3>
+          <div class="meta-info">
+            <span>📍 Betwyn, Ravi Nagar</span>
+            <span>🕖 11:00 am</span>
+          </div>
+          
+          <a class="tk" href="http://tally.so/r/X54KbL" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹99</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Betwyn%2C%20Ravi%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="68">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="68">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="68">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="69" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="Sound of Making: Craft of Musical Instruments" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Live Music</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="69">Sound of Making: Craft of Musical Instruments</h3>
+          <div class="meta-info">
+            <span>📍 Pablo - The Art Cafe' Lounge, Civil Lines</span>
+            <span>🕖 4:00 pm</span>
+          </div>
+          
+          <a class="tk" href="https://urbanaut.app/spot/lecture-16-the-secret-soundtrack-of-nature" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">₹550</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pablo%20-%20The%20Art%20Cafe'%20Lounge%2C%20Civil%20Lines%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="69">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="69">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="69">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="70" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=600&amp;auto=format&amp;fit=crop&amp;q=75" alt="Writing Party" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Art & Workshop</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="70">Writing Party</h3>
+          <div class="meta-info">
+            <span>📍 Rangmandap, Bajaj Nagar</span>
+            <span>🕖 4:00 pm</span>
+          </div>
+          
+          <a class="tk" href="https://ig.me/m/firstdraft.nagpur" target="_blank" rel="noopener">Book on Official ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">Free entry</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Rangmandap%2C%20Bajaj%20Nagar%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="70">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="70">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="70">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="71" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://assets.nagpurevents.in/events/f1b76eaa-d65b-4179-821a-263af13b3ddf/7eb7111f-2d1c-44df-8816-b71aac0afc39.webp" alt="French Bead Flower Workshop" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Art & Workshop</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="71">French Bead Flower Workshop</h3>
+          <div class="meta-info">
+            <span>📍 Beond Cafe, Nagpur</span>
+            <span>🕖 12:00 pm</span>
+          </div>
+          
+          <a class="tk" href="https://www.nagpurevents.in/events/french-bead-flower-workshop" target="_blank" rel="noopener">Book on NagpurEvents ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">Paid (All Materials Included)</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Beond%20Cafe%2C%20Nagpur%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="71">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="71">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="71">Details</button>
+          </div>
+        </div>
+      </article>
+      <article class="card r in" data-event-idx="72" style="cursor:pointer;">
+        <div class="card-media-wrap">
+          <img src="https://assets.nagpurevents.in/events/825d831b-bdce-43da-af37-a4c6959023b3/3c626b8f-6676-4d3d-8a9f-e499cd17554f.webp" alt="Shiv Rang - Bhajan Jamming" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75';">
+          <div class="card-date-badge">
+            <span class="card-date-day">29</span>
+            <span class="card-date-mon">NOV</span>
+          </div>
+          <div class="card-cat-badge">Live Music</div>
+        </div>
+        <div class="card-content-wrap">
+          <h3 style="cursor:pointer;" data-open-detail="72">Shiv Rang - Bhajan Jamming</h3>
+          <div class="meta-info">
+            <span>📍 Kalyaneshwar Shiv Temple, Nagpur</span>
+            <span>🕖 07:00 pm</span>
+          </div>
+          
+          <a class="tk" href="https://www.nagpurevents.in/events/shiv-rang-bhajan-jamming" target="_blank" rel="noopener">Book on NagpurEvents ↗</a>
+          <div class="card-footer-row">
+            <span class="pr">Free entry</span>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Kalyaneshwar%20Shiv%20Temple%2C%20Nagpur%20Nagpur" target="_blank" rel="noopener">Map Directions ↗</a>
+          </div>
+          <div class="card-action-btns">
+            <button class="sb wa-btn" data-share-wa="72">WhatsApp</button>
+            <button class="sb ig-btn" data-share-ig="72">Instagram</button>
+            <button type="button" class="btn-event-detail" data-open-detail="72">Details</button>
+          </div>
         </div>
       </article>
     </div>
@@ -5494,6 +5582,29 @@ function renderChips(containerId, map, getActive, onSelect) {
 
 // Render Event Listings
 let isInitialEventsRender = true;
+
+const CATEGORY_IMAGES = {
+  music: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&auto=format&fit=crop&q=75',
+  comedy: 'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?w=600&auto=format&fit=crop&q=75',
+  food: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=75',
+  art: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=600&auto=format&fit=crop&q=75',
+  sports: 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=600&auto=format&fit=crop&q=75',
+  community: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&auto=format&fit=crop&q=75',
+  theatre: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=600&auto=format&fit=crop&q=75',
+  film: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&auto=format&fit=crop&q=75',
+  nightlife: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&auto=format&fit=crop&q=75',
+  kids: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&auto=format&fit=crop&q=75',
+  fest: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&auto=format&fit=crop&q=75',
+  business: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&auto=format&fit=crop&q=75',
+  wellness: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&auto=format&fit=crop&q=75',
+  automotive: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&auto=format&fit=crop&q=75',
+  default: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&auto=format&fit=crop&q=75'
+};
+function getEventPoster(e) {
+  if (e.poster && e.poster.startsWith('http')) return e.poster;
+  return CATEGORY_IMAGES[e.c] || CATEGORY_IMAGES.default;
+}
+
 function renderEvents() {
   const query = $('q').value.toLowerCase().trim();
   const activeMonth = months[currentMonthIdx] || todayIso.slice(0, 7);
