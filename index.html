@@ -5308,6 +5308,7 @@ dialog h2 {
 </script>
 
 <script>
+var savedScrollY = 0;
 /* =========================================================================
    Nagpur Khabar • Core Application Logic & Public Admin
    City discovery guide for Nagpur
@@ -7211,7 +7212,7 @@ function closeEventFormDialog() {
 
 // Add / Edit / Submit Event Form handling
 $('addBtn').onclick = e => openEventForm(null, e);
-$('bannerAddBtn').onclick = e => openEventForm(null, e);
+if ($('bannerAddBtn')) $('bannerAddBtn').onclick = e => openEventForm(null, e);
 $('formCloseBtn').onclick = ev => { ev.preventDefault(); ev.stopPropagation(); closeEventFormDialog(); };
 $('formCancelBtn').onclick = ev => { ev.preventDefault(); ev.stopPropagation(); closeEventFormDialog(); };
 eventFormDialog.addEventListener('cancel', ev => { ev.preventDefault(); closeEventFormDialog(); });
@@ -7846,7 +7847,7 @@ $('shareWhatsAppWebBtn').onclick = () => {
 // Zero-jump scroll retention + Custom Nagpur Khabar curation
 // =========================================================================
 let activeDetailEvent = null;
-let savedScrollY = 0;
+savedScrollY = 0;
 
 function openEventDetails(e, triggerEl, ev = null) {
   if (ev) {
