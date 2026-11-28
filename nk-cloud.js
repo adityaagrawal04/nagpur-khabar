@@ -351,7 +351,8 @@
       const listEl = document.getElementById('adminList');
       if (!listEl) return;
       const q = String(filterQuery || '').toLowerCase();
-      const filtered = EV.filter((e) => (e.n + ' ' + e.v + ' ' + e.d).toLowerCase().includes(q));
+      let filtered = EV.filter((e) => (e.n + ' ' + e.v + ' ' + e.d).toLowerCase().includes(q));
+      if (typeof sortEventsForAdmin === 'function') filtered = sortEventsForAdmin(filtered);
       listEl.querySelectorAll('.ar').forEach((row, i) => {
         const ev = filtered[i];
         const s = ev?.k && NK.stats[ev.k];

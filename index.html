@@ -6547,7 +6547,12 @@ $('adminLogoutBtn').onclick = adminLogout;
 // Render Pending Submissions Queue
 function renderQueueList() {
   const listEl = $('adminQueueList');
-  const queue = getPendingSubmissions();
+  const queue = getPendingSubmissions().slice().sort((a, b) => {
+    const aPast = a.d && a.d < todayIso ? 1 : 0;
+    const bPast = b.d && b.d < todayIso ? 1 : 0;
+    if (aPast !== bPast) return aPast - bPast;
+    return (!aPast) ? (a.d || '').localeCompare(b.d || '') : (b.d || '').localeCompare(a.d || '');
+  });
 
   if (!queue.length) {
     listEl.innerHTML = `
@@ -6701,10 +6706,27 @@ function deleteEvent(origIndex) {
   }
 }
 
+function sortEventsForAdmin(list) {
+  return list.slice().sort((a, b) => {
+    const aPast = a.d < todayIso ? 1 : 0;
+    const bPast = b.d < todayIso ? 1 : 0;
+    if (aPast !== bPast) return aPast - bPast; // Upcoming events (0) on top, Past events (1) on bottom
+    if (!aPast) {
+      // Both upcoming: soonest date first (ascending)
+      return (a.d || '').localeCompare(b.d || '') || (a.t || '').localeCompare(b.t || '');
+    } else {
+      // Both past: most recently passed first, older past events at bottom
+      return (b.d || '').localeCompare(a.d || '') || (b.t || '').localeCompare(a.t || '');
+    }
+  });
+}
+window.sortEventsForAdmin = sortEventsForAdmin;
+
 function renderAdminList(filterQuery = '') {
   const q = filterQuery.toLowerCase();
   const listEl = $('adminList');
-  const filtered = EV.filter(e => (e.n + ' ' + e.v + ' ' + e.d).toLowerCase().includes(q));
+  let filtered = EV.filter(e => (e.n + ' ' + e.v + ' ' + e.d).toLowerCase().includes(q));
+  filtered = sortEventsForAdmin(filtered);
 
   if ($('publishedBadge')) $('publishedBadge').textContent = EV.length;
 
@@ -6713,16 +6735,24 @@ function renderAdminList(filterQuery = '') {
     return;
   }
 
-  listEl.innerHTML = filtered.map(e => {
+  listEl.innerHTML = filtered.map((e, displayIdx) => {
     const origIndex = EV.indexOf(e);
     const posterSrc = e.poster || 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';
+    const isPast = e.d < todayIso;
+    const isToday = e.d === todayIso;
+    const statusChip = isToday
+      ? '<span class="badge-pill" style="border-color:#25D366;color:#25D366;padding:1px 6px;font-size:10px;margin-left:6px;display:inline-block;">● Today</span>'
+      : (isPast
+        ? '<span class="badge-pill" style="border-color:rgba(255,255,255,0.25);color:rgba(255,255,255,0.5);padding:1px 6px;font-size:10px;margin-left:6px;display:inline-block;">Past Event</span>'
+        : '<span class="badge-pill" style="border-color:var(--v);color:var(--v);padding:1px 6px;font-size:10px;margin-left:6px;display:inline-block;">Upcoming</span>');
+
     return `
-      <div class="ar">
+      <div class="ar" style="${isPast ? 'opacity:0.72;' : ''}">
         <div style="display:flex;align-items:center;gap:12px;overflow:hidden;flex:1;">
-          <span class="ar-priority" title="Current Priority Display Order">#${origIndex + 1}</span>
+          <span class="ar-priority" title="Display Order #${displayIdx + 1} (Priority index #${origIndex + 1})">#${displayIdx + 1}</span>
           <img class="ar-thumb" src="${esc(posterSrc)}" alt="" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';">
           <div class="ar-info">
-            <div class="ar-title">${esc(e.n)} <span style="font-size:11px;color:var(--v);font-weight:700;">${EC[e.c] || e.c}</span></div>
+            <div class="ar-title">${esc(e.n)} <span style="font-size:11px;color:var(--v);font-weight:700;">${EC[e.c] || e.c}</span>${statusChip}</div>
             <div class="ar-sub">📅 ${e.d} ${e.t ? '• 🕖 ' + esc(e.t) : ''} • 📍 ${esc(e.v)} • 🎟 ${esc(e.p || 'Free')}</div>
           </div>
         </div>
