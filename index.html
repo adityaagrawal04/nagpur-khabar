@@ -5862,7 +5862,25 @@ function savePlacesToStorage() {
   }
 }
 
-const EC = {
+function getCanonicalCat(c) {
+  if (!c) return 'music';
+  const alias = {
+    m: 'music',
+    c: 'comedy',
+    a: 'art',
+    k: 'community',
+    s: 'sports',
+    f: 'kids',
+    e: 'fest',
+    sh: 'shopping',
+    fm: 'flea',
+    re: 'religious',
+    nt: 'nature'
+  };
+  return alias[c] || c;
+}
+
+const EC_BASE = {
   music: '🎵 Live Music',
   comedy: '🎭 Standup Comedy',
   food: '🌶️ Food Fest',
@@ -5876,8 +5894,20 @@ const EC = {
   fest: '🎪 Carnival & Fests',
   business: '💼 Networking & Summit',
   wellness: '🧘 Wellness & Fitness',
-  automotive: '🏎️ Auto & Motoring'
+  automotive: '🏎️ Auto & Motoring',
+  shopping: '🛍️ Shopping',
+  flea: '🎪 Flea Market',
+  religious: '🛕 Religious',
+  nature: '🌿 Nature'
 };
+
+const EC = new Proxy(EC_BASE, {
+  get(target, prop) {
+    if (prop in target) return target[prop];
+    const canonical = getCanonicalCat(prop);
+    return target[canonical] || target[prop];
+  }
+});
 
 const FC = {
   c: '☕ Cafes',
@@ -5897,13 +5927,31 @@ const PC = {
 
 const CC = {
   // Events (Light, tasteful aesthetic pastel shades - NO pink, NO yellow)
+  music: '#BAE6FD',
   m: '#BAE6FD', // Soft Sky Blue (Music)
+  comedy: '#A7F3D0',
   c: '#A7F3D0', // Soft Mint (Comedy)
+  art: '#C4B5FD',
   a: '#C4B5FD', // Soft Lavender (Arts & Books - user's favorite palette)
+  community: '#FED7AA',
   k: '#FED7AA', // Soft Warm Apricot / Peach (Community)
+  sports: '#93C5FD',
   s: '#93C5FD', // Soft Cornflower (Sports)
+  fest: '#99F6E4',
   e: '#99F6E4', // Soft Seafoam (Expos & Fairs)
+  kids: '#DDD6FE',
   f: '#DDD6FE', // Soft Lilac (Family & Festive)
+  food: '#FDBA74', // Soft Warm Apricot
+  film: '#BAE6FD', // Soft Sky Blue
+  nightlife: '#DDD6FE', // Soft Lilac
+  theatre: '#C4B5FD', // Soft Lavender
+  business: '#99F6E4', // Soft Seafoam
+  wellness: '#A7F3D0', // Soft Mint
+  automotive: '#93C5FD', // Soft Cornflower
+  shopping: '#FED7AA', // Soft Peach
+  flea: '#DDD6FE', // Soft Lilac
+  religious: '#E2E8F0', // Soft Sandstone
+  nature: '#A7F3D0', // Soft Mint
   // Places (Light, tasteful pastel shades)
   h: '#E2E8F0', // Soft Sandstone / Mist (Heritage)
   t: '#FED7AA', // Soft Peach (Temples)
@@ -6147,7 +6195,7 @@ function renderEvents() {
 
   const filtered = baseEvents.filter(e => {
     const matchesMonth = query ? true : e.d.slice(0, 7) === activeMonth;
-    const matchesCat = !eventFilter || e.c === eventFilter;
+    const matchesCat = !eventFilter || getCanonicalCat(e.c) === eventFilter;
     const matchesQuery = (e.n + ' ' + e.v + ' ' + (e.p || '')).toLowerCase().includes(query);
     return matchesMonth && matchesCat && matchesQuery;
   });
@@ -7575,7 +7623,7 @@ function openEventForm(indexToEdit = null, ev) {
   if (isEditing && EV[indexToEdit]) {
     const e = EV[indexToEdit];
     formEl.name.value = e.n || '';
-    formEl.cat.value = e.c || 'm';
+    formEl.cat.value = getCanonicalCat(e.c);
     formEl.date.value = e.d || todayIso;
     if (formEl.endDate) formEl.endDate.value = '';
     if (formEl.extraDates) formEl.extraDates.value = '';
@@ -7630,7 +7678,7 @@ function openEventFormWithData(item, isFromQueue = false) {
   if ($('formSubheader')) $('formSubheader').textContent = 'Review & Edit Submission for listing.';
 
   formEl.name.value = item.n || '';
-  formEl.cat.value = item.c || 'm';
+  formEl.cat.value = getCanonicalCat(item.c);
   formEl.date.value = item.d || todayIso;
   if (formEl.endDate) formEl.endDate.value = '';
   if (formEl.extraDates) formEl.extraDates.value = '';
