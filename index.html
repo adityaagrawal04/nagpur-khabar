@@ -5104,7 +5104,7 @@ dialog h2 {
       <select name="cat" id="formCatSelect" required></select>
     </label>
     <label>
-      Date *
+      Date * <span style="font-size:11px;color:var(--muted);font-weight:400;">(DD-MM-YYYY)</span>
       <input type="date" name="date" required>
     </label>
     <label>
@@ -5155,12 +5155,14 @@ dialog h2 {
       </label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;">
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File:</label>
-          <input type="file" id="formPosterFileInput" accept="image/*" style="font-size:13px;color:var(--muted);background:none;border:none;padding:0;">
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File (Max 500 KB):</label>
+          <input type="file" id="formPosterFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="font-size:13px;color:var(--muted);background:none;border:none;padding:0;">
+          <span style="font-size:11px;color:var(--y);display:block;margin-top:2px;font-weight:600;">JPG, PNG, WebP • Max 500 KB</span>
         </div>
         <div>
           <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Or Image URL:</label>
-          <input name="posterUrl" id="formPosterUrlInput" type="url" placeholder="https://example.com/poster.jpg">
+          <input name="posterUrl" id="formPosterUrlInput" type="text" placeholder="https://example.com/poster.jpg">
+          <span style="font-size:11px;color:var(--muted);display:block;margin-top:2px;">Paste image link (https://...)</span>
         </div>
       </div>
       <input type="hidden" name="poster" id="formPosterVal">
@@ -5240,12 +5242,14 @@ dialog h2 {
       </label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;">
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File:</label>
-          <input type="file" id="dirImgFileInput" accept="image/*" style="font-size:13px;color:var(--muted);background:none;border:none;padding:0;">
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File (Max 500 KB):</label>
+          <input type="file" id="dirImgFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="font-size:13px;color:var(--muted);background:none;border:none;padding:0;">
+          <span style="font-size:11px;color:var(--y);display:block;margin-top:2px;font-weight:600;">JPG, PNG, WebP • Max 500 KB</span>
         </div>
         <div>
           <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Or Direct Image URL:</label>
-          <input id="dirImgInput" required type="url" placeholder="https://images.unsplash.com/photo-...">
+          <input id="dirImgInput" required type="text" placeholder="https://images.unsplash.com/photo-...">
+          <span style="font-size:11px;color:var(--muted);display:block;margin-top:2px;">Paste image link (https://...)</span>
         </div>
       </div>
       <div id="dirImgPreviewWrap" style="margin-top:12px;display:flex;align-items:center;gap:14px;background:rgba(0,0,0,0.3);padding:8px 12px;border-radius:8px;">
@@ -6984,8 +6988,15 @@ $('dirItemCloseBtn').onclick = closeDirItemModal;
 $('dirItemCancelBtn').onclick = closeDirItemModal;
 
 $('dirImgFileInput').onchange = e => {
-  const file = e.target.files[0];
+  const file = e.target.files && e.target.files[0];
   if (!file) return;
+  const maxSizeBytes = 500 * 1024;
+  if (file.size > maxSizeBytes) {
+    const sizeKb = Math.round(file.size / 1024);
+    alert(`Selected image (${sizeKb} KB) exceeds the 500 KB limit.\nPlease select an image file under 500 KB.`);
+    e.target.value = '';
+    return;
+  }
   const reader = new FileReader();
   reader.onload = ev => {
     const img = new Image();
@@ -7010,15 +7021,26 @@ $('dirImgFileInput').onchange = e => {
   reader.readAsDataURL(file);
 };
 
-$('dirImgInput').oninput = e => {
-  const val = e.target.value.trim();
+function handleDirImgInputChange() {
+  if (!$('dirImgInput')) return;
+  let val = $('dirImgInput').value.trim();
   if (val) {
+    if (!/^https?:\/\//i.test(val) && !val.startsWith('data:') && !val.startsWith('//')) {
+      val = 'https://' + val;
+    }
     $('dirImgPreview').src = val;
+    $('dirImgPreview').onerror = function() {
+      this.src = 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500&auto=format&fit=crop&q=75';
+    };
     $('dirImgPreviewWrap').style.display = 'flex';
   } else {
     $('dirImgPreviewWrap').style.display = 'none';
   }
-};
+}
+
+$('dirImgInput').oninput = handleDirImgInputChange;
+$('dirImgInput').onchange = handleDirImgInputChange;
+$('dirImgInput').onpaste = () => setTimeout(handleDirImgInputChange, 30);
 
 $('dirItemForm').onsubmit = e => {
   e.preventDefault();
@@ -7305,13 +7327,19 @@ function openEventForm(indexToEdit = null, ev) {
 
     if (e.poster) {
       if ($('formPosterVal')) $('formPosterVal').value = e.poster;
-      if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = e.poster;
+      if ($('formPosterPreviewImg')) {
+        $('formPosterPreviewImg').src = e.poster;
+        $('formPosterPreviewImg').onerror = function() {
+          this.src = 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';
+        };
+      }
       if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'flex';
       if ($('formPosterUrlInput')) $('formPosterUrlInput').value = e.poster.startsWith('data:') ? '' : e.poster;
     } else {
       if ($('formPosterVal')) $('formPosterVal').value = '';
       if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'none';
       if ($('formPosterUrlInput')) $('formPosterUrlInput').value = '';
+      if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = '';
     }
   } else {
     formEl.date.value = todayIso;
@@ -7321,6 +7349,7 @@ function openEventForm(indexToEdit = null, ev) {
     if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'none';
     if ($('formPosterUrlInput')) $('formPosterUrlInput').value = '';
     if ($('formPosterFileInput')) $('formPosterFileInput').value = '';
+    if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = '';
   }
 
   if (!eventFormDialog.open) eventFormDialog.showModal();
@@ -7351,13 +7380,19 @@ function openEventFormWithData(item, isFromQueue = false) {
 
   if (item.poster) {
     if ($('formPosterVal')) $('formPosterVal').value = item.poster;
-    if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = item.poster;
+    if ($('formPosterPreviewImg')) {
+      $('formPosterPreviewImg').src = item.poster;
+      $('formPosterPreviewImg').onerror = function() {
+        this.src = 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';
+      };
+    }
     if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'flex';
     if ($('formPosterUrlInput')) $('formPosterUrlInput').value = item.poster.startsWith('data:') ? '' : item.poster;
   } else {
     if ($('formPosterVal')) $('formPosterVal').value = '';
     if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'none';
     if ($('formPosterUrlInput')) $('formPosterUrlInput').value = '';
+    if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = '';
   }
 
   if (!eventFormDialog.open) eventFormDialog.showModal();
@@ -7368,6 +7403,16 @@ formEl.onsubmit = e => {
   e.preventDefault();
   const formData = new FormData(formEl);
   const data = Object.fromEntries(formData.entries());
+
+  let finalPoster = undefined;
+  const typedPosterUrl = ($('formPosterUrlInput') && $('formPosterUrlInput').value) ? $('formPosterUrlInput').value.trim() : (data.posterUrl ? data.posterUrl.trim() : '');
+  if (typedPosterUrl) {
+    finalPoster = (/^https?:\/\//i.test(typedPosterUrl) || typedPosterUrl.startsWith('data:') || typedPosterUrl.startsWith('//'))
+      ? typedPosterUrl
+      : ('https://' + typedPosterUrl);
+  } else if ($('formPosterVal') && $('formPosterVal').value) {
+    finalPoster = $('formPosterVal').value;
+  }
 
   const eventObj = {
     d: data.date,
@@ -7381,7 +7426,7 @@ formEl.onsubmit = e => {
     phone: data.phone ? data.phone.trim() : undefined,
     promo: data.promo ? data.promo.trim() : undefined,
     discount: data.discount ? data.discount.trim() : undefined,
-    poster: ($('formPosterVal') && $('formPosterVal').value) ? $('formPosterVal').value : (data.posterUrl ? data.posterUrl.trim() : undefined)
+    poster: finalPoster
   };
 
   if (data.link && data.link.trim()) {
@@ -7540,8 +7585,15 @@ $('formWhatsAppSubmitBtn').onclick = () => {
 // Poster Upload and Link Handlers
 if ($('formPosterFileInput')) {
   $('formPosterFileInput').onchange = e => {
-    const file = e.target.files[0];
+    const file = e.target.files && e.target.files[0];
     if (!file) return;
+    const maxSizeBytes = 500 * 1024;
+    if (file.size > maxSizeBytes) {
+      const sizeKb = Math.round(file.size / 1024);
+      alert(`Selected file (${sizeKb} KB) exceeds the 500 KB limit.\nPlease select an image file under 500 KB.`);
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = ev => {
       const img = new Image();
@@ -7559,7 +7611,12 @@ if ($('formPosterFileInput')) {
         ctx.drawImage(img, 0, 0, w, h);
         const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
         if ($('formPosterVal')) $('formPosterVal').value = compressedDataUrl;
-        if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = compressedDataUrl;
+        if ($('formPosterPreviewImg')) {
+          $('formPosterPreviewImg').src = compressedDataUrl;
+          $('formPosterPreviewImg').onerror = function() {
+            this.src = 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';
+          };
+        }
         if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'flex';
         if ($('formPosterUrlInput')) $('formPosterUrlInput').value = '';
       };
@@ -7569,16 +7626,39 @@ if ($('formPosterFileInput')) {
   };
 }
 
-if ($('formPosterUrlInput')) {
-  $('formPosterUrlInput').oninput = e => {
-    const url = e.target.value.trim();
-    if (url) {
-      if ($('formPosterVal')) $('formPosterVal').value = url;
-      if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = url;
-      if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'flex';
-      if ($('formPosterFileInput')) $('formPosterFileInput').value = '';
+function handlePosterUrlInputChange() {
+  if (!$('formPosterUrlInput')) return;
+  let url = $('formPosterUrlInput').value.trim();
+  if (url) {
+    if (!/^https?:\/\//i.test(url) && !url.startsWith('data:') && !url.startsWith('//')) {
+      url = 'https://' + url;
     }
-  };
+    if ($('formPosterVal')) $('formPosterVal').value = url;
+    if ($('formPosterPreviewImg')) {
+      $('formPosterPreviewImg').src = url;
+      $('formPosterPreviewImg').onerror = function() {
+        this.src = 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&auto=format&fit=crop&q=80';
+      };
+    }
+    if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'flex';
+    if ($('formPosterFileInput')) $('formPosterFileInput').value = '';
+  } else {
+    // If URL input was cleared, and no file uploaded
+    if (!$('formPosterFileInput') || !$('formPosterFileInput').files || !$('formPosterFileInput').files.length) {
+      if ($('formPosterVal') && !$('formPosterVal').value.startsWith('data:')) {
+        $('formPosterVal').value = '';
+        if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'none';
+        if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = '';
+      }
+    }
+  }
+}
+
+if ($('formPosterUrlInput')) {
+  $('formPosterUrlInput').oninput = handlePosterUrlInputChange;
+  $('formPosterUrlInput').onchange = handlePosterUrlInputChange;
+  $('formPosterUrlInput').onpaste = () => setTimeout(handlePosterUrlInputChange, 30);
+  $('formPosterUrlInput').onblur = handlePosterUrlInputChange;
 }
 
 if ($('formPosterRemoveBtn')) {
@@ -7586,6 +7666,7 @@ if ($('formPosterRemoveBtn')) {
     if ($('formPosterVal')) $('formPosterVal').value = '';
     if ($('formPosterFileInput')) $('formPosterFileInput').value = '';
     if ($('formPosterUrlInput')) $('formPosterUrlInput').value = '';
+    if ($('formPosterPreviewImg')) $('formPosterPreviewImg').src = '';
     if ($('formPosterPreviewWrap')) $('formPosterPreviewWrap').style.display = 'none';
   };
 }
