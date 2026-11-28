@@ -760,18 +760,23 @@
 
 <style>
 :root {
-  --k: #0D0B14;
-  --k-alt: #161224;
-  --k-card: #1B162B;
-  --o: #FDBA74;
-  --p: #A78BFA;
-  --l: #A7F3D0;
-  --v: #C4B5FD;
-  --y: #38BDF8;
-  --c: #BAE6FD;
-  --w: #FFFFFF;
-  --muted: #A5A1B8;
-  --border: #ffffff2d;
+  --k: #0E1015;
+  --k-alt: #16181F;
+  --k-card: #1A1D26;
+  --k-card-hover: #222631;
+  --accent: #E86024;
+  --accent-hover: #F97316;
+  --accent-subtle: rgba(232, 96, 36, 0.12);
+  --accent-border: rgba(232, 96, 36, 0.28);
+  --w: #F3F4F6;
+  --muted: #9CA3AF;
+  --muted-dim: #6B7280;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
   box-sizing: border-box;
 }
 
@@ -791,29 +796,16 @@ h1, h2, h3, h4, .brand, .btn, .chip, .tag, .dt, .badge-txt, .stat-num {
 .mono { font-family: 'Space Grotesk', monospace; }
 
 /* Interactive Cursor Ambient Glow */
-#cur {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 420px;
-  height: 420px;
-  margin: -210px 0 0 -210px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 61, 139, 0.28) 0%, rgba(198, 255, 61, 0.15) 38%, transparent 70%);
-  pointer-events: none;
-  z-index: 1;
-  transition: transform 0.1s cubic-bezier(0.2, 0, 0.2, 1);
-  filter: blur(25px);
-}
+#cur { display: none !important; }
 
 /* Scroll Progress Bar */
 #bar {
   position: fixed;
   top: 0;
   left: 0;
-  height: 5px;
+  height: 3px;
   width: 100%;
-  background: linear-gradient(90deg, var(--o), var(--p), var(--l), var(--c));
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
   z-index: 100;
@@ -847,20 +839,15 @@ h1, h2, h3, h4, .brand, .btn, .chip, .tag, .dt, .badge-txt, .stat-num {
 }
 
 .brand-logo-img {
-  height: 42px;
+  height: 38px;
   width: auto;
   object-fit: contain;
-  background: #FFFFFF;
-  padding: 3px 8px;
-  border-radius: 10px;
-  border: 2.5px solid #0D0B14;
-  box-shadow: 2.5px 2.5px 0 var(--v);
   display: block;
-  transition: transform 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+  border-radius: var(--radius-sm);
+  transition: opacity 0.15s ease;
 }
 .brand-logo-img:hover {
-  transform: translateY(-2px) scale(1.04) rotate(-1deg);
-  box-shadow: 4px 4px 0 var(--l);
+  opacity: 0.85;
 }
 .brand-link {
   display: flex;
@@ -965,16 +952,7 @@ h1, h2, h3, h4, .brand, .btn, .chip, .tag, .dt, .badge-txt, .stat-num {
   }
 }
 
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(85px);
-  opacity: 0.5;
-  pointer-events: none;
-  animation: blobMotion 16s ease-in-out infinite alternate;
-  contain: strict;
-  will-change: transform;
-}
+.blob { display: none !important; }
 .b1 { width: 440px; height: 440px; background: var(--o); left: -140px; top: -70px; }
 .b2 { width: 400px; height: 400px; background: var(--v); right: -120px; top: 110px; animation-delay: -5s; }
 .b3 { width: 320px; height: 320px; background: var(--p); left: 35%; top: 160px; animation-delay: -9s; opacity: 0.35; }
@@ -986,13 +964,7 @@ h1, h2, h3, h4, .brand, .btn, .chip, .tag, .dt, .badge-txt, .stat-num {
 }
 
 /* Floating animated ambient icons */
-.fl {
-  position: absolute;
-  z-index: 1;
-  user-select: none;
-  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
-  animation: floatEmoji 6s ease-in-out infinite;
-}
+.fl { display: none !important; }
 .f1 { right: 8%; top: 14%; font-size: clamp(45px, 6vw, 75px); animation-duration: 7s; }
 .f2 { right: 28%; top: 58%; font-size: clamp(30px, 4vw, 55px); animation-delay: -2s; animation-duration: 8.5s; }
 .f3 { right: 5%; top: 62%; font-size: clamp(28px, 3.5vw, 50px); animation-delay: -4s; animation-duration: 6.8s; }
@@ -1014,24 +986,21 @@ h1, h2, h3, h4, .brand, .btn, .chip, .tag, .dt, .badge-txt, .stat-num {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 5px 14px;
-  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 9999px;
   font-size: 13px;
-  font-weight: 700;
-  color: var(--l);
-  margin-bottom: 12px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-  animation: popIn 0.6s backwards;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 20px;
+  letter-spacing: 0.3px;
 }
 .badge-pill span.pulse-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--l);
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
   border-radius: 50%;
-  box-shadow: 0 0 10px var(--l);
-  animation: blink 1.4s infinite;
 }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
@@ -1318,35 +1287,31 @@ h1 {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 11px 26px;
-  border: 3px solid var(--w);
-  border-radius: 99px;
-  font-weight: 700;
-  font-size: 18px;
+  background: rgba(255, 255, 255, 0.04);
   color: var(--w);
+  border: 1px solid var(--border);
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
-  background: transparent;
   cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.3, 1.8, 0.5, 1);
-  box-shadow: 4px 4px 0 rgba(255,255,255,0.15);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn:hover {
-  transform: scale(1.05);
-  box-shadow: 4px 4px 0 rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
 }
 .btn.f {
-  background: var(--v);
-  border-color: var(--v);
-  color: var(--k);
-  box-shadow: 4px 4px 0 #000000;
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
 }
 .btn.f:hover {
-  background: #DDD6FE;
-  border-color: #DDD6FE;
-  color: var(--k);
-  transform: scale(1.05);
-  box-shadow: 6px 6px 0 #000000;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 .btn.admin-callout {
   background: linear-gradient(90deg, #6366F1, #8B5CF6);
@@ -1537,7 +1502,20 @@ h2 em {
   padding: 4px 0;
 }
 .months::-webkit-scrollbar { display: none; }
-.months .chip { white-space: nowrap; }
+.months .chip {
+  background: var(--k-card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
 /* Filter Chips */
 .chips {
@@ -1558,8 +1536,9 @@ h2 em {
   transition: all 0.2s ease;
 }
 .chip:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: var(--k-card-hover);
+  color: var(--w);
+  border-color: var(--border-strong);
 }
 .chip[aria-pressed=true] {
   background: var(--w);
@@ -1605,52 +1584,29 @@ h2 em {
   }
 
   .card {
-    background: var(--cc, #C4B5FD);
-    color: var(--k);
-    border: 3px solid var(--k);
-    border-radius: 26px;
-    padding: 20px;
-    box-shadow: 6px 6px 0 var(--sh, #ffffff);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    position: relative;
-    transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), box-shadow 0.25s;
-    overflow: hidden;
-  }
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: 28px;
-    padding: 3px;
-    background: conic-gradient(from var(--a), var(--k), var(--w), var(--v), var(--c), var(--k) 80%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    /* animation on hover only to avoid non-composited continuous repaints */
-    pointer-events: none;
-    opacity: 0.5;
-  }
-  .card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(circle 340px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.45), transparent 70%);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    mix-blend-mode: overlay;
-    z-index: 6;
-  }
+  background: var(--k-card);
+  color: var(--w);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  overflow: hidden;
+}
+  .card::before { display: none !important; }
+  .card::after { display: none !important; }
   .card:hover::after {
     opacity: 1;
   }
   .card:hover {
-    transform: translate(-4px, -6px) rotate(var(--t, 0deg)) scale(1.02);
-    box-shadow: 10px 12px 0 var(--sh, #ffffff);
-  }
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  background: var(--k-card-hover);
+}
   .card:hover::before {
     animation-duration: 1.2s;
   }
@@ -1995,56 +1951,54 @@ footer.foot {
   }
 
   .btn-event-detail {
-    width: 100%;
-    background: var(--k);
-    color: var(--w);
-    border: 2px solid var(--k);
-    border-radius: 99px;
-    padding: 8px 16px;
-    font: 700 15px 'Baloo 2';
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 6px;
-    transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
-    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
-  }
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
   .btn-event-detail:hover {
-    transform: translateY(-2px);
-    background: #252033;
-    color: var(--w);
-  }
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--w);
+}
   
   .card .tk {
-    display: block;
-    text-align: center;
-    background: var(--k);
-    color: var(--w);
-    border: 2px solid var(--k);
-    border-radius: 99px;
-    padding: 8px 16px;
-    text-decoration: none;
-    font: 700 16px 'Baloo 2';
-    margin-top: 6px;
-    transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
-    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
-  }
+  display: block;
+  text-align: center;
+  background: var(--accent-subtle);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
   .card .tk:hover {
-    transform: translateY(-2px);
-    background: #252033;
-    color: var(--w);
-  }
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
   .card .tk.ghost {
-    background: transparent;
-    border: 2px solid var(--k);
-    color: var(--k);
-    box-shadow: none;
-  }
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
   .card .tk.ghost:hover {
-    background: rgba(0,0,0,0.1);
-  }
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--w);
+  border-color: var(--border-strong);
+}
   
   /* Enhanced Share Action Bar on each Card */
   .sr {
@@ -2056,25 +2010,26 @@ footer.foot {
     border-top: 2px dashed rgba(13, 11, 20, 0.35);
   }
   .sb {
-    border: 2px solid var(--k);
-    background: #ffffffdd;
-    color: var(--k);
-    border-radius: 99px;
-    padding: 6px 10px;
-    font: 700 14px 'Baloo 2';
-    cursor: pointer;
-    text-decoration: none;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    transition: all 0.2s ease;
-  }
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
   .sb:hover {
-    transform: translateY(-2px);
-    box-shadow: 2px 2px 0 var(--k);
-  }
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--w);
+  border-color: var(--border-strong);
+}
   .sb.wa-btn {
     background: #25D366;
     color: #0b3416;
@@ -3431,11 +3386,11 @@ dialog h2 {
         <img src="logo.png" alt="Nagpur Khabar" class="brand-logo-img" width="80" height="42">
       </a>
       <div class="nav-links">
-        <a href="#events" class="k">🔥 Events</a>
-        <a href="#food" class="k">🍜 Food</a>
-        <a href="#places">🧭 Places</a>
-        <a href="#about">ℹ️ About</a>
-        <button class="nav-btn" id="navSubmitBtn" style="background:var(--v);color:#0D0B14;font-weight:800;border:2px solid #0D0B14;box-shadow:3px 3px 0 #0D0B14;">
+        <a href="#events" class="k">Events</a>
+        <a href="#food" class="k">Food</a>
+        <a href="#places">Places</a>
+        <a href="#about">About</a>
+        <button class="nav-btn" id="navSubmitBtn" style="background:var(--accent);color:#FFFFFF;font-weight:600;border:1px solid var(--accent);border-radius:var(--radius-md);box-shadow:none;">
           <span class="nav-submit-full">＋ Submit Event</span>
           <span class="nav-submit-short">＋ Add</span>
         </button>
@@ -3451,18 +3406,11 @@ dialog h2 {
   <div class="blob b2" aria-hidden="true"></div>
   <div class="blob b3" aria-hidden="true"></div>
 
-  <!-- Animated Floating City Emojis -->
-  <span class="fl f1" title="Nagpur Santra">🍊</span>
-  <span class="fl f2" title="Live Standup & Gigs">🎤</span>
-  <span class="fl f3" title="Specialty Coffee">☕</span>
-  <span class="fl f4" title="Tigers of Vidarbha">🐅</span>
-  <span class="fl f5" title="Tarri Poha">🌶</span>
-
   <div class="w hero-grid-wrap">
     <div class="hd">
       <div class="badge-pill">
         <span class="pulse-dot"></span>
-        <span>Independent City Discovery Guide • Zero Mile Nagpur</span>
+        <span>Zero Mile Nagpur • 21.1458° N, 79.0882° E</span>
       </div>
       
       <h1>
@@ -3473,7 +3421,7 @@ dialog h2 {
         </span>
       </h1>
 
-      <p class="lead">City ka scene, sabse pehle. Events, cafes, food trails and places, curated for your mood.</p>
+      <p class="lead">The independent guide to live gigs, food trails, and weekend places across Nagpur.</p>
 
       <div class="hero-actions">
         <a class="btn f" href="#events">⚡ See what’s on</a>
@@ -3564,11 +3512,11 @@ dialog h2 {
     </div>
 
     <!-- Category Filter Chips -->
-    <div class="chips" id="ec"><button class="chip active" data-cat="" aria-pressed="true">✨ All (39)</button><button class="chip" data-cat="music" aria-pressed="false">🎵 Live Music (3)</button><button class="chip" data-cat="comedy" aria-pressed="false">🎭 Standup Comedy (1)</button><button class="chip" data-cat="food" aria-pressed="false">🌶️ Food Fest (1)</button><button class="chip" data-cat="art" aria-pressed="false">🎨 Art & Craft (8)</button><button class="chip" data-cat="sports" aria-pressed="false">⚽ Sports & Screening (1)</button><button class="chip" data-cat="community" aria-pressed="false">🤝 Community & Social (1)</button><button class="chip" data-cat="theatre" aria-pressed="false">🎭 Theatre & Plays (1)</button></div>
+    <div class="chips" id="ec"><button class="chip active" data-cat="" aria-pressed="true">All (39)</button><button class="chip" data-cat="music" aria-pressed="false">Live Music (3)</button><button class="chip" data-cat="comedy" aria-pressed="false">Standup Comedy (1)</button><button class="chip" data-cat="food" aria-pressed="false">Food Fest (1)</button><button class="chip" data-cat="art" aria-pressed="false">Art & Craft (8)</button><button class="chip" data-cat="sports" aria-pressed="false">Sports & Screening (1)</button><button class="chip" data-cat="community" aria-pressed="false">Community (1)</button><button class="chip" data-cat="theatre" aria-pressed="false">Theatre & Plays (1)</button></div>
 
     <!-- Events Grid (Prerendered for instant first paint and zero layout shift) -->
     <div class="grid" id="el">
-      <article class="card r in" data-event-idx="56" style="--cc:#BAE6FD;--t:-0.8deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="56" style="--t:0deg;cursor:pointer;">
         
           <div class="card-poster-thumb">
             <img src="https://scontent.fnag9-1.fna.fbcdn.net/v/t39.30808-6/557705121_801803682591181_9181909046042911012_n.jpg?stp=dst-jpg_tt6&amp;cstp=mx400x400&amp;ctp=s400x400&amp;_nc_cat=110&amp;_nc_map=urlgen_bucketless&amp;ccb=1-7&amp;_nc_sid=6ee11a&amp;_nc_ohc=TN4zt4rzcbMQ7kNvwGgXbwi&amp;_nc_oc=Adr_TOgTCPkC6PRlIWbHenj0WUzel87TUX8oW-Zh6nIE_DK4kkP2FEJu_DTWmSmmpzg&amp;_nc_zt=23&amp;_nc_ht=scontent.fnag9-1.fna&amp;_nc_gid=QzHt60Xfrt7BHTloPhjdSg&amp;_nc_ss=7b2a8&amp;oh=00_AQRr9hi5DbtuRCCaDq0Yf8j3ZbQiWlYcKdsUuzvWYboVbw&amp;oe=6B07793B" alt="NAGPEX 2026: Philatelic (stamp) Exhibition" fetchpriority="high" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
@@ -3585,7 +3533,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="56">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://www.indiapost.gov.in/ministry/ourorganisation" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3594,14 +3542,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="56">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="56">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="57" style="--cc:#BAE6FD;--t:0.6deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="57" style="--t:0deg;cursor:pointer;">
         
           <div class="card-poster-thumb">
             <img src="https://drive.google.com/file/d/1JCKywfpXJ37qt1ws1PIQE_9-K-eW3DrF/view?usp=sharing" alt="Orange City Fountain Pen Show 2026" fetchpriority="high" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
@@ -3618,7 +3566,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="57">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://www.facebook.com/p/Akshar-Foundation-100079890875303/" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3627,14 +3575,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="57">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="57">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="58" style="--cc:#BAE6FD;--t:-0.4deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="58" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>28</b>NOV</span>
@@ -3647,7 +3595,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="58">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="http://wa.me/+917020014712" target="_blank" rel="noopener">Book on WhatsApp Desk ↗</a>
         <div class="bot">
@@ -3656,14 +3604,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="58">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="58">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="59" style="--cc:#BAE6FD;--t:0.7deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="59" style="--t:0deg;cursor:pointer;">
         
           <div class="card-poster-thumb">
             <img src="https://drive.google.com/file/d/1Mlj07BiGrsACGKk2HiktLN2KTtd7Fxpx/view?usp=sharing" alt="Swapbook: November Meet-Up" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
@@ -3680,7 +3628,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="59">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="Just show up with a book to swap." target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3689,14 +3637,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="59">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="59">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="60" style="--cc:#DDD6FE;--t:-0.5deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="60" style="--t:0deg;cursor:pointer;">
         
           <div class="card-poster-thumb">
             <img src="https://cdn.district.in/assets/events/publisher/event_cover_image_horizontal/01M7TJ12N53GA098HTRKH8SNHZ.png" alt="Senseless - Standup Comedy Lineup Show" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
@@ -3713,7 +3661,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="60">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://link.district.in/DSTRKT/jp83fynk" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3722,18 +3670,18 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="60">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="60">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="61" style="--cc:#C4B5FD;--t:0.4deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="61" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>29</b>NOV</span>
-          <span class="tag"></span>
+          <span class="tag">Event</span>
         </div>
         <h3 style="cursor:pointer;" data-open-detail="61">Open Mic by Arz Kiya Hai</h3>
         <div class="meta-info">
@@ -3742,7 +3690,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="61">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://in.bookmyshow.com/events/open-mic-nagpur-by-arz-kiya-hai/ET00455359" target="_blank" rel="noopener">Book on BookMyShow ↗</a>
         <div class="bot">
@@ -3751,18 +3699,18 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="61">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="61">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="62" style="--cc:#C4B5FD;--t:-0.8deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="62" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>29</b>NOV</span>
-          <span class="tag"></span>
+          <span class="tag">Event</span>
         </div>
         <h3 style="cursor:pointer;" data-open-detail="62">Vipul Goyal live in Nagpur</h3>
         <div class="meta-info">
@@ -3771,7 +3719,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="62">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://in.bookmyshow.com/events/vipul-goyal-live-in-nagpur/ET00391343" target="_blank" rel="noopener">Book on BookMyShow ↗</a>
         <div class="bot">
@@ -3780,18 +3728,18 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="62">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="62">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="63" style="--cc:#C4B5FD;--t:0.6deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="63" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>29</b>NOV</span>
-          <span class="tag"></span>
+          <span class="tag">Event</span>
         </div>
         <h3 style="cursor:pointer;" data-open-detail="63">Arogya Classic: bodybuilding &amp; fitness expo</h3>
         <div class="meta-info">
@@ -3800,7 +3748,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="63">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://www.district.in/events/arogya-classic-season-5-bodybuilding-championship-fitness-expo-2026-nov29-2026-buy-tickets" target="_blank" rel="noopener">Book on District ↗</a>
         <div class="bot">
@@ -3809,14 +3757,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="63">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="63">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="64" style="--cc:#BAE6FD;--t:-0.4deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="64" style="--t:0deg;cursor:pointer;">
         
           <div class="card-poster-thumb">
             <img src="https://instagram.fnag9-1.fna.fbcdn.net/v/t51.82787-19/580799794_17900109594318067_6791475916057831295_n.jpg?_nc_cat=1&amp;ig_cache_key=GDJNniLzVM8JDpg-AH9nP_VcK0BebmNDAQAB0j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45MjUuQzMifQ%3D%3D&amp;_nc_ohc=Vs7RfydRzYAQ7kNvwHCupfw&amp;_nc_oc=Adpi5ZiHhmyqqZAxo4huqu3WWWRSpge5WfPgimylbk0IaaE4XSEMKl-ZymcPgY95k8k&amp;_nc_zt=24&amp;_nc_ht=instagram.fnag9-1.fna&amp;_nc_gid=bnvpmEQpZFiekUvW68zzAw&amp;_nc_ss=7b6a8&amp;_nc_ct=RQosPBUCFQIAAAA&amp;oh=00_AQQJRP8V9V_a5F50w7QVkZnRLLbMy45PB1X5crRfft8HWA&amp;oe=6B09F9CE" alt="Bird Walk at Gorewada Biopark Nature Trail" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
@@ -3833,7 +3781,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="64">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://forms.gle/4NQ5jCZvqDVGfhVk8" target="_blank" rel="noopener">Book on Registration Form ↗</a>
         <div class="bot">
@@ -3842,18 +3790,18 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="64">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="64">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="65" style="--cc:#FBCFE8;--t:0.7deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="65" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>29</b>NOV</span>
-          <span class="tag">Community & Social</span>
+          <span class="tag">Community</span>
         </div>
         <h3 style="cursor:pointer;" data-open-detail="65">Nagpur Reads 121st edition: Poetry की गोष्टी</h3>
         <div class="meta-info">
@@ -3862,7 +3810,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="65">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://www.instagram.com/nagpurreads/" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3871,14 +3819,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="65">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="65">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="66" style="--cc:#BAE6FD;--t:-0.5deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="66" style="--t:0deg;cursor:pointer;">
         
           <div class="card-poster-thumb">
             <img src="https://drive.google.com/file/d/1JCKywfpXJ37qt1ws1PIQE_9-K-eW3DrF/view?usp=sharing" alt="Orange City Fountain Pen Show 2026" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
@@ -3895,7 +3843,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="66">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://www.facebook.com/p/Akshar-Foundation-100079890875303/" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3904,14 +3852,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="66">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="66">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="67" style="--cc:#FED7AA;--t:0.4deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="67" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>29</b>NOV</span>
@@ -3924,7 +3872,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="67">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://rzp.io/rzp/gmbt-loc" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3933,14 +3881,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="67">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="67">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="68" style="--cc:#FDBA74;--t:-0.8deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="68" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>29</b>NOV</span>
@@ -3953,7 +3901,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="68">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="http://tally.so/r/X54KbL" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3962,14 +3910,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="68">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="68">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="69" style="--cc:#FDBA74;--t:0.6deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="69" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>29</b>NOV</span>
@@ -3982,7 +3930,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="69">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://urbanaut.app/spot/lecture-16-the-secret-soundtrack-of-nature" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -3991,14 +3939,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="69">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="69">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="70" style="--cc:#BAE6FD;--t:-0.4deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="70" style="--t:0deg;cursor:pointer;">
         
         <div class="top">
           <span class="dt"><b>29</b>NOV</span>
@@ -4011,7 +3959,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="70">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://ig.me/m/firstdraft.nagpur" target="_blank" rel="noopener">Book on Official ↗</a>
         <div class="bot">
@@ -4020,14 +3968,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="70">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="70">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="71" style="--cc:#BAE6FD;--t:0.7deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="71" style="--t:0deg;cursor:pointer;">
         
           <div class="card-poster-thumb">
             <img src="https://assets.nagpurevents.in/events/f1b76eaa-d65b-4179-821a-263af13b3ddf/7eb7111f-2d1c-44df-8816-b71aac0afc39.webp" alt="French Bead Flower Workshop" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
@@ -4044,7 +3992,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="71">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://www.nagpurevents.in/events/french-bead-flower-workshop" target="_blank" rel="noopener">Book on NagpurEvents ↗</a>
         <div class="bot">
@@ -4053,14 +4001,14 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="71">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="71">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
-      <article class="card r in" data-event-idx="72" style="--cc:#FDBA74;--t:-0.5deg;cursor:pointer;">
+      <article class="card r in" data-event-idx="72" style="--t:0deg;cursor:pointer;">
         
           <div class="card-poster-thumb">
             <img src="https://assets.nagpurevents.in/events/825d831b-bdce-43da-af37-a4c6959023b3/3c626b8f-6676-4d3d-8a9f-e499cd17554f.webp" alt="Shiv Rang - Bhajan Jamming" loading="lazy" decoding="async" onerror="this.style.display='none';this.parentElement.style.display='none';">
@@ -4077,7 +4025,7 @@ dialog h2 {
         </div>
         
         <button type="button" class="btn-event-detail" data-open-detail="72">
-          ℹ️ Event Details
+          Details
         </button>
         <a class="tk" href="https://www.nagpurevents.in/events/shiv-rang-bhajan-jamming" target="_blank" rel="noopener">Book on NagpurEvents ↗</a>
         <div class="bot">
@@ -4086,10 +4034,10 @@ dialog h2 {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="72">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="72">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
@@ -4567,7 +4515,7 @@ dialog h2 {
             <p>Nagpur Khabar's community hotline is open 24/7. Ping the city desk:</p>
           </div>
           <div class="hotline-buttons">
-            <a id="detWaMsgBtn" class="hotline-btn wa" href="https://wa.me/?text=Hi%20Nagpur%20Khabar" target="_blank" rel="noopener">💬 WhatsApp City Desk</a>
+            <a id="detWaMsgBtn" class="hotline-btn wa" href="https://wa.me/?text=Hi%20Nagpur%20Khabar" target="_blank" rel="noopener">WhatsApp City Desk</a>
             <a id="detIgMsgBtn" class="hotline-btn ig" href="https://instagram.com/" target="_blank" rel="noopener">📸 Instagram DM</a>
             <a id="detEmailBtn" class="hotline-btn mail" href="mailto:desk@nagpurkhabar.in">✉️ Email</a>
           </div>
@@ -5289,13 +5237,20 @@ function savePlacesToStorage() {
 }
 
 const EC = {
-  m: '🎸 Music',
-  c: '😂 Comedy',
-  a: '🎨 Arts & Books',
-  k: '🫶 Community',
-  s: '⚽ Sports',
-  e: '🛍 Expos & Fairs',
-  f: '🎉 Family & Festive'
+  music: 'Live Music',
+  comedy: 'Standup Comedy',
+  food: 'Food Fest',
+  art: 'Art & Craft',
+  film: 'Film & Cinema',
+  sports: 'Sports & Screening',
+  community: 'Community',
+  nightlife: 'Nightlife',
+  theatre: 'Theatre & Plays',
+  kids: 'Kids & Family',
+  fest: 'Carnival & Fests',
+  business: 'Networking',
+  wellness: 'Wellness',
+  automotive: 'Auto & Motoring'
 };
 
 const FC = {
@@ -5618,7 +5573,7 @@ function renderEvents() {
           </div>
         ` : ''}
         <button type="button" class="btn-event-detail" data-open-detail="${EV.indexOf(e)}">
-          ℹ️ Event Details
+          Details
         </button>
         ${ticketButton}
         <div class="bot">
@@ -5627,10 +5582,10 @@ function renderEvents() {
         </div>
         <div class="sr">
           <button class="sb wa-btn" data-share-wa="${EV.indexOf(e)}">
-            💬 WhatsApp
+            WhatsApp
           </button>
           <button class="sb ig-btn" data-share-ig="${EV.indexOf(e)}">
-            📸 Insta Flyer
+            Instagram
           </button>
         </div>
       </article>
