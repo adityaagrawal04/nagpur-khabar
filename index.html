@@ -3940,94 +3940,85 @@ dialog .btn:hover { color: var(--l); background: #344435; }
   .hero-visual { max-width: min(100%, 460px); margin: 0 auto; }
 }
 
-.hero-event-spotlight { display: none; }
+.hero-side-graphic { display: none; }
 @media (min-width: 1500px) {
-  .hero-event-spotlight {
-    display: block;
+  .hero-side-graphic {
+    display: flex;
     position: absolute;
     z-index: 1;
     top: 50%;
-    width: 190px;
-    padding: 0 0 0 17px;
-    border-left: 1px solid rgba(244, 241, 231, 0.17);
-    color: var(--w);
-    text-decoration: none;
+    width: 184px;
+    height: 218px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: rgba(244, 241, 231, 0.56);
     transform: translateY(-50%);
   }
   .hero-side-left { left: clamp(28px, 5vw, 96px); }
   .hero-side-right { right: clamp(28px, 5vw, 96px); }
-  .hero-spotlight-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 18px;
-    color: var(--l);
-    font: 700 9px/1.2 'Space Grotesk', sans-serif;
-    letter-spacing: 0.15em;
+  .hero-side-caption {
+    color: rgba(244, 241, 231, 0.58);
+    font: 600 9px/1.2 'Space Grotesk', sans-serif;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
   }
-  .hero-spotlight-label::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--o);
-    box-shadow: 0 0 12px rgba(255, 119, 87, 0.55);
-  }
-  .hero-spotlight-date {
-    display: block;
-    margin-bottom: 8px;
-    color: #D6B47B;
-    font: 600 11px/1.3 'Space Grotesk', sans-serif;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .hero-spotlight-title {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--w);
-    font: 600 19px/1.12 'Space Grotesk', sans-serif;
-    letter-spacing: -0.035em;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-  .hero-spotlight-venue {
-    display: block;
-    overflow: hidden;
-    margin-top: 8px;
-    color: #AEB6A9;
-    font: 400 12px/1.4 'Hind', sans-serif;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .hero-spotlight-count {
-    display: block;
-    margin-top: 18px;
-    color: rgba(244, 241, 231, 0.5);
-    font: 500 9px/1.2 'Space Grotesk', sans-serif;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .hero-spotlight-progress {
+  .nagpur-orange {
     position: relative;
-    height: 1px;
-    margin-top: 12px;
-    overflow: hidden;
-    background: rgba(244, 241, 231, 0.15);
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgba(255, 224, 173, 0.72);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #FFE4B5 0 6%, #F49A54 6.5% 9%, transparent 9.5%),
+      repeating-conic-gradient(from 7deg, #F29A54 0deg 43deg, #FFE0AD 44deg 46deg, #E97949 47deg 88deg, #FFE0AD 89deg 91deg);
+    box-shadow: 0 0 0 8px rgba(242, 154, 84, 0.055), 0 14px 34px rgba(0, 0, 0, 0.2);
+    animation: orangeTurn 36s linear infinite;
   }
-  .hero-spotlight-progress::after {
+  .nagpur-orange::before {
     content: '';
     position: absolute;
-    inset: 0 auto 0 0;
-    width: 28%;
-    background: var(--o);
-    animation: spotlightProgress 8s linear infinite;
+    inset: 11px;
+    border: 1px solid rgba(255, 245, 222, 0.55);
+    border-radius: 50%;
   }
-  .hero-spotlight-title, .hero-spotlight-venue { transition: opacity 220ms ease, transform 220ms ease; }
-  .hero-event-spotlight.is-changing .hero-spotlight-title,
-  .hero-event-spotlight.is-changing .hero-spotlight-venue { opacity: 0; transform: translateY(5px); }
-  .hero-event-spotlight:hover .hero-spotlight-title { color: var(--v); }
-  @keyframes spotlightProgress { to { transform: translateX(360%); } }
+  .vinyl-record {
+    position: relative;
+    width: 158px;
+    height: 158px;
+    border: 1px solid rgba(244, 241, 231, 0.2);
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, #344137 0 1px, #1B231D 2px 4px, #2B372E 5px 6px);
+    box-shadow: 0 0 0 8px rgba(244, 241, 231, 0.025), 0 14px 34px rgba(0, 0, 0, 0.24);
+    animation: recordTurn 24s linear infinite;
+  }
+  .vinyl-record::before {
+    content: 'NK';
+    position: absolute;
+    inset: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(244, 241, 231, 0.45);
+    border-radius: 50%;
+    color: #171B16;
+    background: var(--o);
+    font: 700 14px/1 'Space Grotesk', sans-serif;
+    letter-spacing: -0.05em;
+  }
+  .vinyl-record::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #F4F1E7;
+    transform: translate(-50%, -50%);
+  }
+  @keyframes orangeTurn { to { transform: rotate(360deg); } }
+  @keyframes recordTurn { to { transform: rotate(-360deg); } }
 }
 
 </style>
@@ -4065,22 +4056,14 @@ dialog .btn:hover { color: var(--l); background: #344435; }
   <div class="blob b2" aria-hidden="true"></div>
   <div class="blob b3" aria-hidden="true"></div>
 
-  <a class="hero-event-spotlight hero-side-left" id="heroTodaySpotlight" href="#events" aria-label="Today's event in Nagpur">
-    <span class="hero-spotlight-label" id="heroTodayLabel">Today in Nagpur</span>
-    <span class="hero-spotlight-date" id="heroTodayDate">TODAY</span>
-    <strong class="hero-spotlight-title" id="heroTodayTitle">See what's on</strong>
-    <span class="hero-spotlight-venue" id="heroTodayVenue">Nagpur events calendar</span>
-    <span class="hero-spotlight-count" id="heroTodayCount">Community picks</span>
-    <span class="hero-spotlight-progress"></span>
-  </a>
-  <a class="hero-event-spotlight hero-side-right" id="heroNextSpotlight" href="#events" aria-label="Upcoming event in Nagpur">
-    <span class="hero-spotlight-label" id="heroNextLabel">Coming up</span>
-    <span class="hero-spotlight-date" id="heroNextDate">UP NEXT</span>
-    <strong class="hero-spotlight-title" id="heroNextTitle">Find your next plan</strong>
-    <span class="hero-spotlight-venue" id="heroNextVenue">Nagpur events calendar</span>
-    <span class="hero-spotlight-count" id="heroNextCount">Events, picked for you</span>
-    <span class="hero-spotlight-progress"></span>
-  </a>
+  <div class="hero-side-graphic hero-side-left" aria-hidden="true">
+    <div class="nagpur-orange"></div>
+    <span class="hero-side-caption">Orange city</span>
+  </div>
+  <div class="hero-side-graphic hero-side-right" aria-hidden="true">
+    <div class="vinyl-record"></div>
+    <span class="hero-side-caption">Nagpur, on repeat</span>
+  </div>
 
   <!-- Animated Floating City Emojis -->
   <span class="fl f1" title="Nagpur Santra">🍊</span>
@@ -6734,59 +6717,8 @@ function renderCategorySelect(selectId, map, getActive, onSelect) {
   select.addEventListener('change', () => onSelect(select.value));
 }
 
-let heroTodayIndex = 0;
-let heroNextIndex = 0;
-
-function updateHeroSpotlights(animate = false) {
-  const timeInMinutes = value => {
-    const match = String(value || '').match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);
-    if (!match) return Number.MAX_SAFE_INTEGER;
-    let hour = Number(match[1]) % 12;
-    if (match[3].toLowerCase() === 'pm') hour += 12;
-    return hour * 60 + Number(match[2] || 0);
-  };
-  const ordered = events => events.slice().sort((a, b) => a.d.localeCompare(b.d) || timeInMinutes(a.t) - timeInMinutes(b.t));
-  const todayEvents = ordered(EV.filter(event => event.d === todayIso));
-  const upcomingEvents = ordered(EV.filter(event => event.d > todayIso)).slice(0, 5);
-  const todayEvent = todayEvents.length ? todayEvents[heroTodayIndex % todayEvents.length] : null;
-  const nextEvent = upcomingEvents.length ? upcomingEvents[heroNextIndex % upcomingEvents.length] : null;
-
-  const update = (prefix, event, emptyTitle, emptyVenue, detail) => {
-    const panel = $(`hero${prefix}Spotlight`);
-    if (!panel) return;
-    const apply = () => {
-      if (event) {
-        const date = parseDate(event.d);
-        $(`hero${prefix}Date`).textContent = event.d === todayIso
-          ? `TODAY / ${date.mon.toUpperCase()} ${date.day}`
-          : `${date.mon.toUpperCase()} ${date.day}`;
-        $(`hero${prefix}Title`).textContent = event.n;
-        $(`hero${prefix}Venue`).textContent = event.v || 'Nagpur';
-        $(`hero${prefix}Count`).textContent = event.t && !/tba/i.test(event.t) ? `${event.t} / ${detail}` : detail;
-        panel.setAttribute('aria-label', `${event.n}, ${event.v || 'Nagpur'}, ${formatDateDMY(event.d)}`);
-      } else {
-        $(`hero${prefix}Date`).textContent = 'NAGPUR / THIS WEEK';
-        $(`hero${prefix}Title`).textContent = emptyTitle;
-        $(`hero${prefix}Venue`).textContent = emptyVenue;
-        $(`hero${prefix}Count`).textContent = detail;
-      }
-      requestAnimationFrame(() => panel.classList.remove('is-changing'));
-    };
-    if (animate) {
-      panel.classList.add('is-changing');
-      window.setTimeout(apply, 220);
-    } else {
-      apply();
-    }
-  };
-
-  update('Today', todayEvent, 'No listings today', 'Browse upcoming plans', `${todayEvents.length} events today`);
-  update('Next', nextEvent, 'More plans soon', 'Check back for new listings', 'UP NEXT IN NAGPUR');
-}
-
 // Render Event Listings
 function renderEvents() {
-  updateHeroSpotlights();
   const query = $('q').value.toLowerCase().trim();
   const activeMonth = months[currentMonthIdx] || todayIso.slice(0, 7);
 
@@ -6990,15 +6922,6 @@ renderChips('fc', FC, () => foodFilter, k => { foodFilter = k; renderDirectory('
 renderChips('pc', PC, () => placeFilter, k => { placeFilter = k; renderDirectory('pl', PL, placeFilter); });
 
 renderEvents();
-
-if (window.matchMedia('(min-width: 1500px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  window.setInterval(() => {
-    if (document.visibilityState !== 'visible') return;
-    heroTodayIndex++;
-    heroNextIndex++;
-    updateHeroSpotlights(true);
-  }, 8000);
-}
 
 // Defer below-the-fold directory initialization so Initial Paint & LCP have 0ms blocking time
 const scheduleInitialIdle = window.requestIdleCallback || (cb => setTimeout(cb, 40));
