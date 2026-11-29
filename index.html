@@ -8952,12 +8952,13 @@ function openEventDetails(e, triggerEl, ev = null) {
   const posterWrap = $('detPosterWrap');
   const posterImg = $('detPosterImg');
   if (posterWrap && posterImg) {
-    const cardPoster = triggerEl && triggerEl.closest('.card')
-      ? triggerEl.closest('.card').querySelector('.card-poster-thumb img')
-      : null;
-    const cardPosterSrc = cardPoster && cardPoster.naturalWidth > 0
-      ? cardPoster.currentSrc || cardPoster.src
-      : '';
+    const triggerCard = triggerEl && triggerEl.closest ? triggerEl.closest('.card') : null;
+    const eventIndex = EV.indexOf(e);
+    const eventCard = triggerCard || (eventIndex >= 0
+      ? [...document.querySelectorAll('.card[data-event-idx]')].find(card => Number(card.dataset.eventIdx) === eventIndex)
+      : null);
+    const cardPoster = eventCard ? eventCard.querySelector('.card-poster-thumb img') : null;
+    const cardPosterSrc = cardPoster ? cardPoster.currentSrc || cardPoster.src || cardPoster.getAttribute('src') || '' : '';
     const storedPosterSrc = String(e.poster || '').trim();
     const isPosterSource = (src) => safeUrl(src) || /^blob:/i.test(src) || /^\/(?!\/)/.test(src);
     const normalizePosterSource = (src) => /^\/(?!\/)/.test(src) ? new URL(src, window.location.href).href : src;
@@ -8970,6 +8971,7 @@ function openEventDetails(e, triggerEl, ev = null) {
 
     let posterSourceIndex = 0;
     posterWrap.style.display = 'none';
+    posterImg.removeAttribute('src');
     posterImg.loading = 'eager';
     posterImg.alt = `${e.n || 'Event'} poster`;
     const tryNextPoster = () => {
