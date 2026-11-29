@@ -3940,88 +3940,94 @@ dialog .btn:hover { color: var(--l); background: #344435; }
   .hero-visual { max-width: min(100%, 460px); margin: 0 auto; }
 }
 
+.hero-event-spotlight { display: none; }
 @media (min-width: 1500px) {
-  .hero-side-motion {
+  .hero-event-spotlight {
+    display: block;
     position: absolute;
     z-index: 1;
     top: 50%;
-    width: 78px;
-    height: 286px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    color: rgba(244, 241, 231, 0.6);
-    pointer-events: none;
+    width: 190px;
+    padding: 0 0 0 17px;
+    border-left: 1px solid rgba(244, 241, 231, 0.17);
+    color: var(--w);
+    text-decoration: none;
     transform: translateY(-50%);
   }
   .hero-side-left { left: clamp(28px, 5vw, 96px); }
   .hero-side-right { right: clamp(28px, 5vw, 96px); }
-  .hero-side-orbit {
-    position: relative;
-    width: 66px;
-    height: 66px;
-    flex: 0 0 66px;
-    border: 1px solid rgba(217, 229, 188, 0.32);
-    border-radius: 50%;
-    animation: sideOrbitSpin 16s linear infinite;
+  .hero-spotlight-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: var(--l);
+    font: 700 9px/1.2 'Space Grotesk', sans-serif;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
   }
-  .hero-side-orbit::before,
-  .hero-side-orbit::after {
+  .hero-spotlight-label::before {
     content: '';
-    position: absolute;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-  }
-  .hero-side-orbit::before {
-    inset: 9px;
-    border: 1px dashed rgba(217, 229, 188, 0.3);
-  }
-  .hero-side-orbit::after {
-    top: -4px;
-    left: 29px;
-    width: 8px;
-    height: 8px;
     background: var(--o);
-    box-shadow: 0 0 14px rgba(255, 119, 87, 0.58);
+    box-shadow: 0 0 12px rgba(255, 119, 87, 0.55);
   }
-  .hero-side-mark {
-    color: var(--v);
-    font: 700 10px/1.2 'Space Grotesk', sans-serif;
-    letter-spacing: 0.18em;
+  .hero-spotlight-date {
+    display: block;
+    margin-bottom: 8px;
+    color: #D6B47B;
+    font: 600 11px/1.3 'Space Grotesk', sans-serif;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  .hero-side-track-window { width: 100%; height: 128px; overflow: hidden; }
-  .hero-side-track {
-    display: grid;
-    gap: 17px;
-    justify-items: center;
-    animation: sideTickerTravel 14s linear infinite;
+  .hero-spotlight-title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--w);
+    font: 600 19px/1.12 'Space Grotesk', sans-serif;
+    letter-spacing: -0.035em;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
-  .hero-side-track span {
-    color: rgba(244, 241, 231, 0.58);
-    font: 600 9px/1.2 'Space Grotesk', sans-serif;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+  .hero-spotlight-venue {
+    display: block;
+    overflow: hidden;
+    margin-top: 8px;
+    color: #AEB6A9;
+    font: 400 12px/1.4 'Hind', sans-serif;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .hero-side-track span:nth-child(2n) { color: var(--l); }
-  .hero-side-signal {
-    display: flex;
-    height: 58px;
-    align-items: center;
-    gap: 5px;
+  .hero-spotlight-count {
+    display: block;
+    margin-top: 18px;
+    color: rgba(244, 241, 231, 0.5);
+    font: 500 9px/1.2 'Space Grotesk', sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
-  .hero-side-signal i {
-    width: 4px;
-    height: var(--signal-height);
-    border-radius: 99px;
-    background: var(--signal-color, var(--l));
-    transform-origin: center;
-    animation: sideSignalBeat var(--signal-speed, 0.9s) ease-in-out infinite alternate;
+  .hero-spotlight-progress {
+    position: relative;
+    height: 1px;
+    margin-top: 12px;
+    overflow: hidden;
+    background: rgba(244, 241, 231, 0.15);
   }
-  @keyframes sideOrbitSpin { to { transform: rotate(360deg); } }
-  @keyframes sideTickerTravel { to { transform: translateY(-50%); } }
-  @keyframes sideSignalBeat { from { transform: scaleY(0.42); opacity: 0.55; } to { transform: scaleY(1); opacity: 1; } }
+  .hero-spotlight-progress::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 28%;
+    background: var(--o);
+    animation: spotlightProgress 8s linear infinite;
+  }
+  .hero-spotlight-title, .hero-spotlight-venue { transition: opacity 220ms ease, transform 220ms ease; }
+  .hero-event-spotlight.is-changing .hero-spotlight-title,
+  .hero-event-spotlight.is-changing .hero-spotlight-venue { opacity: 0; transform: translateY(5px); }
+  .hero-event-spotlight:hover .hero-spotlight-title { color: var(--v); }
+  @keyframes spotlightProgress { to { transform: translateX(360%); } }
 }
 
 </style>
@@ -4059,24 +4065,22 @@ dialog .btn:hover { color: var(--l); background: #344435; }
   <div class="blob b2" aria-hidden="true"></div>
   <div class="blob b3" aria-hidden="true"></div>
 
-  <div class="hero-side-motion hero-side-left" aria-hidden="true">
-    <span class="hero-side-mark">Local / live</span>
-    <span class="hero-side-orbit"></span>
-    <div class="hero-side-track-window">
-      <div class="hero-side-track">
-        <span>Events</span><span>Open mics</span><span>Meetups</span><span>Live music</span>
-        <span>Events</span><span>Open mics</span><span>Meetups</span><span>Live music</span>
-      </div>
-    </div>
-  </div>
-  <div class="hero-side-motion hero-side-right" aria-hidden="true">
-    <span class="hero-side-mark">Nagpur / MH</span>
-    <div class="hero-side-signal">
-      <i style="--signal-height:18px;--signal-speed:.7s"></i><i style="--signal-height:34px;--signal-speed:.9s;--signal-color:var(--o)"></i><i style="--signal-height:24px;--signal-speed:.6s"></i><i style="--signal-height:48px;--signal-speed:.8s;--signal-color:var(--v)"></i><i style="--signal-height:28px;--signal-speed:.65s"></i><i style="--signal-height:40px;--signal-speed:.95s;--signal-color:var(--o)"></i><i style="--signal-height:16px;--signal-speed:.75s"></i>
-    </div>
-    <span class="hero-side-orbit"></span>
-    <span class="hero-side-mark">Find your scene</span>
-  </div>
+  <a class="hero-event-spotlight hero-side-left" id="heroTodaySpotlight" href="#events" aria-label="Today's event in Nagpur">
+    <span class="hero-spotlight-label" id="heroTodayLabel">Today in Nagpur</span>
+    <span class="hero-spotlight-date" id="heroTodayDate">TODAY</span>
+    <strong class="hero-spotlight-title" id="heroTodayTitle">See what's on</strong>
+    <span class="hero-spotlight-venue" id="heroTodayVenue">Nagpur events calendar</span>
+    <span class="hero-spotlight-count" id="heroTodayCount">Community picks</span>
+    <span class="hero-spotlight-progress"></span>
+  </a>
+  <a class="hero-event-spotlight hero-side-right" id="heroNextSpotlight" href="#events" aria-label="Upcoming event in Nagpur">
+    <span class="hero-spotlight-label" id="heroNextLabel">Coming up</span>
+    <span class="hero-spotlight-date" id="heroNextDate">UP NEXT</span>
+    <strong class="hero-spotlight-title" id="heroNextTitle">Find your next plan</strong>
+    <span class="hero-spotlight-venue" id="heroNextVenue">Nagpur events calendar</span>
+    <span class="hero-spotlight-count" id="heroNextCount">Events, picked for you</span>
+    <span class="hero-spotlight-progress"></span>
+  </a>
 
   <!-- Animated Floating City Emojis -->
   <span class="fl f1" title="Nagpur Santra">🍊</span>
@@ -6730,8 +6734,59 @@ function renderCategorySelect(selectId, map, getActive, onSelect) {
   select.addEventListener('change', () => onSelect(select.value));
 }
 
+let heroTodayIndex = 0;
+let heroNextIndex = 0;
+
+function updateHeroSpotlights(animate = false) {
+  const timeInMinutes = value => {
+    const match = String(value || '').match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/i);
+    if (!match) return Number.MAX_SAFE_INTEGER;
+    let hour = Number(match[1]) % 12;
+    if (match[3].toLowerCase() === 'pm') hour += 12;
+    return hour * 60 + Number(match[2] || 0);
+  };
+  const ordered = events => events.slice().sort((a, b) => a.d.localeCompare(b.d) || timeInMinutes(a.t) - timeInMinutes(b.t));
+  const todayEvents = ordered(EV.filter(event => event.d === todayIso));
+  const upcomingEvents = ordered(EV.filter(event => event.d > todayIso)).slice(0, 5);
+  const todayEvent = todayEvents.length ? todayEvents[heroTodayIndex % todayEvents.length] : null;
+  const nextEvent = upcomingEvents.length ? upcomingEvents[heroNextIndex % upcomingEvents.length] : null;
+
+  const update = (prefix, event, emptyTitle, emptyVenue, detail) => {
+    const panel = $(`hero${prefix}Spotlight`);
+    if (!panel) return;
+    const apply = () => {
+      if (event) {
+        const date = parseDate(event.d);
+        $(`hero${prefix}Date`).textContent = event.d === todayIso
+          ? `TODAY / ${date.mon.toUpperCase()} ${date.day}`
+          : `${date.mon.toUpperCase()} ${date.day}`;
+        $(`hero${prefix}Title`).textContent = event.n;
+        $(`hero${prefix}Venue`).textContent = event.v || 'Nagpur';
+        $(`hero${prefix}Count`).textContent = event.t && !/tba/i.test(event.t) ? `${event.t} / ${detail}` : detail;
+        panel.setAttribute('aria-label', `${event.n}, ${event.v || 'Nagpur'}, ${formatDateDMY(event.d)}`);
+      } else {
+        $(`hero${prefix}Date`).textContent = 'NAGPUR / THIS WEEK';
+        $(`hero${prefix}Title`).textContent = emptyTitle;
+        $(`hero${prefix}Venue`).textContent = emptyVenue;
+        $(`hero${prefix}Count`).textContent = detail;
+      }
+      requestAnimationFrame(() => panel.classList.remove('is-changing'));
+    };
+    if (animate) {
+      panel.classList.add('is-changing');
+      window.setTimeout(apply, 220);
+    } else {
+      apply();
+    }
+  };
+
+  update('Today', todayEvent, 'No listings today', 'Browse upcoming plans', `${todayEvents.length} events today`);
+  update('Next', nextEvent, 'More plans soon', 'Check back for new listings', 'UP NEXT IN NAGPUR');
+}
+
 // Render Event Listings
 function renderEvents() {
+  updateHeroSpotlights();
   const query = $('q').value.toLowerCase().trim();
   const activeMonth = months[currentMonthIdx] || todayIso.slice(0, 7);
 
@@ -6935,6 +6990,15 @@ renderChips('fc', FC, () => foodFilter, k => { foodFilter = k; renderDirectory('
 renderChips('pc', PC, () => placeFilter, k => { placeFilter = k; renderDirectory('pl', PL, placeFilter); });
 
 renderEvents();
+
+if (window.matchMedia('(min-width: 1500px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.setInterval(() => {
+    if (document.visibilityState !== 'visible') return;
+    heroTodayIndex++;
+    heroNextIndex++;
+    updateHeroSpotlights(true);
+  }, 8000);
+}
 
 // Defer below-the-fold directory initialization so Initial Paint & LCP have 0ms blocking time
 const scheduleInitialIdle = window.requestIdleCallback || (cb => setTimeout(cb, 40));
