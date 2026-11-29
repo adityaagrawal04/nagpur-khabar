@@ -4060,6 +4060,71 @@ h2, h3 { line-height: 1.15; }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 
+/* Warm, low-glare palette with a softer editorial contrast. */
+:root {
+  --k: #28312D;
+  --k-alt: #E8E6DE;
+  --k-card: #FCFBF7;
+  --o: #A95F4B;
+  --p: #87977F;
+  --l: #DDE4D6;
+  --v: #C3A878;
+  --y: #78918D;
+  --c: #485850;
+  --w: #F8F6F0;
+  --muted: #747970;
+  --border: rgba(40, 49, 45, 0.16);
+}
+html, body { color: #28312D; background: #F2F0E9; }
+.nav-wrap { background: rgba(246, 244, 237, 0.96); border-bottom: 1px solid rgba(40, 49, 45, 0.12); }
+.brand-link, .nav-links a, .nav-btn { color: #28312D; }
+.nav-links a:hover, .nav-btn:hover { color: #3F5146; background: rgba(78, 96, 80, 0.08); border-color: rgba(78, 96, 80, 0.14); }
+#navSubmitBtn, #navSubmitBtn:hover { color: #FFFDF8 !important; background: #A95F4B !important; border-color: #A95F4B !important; }
+.hero, .fd-s { color: #28312D; background: #E9E8E0; }
+.hero .lead, .lead { color: #515A53; }
+.hero h1 .en, .en { color: #28312D; }
+.badge-pill { color: #53634F; background: rgba(255, 255, 255, 0.52); border-color: rgba(83, 99, 79, 0.24); }
+.hero-stats .stat-pill { color: #49524B; background: rgba(255, 255, 255, 0.55); border-color: rgba(40, 49, 45, 0.14); }
+.hero-stats .stat-pill b { color: #A95F4B; }
+.s, .ev-s, .pl-s { color: #28312D; background: #F2F0E9; border-color: rgba(40, 49, 45, 0.08); }
+.sh p, .category-filter label { color: #656D65; }
+.search-box input, .category-select, .category-select option { color: #28312D; background: #FCFBF7; border-color: rgba(40, 49, 45, 0.2); }
+.search-box input::placeholder { color: #777D74; }
+.search-box input:focus, .category-select:focus-visible { background: #FFFDF8; border-color: #87977F; }
+.months .chip, .chip { color: #39443D; background: #FCFBF7; border-color: rgba(40, 49, 45, 0.16); }
+.chip:hover { color: #39443D; background: #E9EDE5; border-color: #87977F; }
+.chip[aria-pressed=true] { color: #28312D; background: #DDE4D6; border-color: #87977F; }
+.btn, .hero-actions .btn { color: #39443D; background: #FCFBF7; border-color: rgba(40, 49, 45, 0.2); }
+.btn:hover, .hero-actions .btn:hover { color: #28312D; background: #E9EDE5; border-color: #87977F; }
+.btn.f, .hero-actions .btn.f, dialog .btn.f { color: #FFFDF8 !important; background: #A95F4B !important; border-color: #A95F4B !important; }
+.btn.f:hover, .hero-actions .btn.f:hover { background: #95513F !important; border-color: #95513F !important; }
+.card, .card.directory-card { color: #28312D; background: #FCFBF7; border-color: rgba(40, 49, 45, 0.12); border-top-color: #A95F4B; box-shadow: 0 5px 18px rgba(40, 49, 45, 0.08); }
+.card h3, .card p, .card .meta-info, .meta-info { color: #303A34; }
+.card .tag { color: #566952; border-color: rgba(86, 105, 82, 0.3); }
+.apni-section { color: #28312D; background: #E4E7DC; border-color: rgba(40, 49, 45, 0.12); }
+.apni-tag, .apni-headline { color: #28312D; }
+.apni-card, .apni-card.c1, .apni-card.c2, .apni-card.c3 { color: #28312D; background: #F8F7F1; border-color: rgba(40, 49, 45, 0.12); }
+.apni-card h3 { color: #28312D; }
+.apni-card p { color: #5A625B; }
+.apni-card-num, .apni-card-link { color: #8E5947; }
+.apni-disclaimer-box { color: #515A53; background: rgba(255, 255, 255, 0.5); border-color: rgba(40, 49, 45, 0.13); }
+.apni-disclaimer-box strong { color: #28312D; }
+.foot { color: #F8F6F0; background: #303A35; border-top-color: rgba(255, 255, 255, 0.1); }
+.foot .brand, .foot .foot-links a { color: #F8F6F0; }
+.foot .disclaimer-text { color: #D1D5CE; }
+.visitor-counter-badge { color: #F8F6F0; background: #39443E; border-color: rgba(221, 228, 214, 0.3); box-shadow: none; }
+.vc-label, .vc-sub { color: #D1D5CE; }
+.vc-pulse { background: #A5B394; box-shadow: none; animation: none; }
+dialog:not(.scene-dossier-dialog), .scene-dossier-dialog { color: #28312D; background: #F8F6F0 !important; border-color: rgba(40, 49, 45, 0.18) !important; box-shadow: 0 18px 48px rgba(35, 42, 38, 0.18) !important; }
+.dossier-header-bar { background: #E9E8E0; border-bottom-color: rgba(40, 49, 45, 0.12); }
+dialog h2, dialog h3 { color: #28312D; }
+dialog .dialog-close { color: #39443D; background: #E8E6DE; }
+@media (max-width: 768px) {
+  .nav-wrap { background: rgba(246, 244, 237, 0.98); }
+  .nav-links a, .nav-btn { color: #28312D !important; }
+  #navSubmitBtn { color: #FFFDF8 !important; background: #A95F4B !important; }
+}
+
 </style>
 </head>
 <body>
