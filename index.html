@@ -1754,6 +1754,7 @@ footer.foot {
   height: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center center;
   display: block;
   transition: transform 0.3s ease;
 }
@@ -8457,12 +8458,21 @@ function openEventDetails(e, triggerEl, ev = null) {
   const posterWrap = $('detPosterWrap');
   const posterImg = $('detPosterImg');
   if (posterWrap && posterImg) {
-    if (e.poster) {
-      posterImg.src = e.poster;
+    const cardPoster = triggerEl && triggerEl.closest('.card')
+      ? triggerEl.closest('.card').querySelector('.card-poster-thumb img')
+      : null;
+    const posterSrc = safeUrl(e.poster) || (cardPoster ? cardPoster.currentSrc || cardPoster.src : '');
+    if (posterSrc) {
+      posterImg.onload = () => { posterWrap.style.display = 'block'; };
+      posterImg.onerror = () => {
+        posterWrap.style.display = 'none';
+        posterImg.removeAttribute('src');
+      };
       posterWrap.style.display = 'block';
+      posterImg.src = posterSrc;
     } else {
       posterWrap.style.display = 'none';
-      posterImg.src = '';
+      posterImg.removeAttribute('src');
     }
   }
 
