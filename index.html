@@ -8955,19 +8955,33 @@ function openEventDetails(e, triggerEl, ev = null) {
     const cardPoster = triggerEl && triggerEl.closest('.card')
       ? triggerEl.closest('.card').querySelector('.card-poster-thumb img')
       : null;
-    const posterSrc = safeUrl(e.poster) || (cardPoster ? cardPoster.currentSrc || cardPoster.src : '');
-    if (posterSrc) {
-      posterImg.onload = () => { posterWrap.style.display = 'block'; };
-      posterImg.onerror = () => {
+    const cardPosterSrc = cardPoster && cardPoster.naturalWidth > 0
+      ? cardPoster.currentSrc || cardPoster.src
+      : '';
+    const storedPosterSrc = safeUrl(e.poster);
+    const rawPosterSources = [cardPosterSrc, storedPosterSrc, cardPoster ? cardPoster.currentSrc || cardPoster.src : ''];
+    const posterSources = rawPosterSources.flatMap(src => {
+      if (!src) return [];
+      const driveId = src.match(/^https?:\/\/drive\.google\.com\/file\/d\/([^/]+)/i)?.[1];
+      return driveId ? [`https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`, src] : [src];
+    }).filter((src, index, all) => safeUrl(src) && all.indexOf(src) === index);
+
+    let posterSourceIndex = 0;
+    posterWrap.style.display = 'none';
+    posterImg.loading = 'eager';
+    posterImg.alt = `${e.n || 'Event'} poster`;
+    const tryNextPoster = () => {
+      if (posterSourceIndex >= posterSources.length) {
         posterWrap.style.display = 'none';
         posterImg.removeAttribute('src');
-      };
-      posterWrap.style.display = 'block';
-      posterImg.src = posterSrc;
-    } else {
-      posterWrap.style.display = 'none';
-      posterImg.removeAttribute('src');
-    }
+        return;
+      }
+      posterImg.src = posterSources[posterSourceIndex++];
+    };
+    posterImg.onload = () => { posterWrap.style.display = 'block'; };
+    posterImg.onerror = tryNextPoster;
+    if (posterSources.length) tryNextPoster();
+    else posterImg.removeAttribute('src');
   }
 
   const p = parseDate(e.d);
