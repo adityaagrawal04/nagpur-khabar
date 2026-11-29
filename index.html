@@ -5355,7 +5355,7 @@ h2, h3 { line-height: 1.15; }
         <span class="apni-card-num">03 / COMMUNITY FIRST</span>
         <h3>Got something happening?</h3>
         <p>Send it in. Event submissions are reviewed before listing. Organisers remain responsible for their event, tickets, changes and cancellations.</p>
-        <a href="#events" class="apni-card-link">Explore events ↗</a>
+        <a href="#events" id="communitySubmitTrigger" class="apni-card-link">Submit an event ↗</a>
       </div>
     </div>
 
@@ -7144,6 +7144,7 @@ document.querySelectorAll('.logo-icon').forEach(el => {
 if ($('navSubmitBtn')) $('navSubmitBtn').onclick = () => openEventForm(null);
 if ($('heroSubmitBtn')) $('heroSubmitBtn').onclick = () => openEventForm(null);
 if ($('footerSubmitTrigger')) $('footerSubmitTrigger').onclick = () => openEventForm(null);
+if ($('communitySubmitTrigger')) $('communitySubmitTrigger').onclick = e => openEventForm(null, e);
 if ($('authenticatedAdminFab')) $('authenticatedAdminFab').onclick = openAdminPanel;
 
 $('adminLoginCloseBtn').onclick = closeAdminLoginDialog;
