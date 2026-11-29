@@ -1557,6 +1557,53 @@ h2 em {
   gap: 10px;
   margin-bottom: 28px;
 }
+.category-filter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: min(100%, 360px);
+  margin-bottom: 24px;
+}
+.category-filter label {
+  color: var(--muted);
+  font: 700 12px/1.3 'Space Grotesk', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.category-select {
+  appearance: none;
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 42px 9px 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: var(--k-card);
+  color: var(--w);
+  box-shadow: 2px 2px 0 var(--border);
+  font: 700 16px 'Baloo 2', 'Hind', sans-serif;
+  cursor: pointer;
+}
+.category-filter::after {
+  content: '';
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--v);
+  border-bottom: 2px solid var(--v);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.category-select:focus-visible {
+  outline: 3px solid var(--v);
+  outline-offset: 3px;
+}
+.category-select option {
+  background: var(--k-card);
+  color: var(--w);
+}
 .chip {
   border: 1.5px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.05);
@@ -3626,8 +3673,13 @@ dialog h2 {
       <button class="chip" id="nx" aria-label="Next month">Next ›</button>
     </div>
 
-    <!-- Category Filter Chips -->
-    <div class="chips" id="ec"><button class="chip active" data-cat="" aria-pressed="true">✨ All (39)</button><button class="chip" data-cat="music" aria-pressed="false">Live Music (3)</button><button class="chip" data-cat="comedy" aria-pressed="false">Standup Comedy (1)</button><button class="chip" data-cat="food" aria-pressed="false">Food Fest (1)</button><button class="chip" data-cat="art" aria-pressed="false">Art & Craft (8)</button><button class="chip" data-cat="sports" aria-pressed="false">Sports & Screening (1)</button><button class="chip" data-cat="community" aria-pressed="false">Community & Social (1)</button><button class="chip" data-cat="theatre" aria-pressed="false">Theatre & Plays (1)</button></div>
+    <!-- Event category filter -->
+    <div class="category-filter">
+      <label for="ec">Filter events by category</label>
+      <select class="category-select" id="ec" aria-label="Filter events by category">
+        <option value="">All events</option>
+      </select>
+    </div>
 
     <!-- Events Grid (Prerendered for instant first paint and zero layout shift) -->
     <div class="grid" id="el">
@@ -6197,6 +6249,19 @@ function renderChips(containerId, map, getActive, onSelect) {
   });
 }
 
+function renderCategorySelect(selectId, map, getActive, onSelect) {
+  const select = $(selectId);
+  select.innerHTML = '';
+  [['', '✨ All events'], ...Object.entries(map)].forEach(([key, label]) => {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = label;
+    select.appendChild(option);
+  });
+  select.value = getActive();
+  select.addEventListener('change', () => onSelect(select.value));
+}
+
 // Render Event Listings
 let isInitialEventsRender = true;
 
@@ -6397,7 +6462,7 @@ $('mt').onclick = e => {
 $('q').oninput = () => renderEvents();
 
 // Filter Chips Setup
-renderChips('ec', EC, () => eventFilter, k => { eventFilter = k; renderEvents(); });
+renderCategorySelect('ec', EC, () => eventFilter, k => { eventFilter = k; renderEvents(); });
 renderChips('fc', FC, () => foodFilter, k => { foodFilter = k; renderDirectory('fl', FD, foodFilter); });
 renderChips('pc', PC, () => placeFilter, k => { placeFilter = k; renderDirectory('pl', PL, placeFilter); });
 
@@ -6529,11 +6594,9 @@ function initDeepLinks() {
       renderEvents();
     }
     if (cat && typeof eventFilter !== 'undefined') {
-      eventFilter = cat;
+      eventFilter = getCanonicalCat(cat);
+      $('ec').value = eventFilter;
       renderEvents();
-      document.querySelectorAll('#ec .chip').forEach(c => {
-        c.classList.toggle('active', c.getAttribute('data-cat') === cat);
-      });
     }
     if (eventKey) {
       const idx = EV.findIndex(e => e.k === eventKey || e.k === decodeURIComponent(eventKey));
