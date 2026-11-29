@@ -1153,13 +1153,13 @@ h1 {
 }
 .radar-stage-card {
   position: relative;
-  background: radial-gradient(circle at 50% 30%, rgba(38, 28, 62, 0.8), rgba(16, 13, 26, 0.96));
-  border: 1.5px solid rgba(198, 255, 61, 0.3);
-  border-radius: 26px;
-  padding: 20px 18px 16px;
-  box-shadow: 0 24px 60px rgba(0,0,0,0.65), 0 0 35px rgba(255, 107, 43, 0.2), inset 0 0 25px rgba(198, 255, 61, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: radial-gradient(ellipse at 50% 45%, rgba(40, 31, 62, 0.72), rgba(15, 12, 25, 0.98) 72%);
+  border: 1px solid rgba(167, 243, 208, 0.22);
+  border-radius: 28px;
+  padding: 20px 20px 16px;
+  box-shadow: 0 22px 54px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06), 0 0 32px rgba(167, 243, 208, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   overflow: hidden;
 }
 .stage-top-bar {
@@ -1194,9 +1194,9 @@ h1 {
 }
 .stage-radar-wrap {
   position: relative;
-  width: 250px;
-  height: 250px;
-  margin: 14px auto 8px;
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  margin: 16px auto 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1204,51 +1204,54 @@ h1 {
 .sonar-ring {
   position: absolute;
   border-radius: 50%;
-  border: 1px dashed rgba(198, 255, 61, 0.25);
+  border: 1px solid rgba(167, 243, 208, 0.18);
   pointer-events: none;
 }
-.sonar-ring-1 { width: 85px; height: 85px; animation: ringRotate 24s linear infinite; }
-.sonar-ring-2 { width: 165px; height: 165px; border-color: rgba(0, 229, 255, 0.28); animation: ringRotateReverse 32s linear infinite; }
-.sonar-ring-3 { width: 240px; height: 240px; border-color: rgba(255, 107, 43, 0.3); border-style: solid; }
+.sonar-ring-1 { width: 112px; height: 112px; border-color: rgba(167, 243, 208, 0.34); animation: sonarPulse 3.6s ease-out infinite; }
+.sonar-ring-2 { width: 184px; height: 184px; border-color: rgba(196, 181, 253, 0.24); animation: sonarPulse 3.6s 1.2s ease-out infinite; }
+.sonar-ring-3 { width: 258px; height: 258px; border-color: rgba(255, 255, 255, 0.12); }
 .sonar-crosshair-h {
   position: absolute;
   left: 0; right: 0; top: 50%; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(198,255,61,0.2) 20%, rgba(198,255,61,0.2) 80%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(167,243,208,0.14) 20%, rgba(167,243,208,0.14) 80%, transparent);
 }
 .sonar-crosshair-v {
   position: absolute;
   top: 0; bottom: 0; left: 50%; width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(198,255,61,0.2) 20%, rgba(198,255,61,0.2) 80%, transparent);
+  background: linear-gradient(180deg, transparent, rgba(167,243,208,0.14) 20%, rgba(167,243,208,0.14) 80%, transparent);
 }
 .sonar-beam {
   position: absolute;
-  width: 240px;
-  height: 240px;
+  width: 258px;
+  height: 258px;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, rgba(198, 255, 61, 0.12) 320deg, rgba(198, 255, 61, 0.45) 360deg);
-  animation: radarSweep 4s linear infinite;
+  background: conic-gradient(from 0deg, transparent 0deg 344deg, rgba(167, 243, 208, 0.04) 352deg, rgba(167, 243, 208, 0.2) 359deg, transparent 360deg);
+  animation: radarSweep 8s linear infinite;
   pointer-events: none;
 }
+@keyframes sonarPulse {
+  0% { transform: scale(0.82); opacity: 0.72; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
 @keyframes radarSweep { to { transform: rotate(360deg); } }
-@keyframes ringRotate { to { transform: rotate(360deg); } }
-@keyframes ringRotateReverse { to { transform: rotate(-360deg); } }
 
 /* Center 3D Zero Mile Pod */
 .zero-mile-pod {
   position: relative;
   z-index: 5;
-  width: 80px;
-  height: 80px;
-  background: linear-gradient(145deg, #2A223E, #141022);
-  border: 2px solid var(--l);
+  width: 88px;
+  height: 88px;
+  background: radial-gradient(circle at 35% 25%, #35294d, #141022 72%);
+  border: 1.5px solid rgba(167, 243, 208, 0.92);
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 25px rgba(198, 255, 61, 0.45), inset 0 0 15px rgba(198, 255, 61, 0.2);
+  box-shadow: 0 0 28px rgba(167, 243, 208, 0.24), inset 0 0 20px rgba(167, 243, 208, 0.1);
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+  animation: podGlow 3.4s ease-in-out infinite;
 }
 .zero-mile-pod:hover {
   transform: scale(1.18);
@@ -1271,35 +1274,50 @@ h1 {
 }
 .pod-orange {
   position: absolute;
-  top: -22px;
-  font-size: 26px;
-  filter: drop-shadow(0 6px 12px rgba(255, 107, 43, 0.6));
-  animation: bounceOrange 3s ease-in-out infinite;
+  top: -20px;
+  font-size: 24px;
+  filter: drop-shadow(0 5px 10px rgba(255, 107, 43, 0.42));
+  animation: bounceOrange 3.8s ease-in-out infinite;
 }
 @keyframes bounceOrange {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-8px) rotate(12deg) scale(1.08); }
+  50% { transform: translateY(-6px) rotate(8deg) scale(1.04); }
+}
+@keyframes podGlow {
+  0%, 100% { box-shadow: 0 0 22px rgba(167, 243, 208, 0.18), inset 0 0 16px rgba(167, 243, 208, 0.08); }
+  50% { box-shadow: 0 0 34px rgba(167, 243, 208, 0.34), inset 0 0 22px rgba(167, 243, 208, 0.14); }
 }
 
 /* Orbiting Scene Badges */
-.orbit-badge {
+.orbit-badges {
   position: absolute;
-  z-index: 6;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+}
+.orbit-badges-top { top: 8px; }
+.orbit-badges-bottom { bottom: 8px; }
+.orbit-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  background: rgba(22, 17, 34, 0.92);
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
-  padding: 4px 11px;
+  min-height: 30px;
+  padding: 5px 9px;
+  background: rgba(20, 17, 31, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 99px;
   font-family: 'Baloo 2', sans-serif;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-  backdrop-filter: blur(8px);
-  animation: floatOrbitBadge 5s ease-in-out infinite;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.28);
+  backdrop-filter: blur(10px);
+  animation: floatOrbitBadge 7s ease-in-out infinite;
   transition: all 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
   text-decoration: none;
 }
@@ -1308,14 +1326,14 @@ h1 {
   border-color: var(--l);
   color: var(--l);
 }
-.ob-1 { top: 6px; left: -14px; border-color: rgba(255, 61, 139, 0.5); animation-delay: 0s; }
-.ob-2 { top: 12px; right: -18px; border-color: rgba(0, 229, 255, 0.5); animation-delay: -1.4s; }
-.ob-3 { bottom: 14px; left: -18px; border-color: rgba(255, 107, 43, 0.5); animation-delay: -2.8s; }
-.ob-4 { bottom: 8px; right: -12px; border-color: rgba(198, 255, 61, 0.5); animation-delay: -4.2s; }
+.ob-1 { border-color: rgba(196, 181, 253, 0.48); animation-delay: 0s; }
+.ob-2 { border-color: rgba(167, 243, 208, 0.48); animation-delay: -1.7s; }
+.ob-3 { border-color: rgba(253, 186, 116, 0.48); animation-delay: -3.4s; }
+.ob-4 { border-color: rgba(186, 230, 253, 0.48); animation-delay: -5.1s; }
 
 @keyframes floatOrbitBadge {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  50% { transform: translateY(-3px); }
 }
 
 /* Bottom Equalizer and Ticker */
@@ -3665,10 +3683,14 @@ dialog h2 {
           </div>
 
           <!-- Orbiting Interactive Scene Hotspots -->
-          <a href="#events" class="orbit-badge ob-1">🎸 Live Gigs Tonight</a>
-          <a href="#food" class="orbit-badge ob-2">☕ Specialty Roasts &amp; Poha</a>
-          <a href="#places" class="orbit-badge ob-3">🐅 Tiger Safaris</a>
-          <a href="#events" class="orbit-badge ob-4">🎭 Art &amp; Lit Fairs</a>
+          <div class="orbit-badges orbit-badges-top">
+            <a href="#events" class="orbit-badge ob-1">🎸 Live Gigs Tonight</a>
+            <a href="#food" class="orbit-badge ob-2">☕ Specialty Roasts &amp; Poha</a>
+          </div>
+          <div class="orbit-badges orbit-badges-bottom">
+            <a href="#places" class="orbit-badge ob-3">🐅 Tiger Safaris</a>
+            <a href="#events" class="orbit-badge ob-4">🎭 Art &amp; Lit Fairs</a>
+          </div>
         </div>
 
         <div class="stage-footer">
