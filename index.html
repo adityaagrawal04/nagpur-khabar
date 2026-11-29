@@ -5338,13 +5338,13 @@ dialog .btn:hover { color: var(--l); background: #333D47; }
     <div class="foot-top-row">
       <div style="display:flex;align-items:center;gap:12px;margin:8px 0;">
         <img src="logo.png" alt="Nagpur Khabar" width="84" height="44" style="height:44px;width:auto;background:#fff;padding:3px 8px;border-radius:10px;border:2px solid #000;box-shadow:3px 3px 0 var(--v);">
-        <span class="brand" style="margin:0;font-size:18px;">Nagpur Khabar • <span style="color:var(--o);">Zero Mile Scene</span></span>
+        <span class="brand" style="margin:0;font-size:18px;">Nagpur Khabar</span>
       </div>
-      <div class="visitor-counter-badge" title="Live visitor counter (starts at 7,000)">
+      <div class="visitor-counter-badge" title="Nagpur Khabar community count">
         <span class="vc-pulse"></span>
-        <span class="vc-label">Live Visitor Counter:</span>
+        <span class="vc-label">Community count:</span>
         <span class="vc-odometer">
-          <span class="visitor-count-value">7,000</span>
+          <span class="visitor-count-value">7,844</span>
         </span>
         <span class="vc-sub">Nagpurkars & counting</span>
       </div>
@@ -5358,7 +5358,7 @@ dialog .btn:hover { color: var(--l); background: #333D47; }
       <a href="#admin" id="footerAdminTrigger" onclick="openAdminPanel(event);return false;" style="color:rgba(255,255,255,0.45);font-size:12.5px;">⚙ Admin Desk</a>
     </div>
     <p class="disclaimer-text">
-      Nagpur Khabar: Listings are compiled from public event and venue pages. Dates, prices, hours and entry rules change, so check with the organiser or venue before you go.
+      Event and venue details can change. Please confirm timings, prices and entry rules with the organiser or venue before you visit.
     </p>
 
     <p style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:14px;">
@@ -6620,10 +6620,10 @@ document.addEventListener('click', e => {
   }
 });
 
-// Visitor counter logic (starts at 7,000 and increments live)
+// Community count baseline; increments locally in this browser.
 function getVisitorCount(shouldIncrement = false) {
   const STORAGE_KEY = 'nk_visitor_counter_val';
-  const BASE_COUNT = 7000;
+  const BASE_COUNT = 7844;
   let val = parseInt(localStorage.getItem(STORAGE_KEY), 10);
   if (isNaN(val) || val < BASE_COUNT) {
     val = BASE_COUNT;
@@ -8712,7 +8712,7 @@ async function generateEventFlyer(event) {
 
   ctx.fillStyle = '#C4B5FD';
   ctx.font = "700 28px 'Space Grotesk', monospace";
-  ctx.fillText('🔗 nagpurkhabar.in • Zero Mile Scene', 70, 1225);
+  ctx.fillText('🔗 nagpurkhabar.in • Nagpur, Maharashtra', 70, 1225);
 
   return new Promise(resolve => {
     canvas.toBlob(blob => {
