@@ -1056,16 +1056,21 @@ h1 {
 
 .en {
   display: block;
-  font-size: clamp(34px, 4.5vw, 60px);
-  letter-spacing: 0.03em;
-  -webkit-text-stroke: 2.5px var(--w);
-  color: transparent;
-  margin-top: -0.05em;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  line-height: 1;
+  color: var(--w);
+  -webkit-text-stroke: 0;
+  margin-top: 0;
 }
 .en span {
   display: inline-block;
   cursor: default;
-  transition: all 0.25s cubic-bezier(0.3, 2, 0.5, 1);
+  transform-origin: center bottom;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.3, 2, 0.5, 1), text-shadow 0.25s ease;
   animation: letterDrop 0.8s backwards cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 .en span:nth-child(1) { animation-delay: 0.1s; }
@@ -1083,7 +1088,7 @@ h1 {
 }
 
 @keyframes letterDrop {
-  from { opacity: 0; transform: translateY(-70px) rotate(15deg); }
+  from { opacity: 0; transform: translateY(-42px) rotate(8deg) scale(0.9); }
 }
 
 .lead {
@@ -1102,6 +1107,41 @@ h1 {
   gap: 10px;
   margin-bottom: 16px;
   animation: popIn 0.8s 0.45s backwards;
+}
+.hero-actions .btn {
+  min-height: 48px;
+  padding: 10px 18px;
+  border-width: 1.5px;
+  font-size: 15px;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.55);
+}
+.hero-actions .btn.f {
+  border-color: var(--v);
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.7);
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 4px;
+}
+.hero-stats .stat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(13, 11, 20, 0.42);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  line-height: 1.25;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-stats .stat-pill b {
+  color: var(--l);
+  font: 800 19px/1 'Space Grotesk', sans-serif;
 }
 
 /* Animated Zero Mile Hologram / Radar Stage */
@@ -3305,7 +3345,7 @@ dialog h2 {
     line-height: 1.05;
   }
   .hero h1 .en {
-    font-size: clamp(30px, 8.5vw, 38px);
+    font-size: clamp(30px, 8.5vw, 40px);
     line-height: 1.1;
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -3313,6 +3353,9 @@ dialog h2 {
   .hero .lead { font-size: 14.5px; line-height: 1.45; margin-bottom: 16px; max-width: 100%; }
   .hero-actions { flex-direction: column; width: 100%; gap: 10px; }
   .hero-actions .btn { width: 100%; justify-content: center; font-size: 15px; padding: 11px 16px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 14px; }
+  .hero-stats .stat-pill { min-width: 0; min-height: 60px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 8px; font-size: 11px; }
+  .hero-stats .stat-pill b { font-size: 18px; }
   #heroSubmitBtn { display: none; }
   .card:hover { transform: none; }
   .must { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 20px; }
@@ -3589,7 +3632,7 @@ dialog h2 {
       </div>
 
       <div class="hero-stats">
-        <div class="stat-pill"><b>17</b> Events this month</div>
+        <div class="stat-pill"><b>17</b> Upcoming events</div>
         <div class="stat-pill"><b>23</b> Food spots</div>
         <div class="stat-pill"><b>16</b> Weekend places</div>
       </div>
@@ -6203,7 +6246,7 @@ function renderStats() {
   if (stEl) {
     if (stEl.classList.contains('hero-stats')) {
       stEl.innerHTML = `
-        <div class="stat-pill"><b>${activeEventsCount}</b> Events this month</div>
+        <div class="stat-pill"><b>${activeEventsCount}</b> Upcoming events</div>
         <div class="stat-pill"><b>${FD.length}</b> Food spots</div>
         <div class="stat-pill"><b>${PL.length}</b> Weekend places</div>
       `;
