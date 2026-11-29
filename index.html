@@ -8958,13 +8958,15 @@ function openEventDetails(e, triggerEl, ev = null) {
     const cardPosterSrc = cardPoster && cardPoster.naturalWidth > 0
       ? cardPoster.currentSrc || cardPoster.src
       : '';
-    const storedPosterSrc = safeUrl(e.poster);
+    const storedPosterSrc = String(e.poster || '').trim();
+    const isPosterSource = (src) => safeUrl(src) || /^blob:/i.test(src) || /^\/(?!\/)/.test(src);
+    const normalizePosterSource = (src) => /^\/(?!\/)/.test(src) ? new URL(src, window.location.href).href : src;
     const rawPosterSources = [cardPosterSrc, storedPosterSrc, cardPoster ? cardPoster.currentSrc || cardPoster.src : ''];
     const posterSources = rawPosterSources.flatMap(src => {
       if (!src) return [];
       const driveId = src.match(/^https?:\/\/drive\.google\.com\/file\/d\/([^/]+)/i)?.[1];
       return driveId ? [`https://drive.google.com/thumbnail?id=${driveId}&sz=w1600`, src] : [src];
-    }).filter((src, index, all) => safeUrl(src) && all.indexOf(src) === index);
+    }).map(normalizePosterSource).filter((src, index, all) => isPosterSource(src) && all.indexOf(src) === index);
 
     let posterSourceIndex = 0;
     posterWrap.style.display = 'none';
