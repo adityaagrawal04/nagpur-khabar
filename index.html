@@ -3940,6 +3940,90 @@ dialog .btn:hover { color: var(--l); background: #344435; }
   .hero-visual { max-width: min(100%, 460px); margin: 0 auto; }
 }
 
+@media (min-width: 1500px) {
+  .hero-side-motion {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    width: 78px;
+    height: 286px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    color: rgba(244, 241, 231, 0.6);
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+  .hero-side-left { left: clamp(28px, 5vw, 96px); }
+  .hero-side-right { right: clamp(28px, 5vw, 96px); }
+  .hero-side-orbit {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    flex: 0 0 66px;
+    border: 1px solid rgba(217, 229, 188, 0.32);
+    border-radius: 50%;
+    animation: sideOrbitSpin 16s linear infinite;
+  }
+  .hero-side-orbit::before,
+  .hero-side-orbit::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+  }
+  .hero-side-orbit::before {
+    inset: 9px;
+    border: 1px dashed rgba(217, 229, 188, 0.3);
+  }
+  .hero-side-orbit::after {
+    top: -4px;
+    left: 29px;
+    width: 8px;
+    height: 8px;
+    background: var(--o);
+    box-shadow: 0 0 14px rgba(255, 119, 87, 0.58);
+  }
+  .hero-side-mark {
+    color: var(--v);
+    font: 700 10px/1.2 'Space Grotesk', sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .hero-side-track-window { width: 100%; height: 128px; overflow: hidden; }
+  .hero-side-track {
+    display: grid;
+    gap: 17px;
+    justify-items: center;
+    animation: sideTickerTravel 14s linear infinite;
+  }
+  .hero-side-track span {
+    color: rgba(244, 241, 231, 0.58);
+    font: 600 9px/1.2 'Space Grotesk', sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .hero-side-track span:nth-child(2n) { color: var(--l); }
+  .hero-side-signal {
+    display: flex;
+    height: 58px;
+    align-items: center;
+    gap: 5px;
+  }
+  .hero-side-signal i {
+    width: 4px;
+    height: var(--signal-height);
+    border-radius: 99px;
+    background: var(--signal-color, var(--l));
+    transform-origin: center;
+    animation: sideSignalBeat var(--signal-speed, 0.9s) ease-in-out infinite alternate;
+  }
+  @keyframes sideOrbitSpin { to { transform: rotate(360deg); } }
+  @keyframes sideTickerTravel { to { transform: translateY(-50%); } }
+  @keyframes sideSignalBeat { from { transform: scaleY(0.42); opacity: 0.55; } to { transform: scaleY(1); opacity: 1; } }
+}
+
 </style>
 </head>
 <body>
@@ -3974,6 +4058,25 @@ dialog .btn:hover { color: var(--l); background: #344435; }
   <div class="blob b1" aria-hidden="true"></div>
   <div class="blob b2" aria-hidden="true"></div>
   <div class="blob b3" aria-hidden="true"></div>
+
+  <div class="hero-side-motion hero-side-left" aria-hidden="true">
+    <span class="hero-side-mark">Local / live</span>
+    <span class="hero-side-orbit"></span>
+    <div class="hero-side-track-window">
+      <div class="hero-side-track">
+        <span>Events</span><span>Open mics</span><span>Meetups</span><span>Live music</span>
+        <span>Events</span><span>Open mics</span><span>Meetups</span><span>Live music</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-side-motion hero-side-right" aria-hidden="true">
+    <span class="hero-side-mark">Nagpur / MH</span>
+    <div class="hero-side-signal">
+      <i style="--signal-height:18px;--signal-speed:.7s"></i><i style="--signal-height:34px;--signal-speed:.9s;--signal-color:var(--o)"></i><i style="--signal-height:24px;--signal-speed:.6s"></i><i style="--signal-height:48px;--signal-speed:.8s;--signal-color:var(--v)"></i><i style="--signal-height:28px;--signal-speed:.65s"></i><i style="--signal-height:40px;--signal-speed:.95s;--signal-color:var(--o)"></i><i style="--signal-height:16px;--signal-speed:.75s"></i>
+    </div>
+    <span class="hero-side-orbit"></span>
+    <span class="hero-side-mark">Find your scene</span>
+  </div>
 
   <!-- Animated Floating City Emojis -->
   <span class="fl f1" title="Nagpur Santra">🍊</span>
