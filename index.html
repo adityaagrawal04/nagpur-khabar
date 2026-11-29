@@ -1223,6 +1223,60 @@ h1 {
   margin: 8px auto 4px;
   perspective: 900px;
 }
+.event-route {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.event-route path {
+  fill: none;
+  stroke-linecap: round;
+}
+.event-route-base {
+  stroke: rgba(196, 181, 253, 0.22);
+  stroke-width: 2;
+  stroke-dasharray: 2 9;
+}
+.event-route-flow {
+  stroke: rgba(167, 243, 208, 0.88);
+  stroke-width: 2;
+  stroke-dasharray: 2 18;
+  animation: routeFlow 2.8s linear infinite;
+}
+.event-route-stop {
+  fill: var(--o);
+  stroke: #171224;
+  stroke-width: 3;
+}
+.event-route-stop.stop-mint { fill: var(--l); }
+.event-route-stop.stop-lavender { fill: var(--v); }
+.event-route-dot {
+  fill: #fff;
+  stroke: var(--l);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 7px rgba(167, 243, 208, 0.9));
+}
+.event-float-icon {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 13px;
+  background: rgba(25, 19, 39, 0.94);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  font-size: 20px;
+  animation: iconDrift 3.6s ease-in-out infinite;
+}
+.event-float-music { top: 66px; right: 2px; color: var(--o); animation-delay: -0.8s; }
+.event-float-book { bottom: 64px; left: 3px; color: var(--l); animation-delay: -2.1s; }
+.event-float-spark { top: 36px; left: 23px; width: 27px; height: 27px; color: var(--v); font-size: 17px; animation-delay: -1.4s; }
 .event-ticket {
   position: absolute;
   display: flex;
@@ -1381,17 +1435,24 @@ h1 {
   0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.94); }
   50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
 }
+@keyframes routeFlow { to { stroke-dashoffset: -40; } }
+@keyframes iconDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+  50% { transform: translate3d(3px, -10px, 0) rotate(7deg); }
+}
 @keyframes eventFrontFloat {
   0%, 100% { transform: rotate(-2deg) translateY(0); }
-  50% { transform: rotate(-1deg) translateY(-5px); }
+  25% { transform: rotate(0deg) translateY(-10px); }
+  50% { transform: rotate(2deg) translateY(-4px); }
+  75% { transform: rotate(-1deg) translateY(-13px); }
 }
 @keyframes eventBackFloat {
   0%, 100% { transform: rotate(5deg) translateY(0); }
-  50% { transform: rotate(6deg) translateY(-4px); }
+  50% { transform: rotate(9deg) translate(16px, -12px); }
 }
 @keyframes eventMiddleFloat {
   0%, 100% { transform: rotate(-5deg) translateY(0); }
-  50% { transform: rotate(-4deg) translateY(4px); }
+  50% { transform: rotate(-9deg) translate(-14px, 12px); }
 }
 
 /* Buttons */
@@ -3685,6 +3746,22 @@ dialog h2 {
         </div>
 
         <div class="event-ticket-scene">
+          <svg class="event-route" viewBox="0 0 350 292" preserveAspectRatio="none" aria-hidden="true">
+            <path class="event-route-base" d="M18 228 C72 200 50 84 130 70 S235 89 318 38"></path>
+            <path class="event-route-flow" d="M18 228 C72 200 50 84 130 70 S235 89 318 38"></path>
+            <circle class="event-route-stop" cx="18" cy="228" r="5"></circle>
+            <circle class="event-route-stop stop-mint" cx="130" cy="70" r="5"></circle>
+            <circle class="event-route-stop stop-lavender" cx="318" cy="38" r="5"></circle>
+            <circle class="event-route-dot" r="4">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M18 228 C72 200 50 84 130 70 S235 89 318 38"></animateMotion>
+            </circle>
+            <circle class="event-route-dot" r="3" opacity="0.8">
+              <animateMotion begin="-3.5s" dur="7s" repeatCount="indefinite" path="M18 228 C72 200 50 84 130 70 S235 89 318 38"></animateMotion>
+            </circle>
+          </svg>
+          <span class="event-float-icon event-float-spark">&#10022;</span>
+          <span class="event-float-icon event-float-music">&#9835;</span>
+          <span class="event-float-icon event-float-book">&#9813;</span>
           <div class="event-ticket event-ticket-back">
             <span class="event-ticket-icon">&#127925;</span>
             <span class="event-ticket-copy"><span>On stage</span><strong>Open mics &amp; live music</strong></span>
