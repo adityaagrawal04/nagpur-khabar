@@ -96,9 +96,11 @@ function formatDateDMY(d) {
       if (Array.isArray(list)) {
         NK.loaded = true;
         if (list.length) {
-          const isSame = EV.length === list.length && EV.every((e, idx) => e.n === list[idx].n && e.d === list[idx].d && e.v === list[idx].v && e.u === list[idx].u && e.p === list[idx].p);
+          const defaultPosters = new Map(DEFAULT_EVENTS.filter((e) => e.poster).map((e) => [e.k, e.poster]));
+          const sharedEvents = list.map((e) => e.poster || !defaultPosters.has(e.k) ? e : { ...e, poster: defaultPosters.get(e.k) });
+          const isSame = EV.length === sharedEvents.length && EV.every((e, idx) => e.n === sharedEvents[idx].n && e.d === sharedEvents[idx].d && e.v === sharedEvents[idx].v && e.u === sharedEvents[idx].u && e.p === sharedEvents[idx].p && e.poster === sharedEvents[idx].poster);
           if (!isSame) {
-            EV.length = 0; EV.push(...list); EV.sort((a, b) => a.d.localeCompare(b.d));
+            EV.length = 0; EV.push(...sharedEvents); EV.sort((a, b) => a.d.localeCompare(b.d));
             recalculateMonths(); renderEvents(); renderStats(); updateQueueBadge(); updateSchemaJsonLd();
             if (getToken() && typeof renderAdminList === 'function') renderAdminList($('adminFilterInput') ? $('adminFilterInput').value : '');
           } else {
