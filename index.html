@@ -4188,6 +4188,17 @@ h2, h3 { line-height: 1.15; }
 .dossier-overview .matrix-sub { color: #59645a !important; font: 400 13px/1.45 system-ui, sans-serif !important; }
 .dossier-overview .matrix-link { color: #a84e2d !important; font: 550 13px system-ui, sans-serif !important; }
 .dossier-overview .dossier-actions { gap: 8px; }
+.event-share-options {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 10px;
+  background: #f4e6d2; border: 1px solid #e5d0b3; border-radius: 9px;
+}
+.event-share-options[hidden] { display: none !important; }
+.event-share-options button {
+  min-height: 38px; padding: 8px 13px; color: #252923; background: #fffaf1;
+  border: 1px solid #d8b995; border-radius: 7px; font: 550 13px system-ui, sans-serif;
+  cursor: pointer;
+}
+.event-share-options button:hover { background: #f3d8b8; }
 .dossier-primary-btn, .dossier-secondary-btn {
   min-height: 40px; padding: 9px 14px; border-radius: 8px;
   box-shadow: none !important; transform: none !important; font: 600 13px system-ui, sans-serif !important;
@@ -5828,8 +5839,8 @@ h2, h3 { line-height: 1.15; }
         <a id="detRegisterBtn" class="dossier-primary-btn" href="https://nagpurkhabar.in/#events" target="_blank" rel="noopener">
           Register / More info ↗
         </a>
-        <button type="button" id="detShareBtn" class="dossier-secondary-btn">
-          Share event
+        <button type="button" id="detShareBtn" class="dossier-secondary-btn" aria-expanded="false" aria-controls="eventShareOptions">
+          Share
         </button>
         <div class="cal-dropdown-wrap">
           <button type="button" id="detCalendarBtn" class="dossier-secondary-btn">
@@ -5840,6 +5851,11 @@ h2, h3 { line-height: 1.15; }
             <button type="button" id="calIcsBtn">Download .ICS (Apple/Outlook)</button>
           </div>
         </div>
+        </div>
+        <div id="eventShareOptions" class="event-share-options" hidden>
+          <button type="button" id="shareEventWhatsApp">WhatsApp</button>
+          <button type="button" id="shareEventOther">Other apps</button>
+          <button type="button" id="copyEventLink">Copy link</button>
         </div>
       </div>
 
@@ -9314,11 +9330,65 @@ attachBackdropClose($('adminDialog'), closeAdminDialog);
 attachBackdropClose($('eventFormDialog'), closeEventFormDialog);
 attachBackdropClose($('shareDialog'), closeShareDialog);
 
-// Share action from Dossier Modal
-$('detShareBtn').onclick = () => {
-  if (activeDetailEvent) {
-    triggerShareFlow(activeDetailEvent);
+// Share action from the event dossier
+const getEventShareUrl = (event) => {
+  const key = String(event && event.k || '').trim();
+  return key
+    ? `https://nagpurkhabar.in/?e=${encodeURIComponent(key)}`
+    : 'https://nagpurkhabar.in/#events';
+};
+
+const copyShareText = async (value) => {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch (_) {
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    return copied;
   }
+};
+
+$('detShareBtn').onclick = () => {
+  const options = $('eventShareOptions');
+  if (!activeDetailEvent || !options) return;
+  const open = options.hidden;
+  options.hidden = !open;
+  $('detShareBtn').setAttribute('aria-expanded', String(open));
+};
+
+$('shareEventWhatsApp').onclick = () => {
+  if (!activeDetailEvent) return;
+  const url = getEventShareUrl(activeDetailEvent);
+  const text = `Check out ${activeDetailEvent.n} in Nagpur: ${url}`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+};
+
+$('shareEventOther').onclick = async () => {
+  if (!activeDetailEvent) return;
+  const url = getEventShareUrl(activeDetailEvent);
+  const shareData = { title: activeDetailEvent.n, text: `Event details on Nagpur Khabar`, url };
+  if (navigator.share) {
+    try { await navigator.share(shareData); } catch (error) { if (error.name !== 'AbortError') triggerToast('Unable to open sharing options.'); }
+  } else if (await copyShareText(`${shareData.title} — ${shareData.text}: ${url}`)) {
+    triggerToast('Event link copied. You can paste it into any app.');
+  } else {
+    triggerToast(url);
+  }
+};
+
+$('copyEventLink').onclick = async () => {
+  if (!activeDetailEvent) return;
+  const url = getEventShareUrl(activeDetailEvent);
+  if (await copyShareText(url)) triggerToast('Event link copied.');
+  else triggerToast(url);
 };
 
 // Add to Calendar Toggle & Functions
