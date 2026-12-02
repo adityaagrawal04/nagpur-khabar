@@ -6,7 +6,7 @@
 
 ## 1. Supabase (10 min)
 1. supabase.com > New project.
-2. SQL Editor: run `supabase/schema.sql`, then `supabase/seed.sql` (loads your 42 current events).
+2. SQL Editor: run `supabase/schema.sql`, then `supabase/seed.sql` (loads your 42 current events). Re-run `supabase/schema.sql` after code updates that add database functions or tables; admin login requires the `admin_login_attempts` table and `consume_admin_login_attempt` function.
 3. Project Settings > API: copy the Project URL and the **service_role** key (secret; never put it in index.html).
 
 ## 2. Add the files to your repo
