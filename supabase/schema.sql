@@ -1,4 +1,34 @@
 -- Run once in Supabase: SQL Editor > New query > paste > Run (safe to run again)
+-- Persistent admin-login throttling (shared by all serverless instances)
+create table if not exists admin_login_attempts (
+  key text primary key,
+  window_started_at timestamptz not null default now(),
+  attempts int not null default 0
+);
+alter table admin_login_attempts enable row level security;
+
+create or replace function consume_admin_login_attempt(_key text) returns boolean
+language plpgsql security definer set search_path = public as $
+declare
+  attempt_count int;
+begin
+  delete from admin_login_attempts where window_started_at < now() - interval '1 day';
+  insert into admin_login_attempts (key, window_started_at, attempts)
+  values (_key, now(), 1)
+  on conflict (key) do update
+    set window_started_at = case
+          when admin_login_attempts.window_started_at < now() - interval '15 minutes' then now()
+          else admin_login_attempts.window_started_at
+        end,
+        attempts = case
+          when admin_login_attempts.window_started_at < now() - interval '15 minutes' then 1
+          else admin_login_attempts.attempts + 1
+        end
+  returning attempts into attempt_count;
+  return attempt_count <= 5;
+end $;
+revoke all on function consume_admin_login_attempt(text) from public, anon, authenticated;
+
 create table if not exists events (
   id bigint generated always as identity primary key,
   pos int not null default 0,
