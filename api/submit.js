@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { sb, json } from './_lib/db.js';
+import { matchesImageType } from './_lib/image.js';
 const str = (v, n) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, n) : undefined);
 
 async function sendEmailAlert(data) {
@@ -41,7 +42,18 @@ export async function POST(request) {
   let b; try { b = await request.json(); } catch { return json({ error: 'bad json' }, 400); }
   if (b.website) return json({ ok: true }); // honeypot
   const data = { d: str(b.d, 10), n: str(b.n, 120), c: 'mcakesf'.includes(b.c) && b.c ? b.c : 'k', v: str(b.v, 160), p: str(b.p, 60) || 'Free Entry', t: str(b.t, 40) || 'Time TBA', det: str(b.det, 1500), org: str(b.org, 100), phone: str(b.phone, 30), promo: str(b.promo, 40), discount: str(b.discount, 120), u: /^https?:\/\//i.test(b.u || '') ? str(b.u, 400) : undefined, pv: str(b.pv, 40) };
-  if (typeof b.poster === 'string' && b.poster.length < 700000 && /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(b.poster)) data.poster = b.poster;
+  if (typeof b.poster === 'string' && b.poster.length) {
+    if (/^https?:\/\//i.test(b.poster)) {
+      data.poster = b.poster.slice(0, 400);
+    } else {
+      const match = b.poster.match(/^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/]+={0,2})$/i);
+      if (!match || b.poster.length >= 700000) return json({ error: 'Poster must be a valid image under 512 KB.' }, 400);
+      const bytes = Buffer.from(match[2], 'base64');
+      if (bytes.length > 512 * 1024 || !matchesImageType(bytes, match[1].toLowerCase()))
+        return json({ error: 'Poster must be a valid image under 512 KB.' }, 400);
+      data.poster = b.poster;
+    }
+  }
   if (!data.n || !data.v || !/^\d{4}-\d{2}-\d{2}$/.test(data.d || '')) return json({ error: 'Name, date and venue are required.' }, 400);
   Object.keys(data).forEach((k) => data[k] === undefined && delete data[k]);
   const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
