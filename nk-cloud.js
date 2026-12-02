@@ -405,8 +405,12 @@ function formatDateDMY(d) {
     createEventShareText = (ev) => _txt(ev) + (ev && ev.k ? '\n🔗 https://nagpurkhabar.in/?e=' + ev.k : '');
   }
   const openLinked = () => {
-    const k = new URLSearchParams(location.search).get('e'); if (!k) return;
-    const ev = EV.find((x) => x.k === k); if (ev) openEventDetails(ev, null);
+    const hashKey = new URLSearchParams(location.hash.replace(/^#/, '')).get('event');
+    const queryKey = new URLSearchParams(location.search).get('e');
+    const k = hashKey || queryKey;
+    if (!k) return;
+    const ev = EV.find((x) => x.k === k);
+    if (ev) openEventDetails(ev, null);
   };
   loadEvents().then(openLinked);
   loadDirectory();
