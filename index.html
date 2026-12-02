@@ -6951,7 +6951,9 @@ function renderEvents() {
       if (match[3].toLowerCase() === 'pm') hour += 12;
       return hour * 60 + Number(match[2] || 0);
     };
-    return a.d.localeCompare(b.d) || timeInMinutes(a.t) - timeInMinutes(b.t);
+    const featuredKey = '2026-12-13-devfest-nagpur-2026-the-startup-edition-3';
+    const featuredOrder = Number(b.k === featuredKey) - Number(a.k === featuredKey);
+    return featuredOrder || a.d.localeCompare(b.d) || timeInMinutes(a.t) - timeInMinutes(b.t);
   });
 
   $('when').textContent = query ? 'Filtered Search Results' : (activeMonth === todayIso.slice(0, 7) ? 'Happening This Month' : 'Coming Up in Nagpur');
