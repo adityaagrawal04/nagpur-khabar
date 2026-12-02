@@ -9133,7 +9133,10 @@ function openEventDetails(e, triggerEl, ev = null) {
     detailReturnUrl = location.pathname + location.search + location.hash;
     history.pushState({ nkEvent: e.k }, '', `#event=${encodeURIComponent(e.k)}`);
   } else {
-    detailReturnUrl = location.pathname + location.search;
+    const returnUrl = new URL(location.href);
+    returnUrl.searchParams.delete('e');
+    returnUrl.hash = '';
+    detailReturnUrl = returnUrl.pathname + returnUrl.search;
   }
 
   // Save current exact scroll position to prevent ANY jumping to top
