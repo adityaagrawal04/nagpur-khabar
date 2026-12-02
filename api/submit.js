@@ -47,10 +47,10 @@ export async function POST(request) {
       data.poster = b.poster.slice(0, 400);
     } else {
       const match = b.poster.match(/^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/]+={0,2})$/i);
-      if (!match || b.poster.length >= 700000) return json({ error: 'Poster must be a valid image under 512 KB.' }, 400);
+      if (!match || b.poster.length >= 1450000) return json({ error: 'Poster must be a valid image under 1 MB.' }, 400);
       const bytes = Buffer.from(match[2], 'base64');
-      if (bytes.length > 512 * 1024 || !matchesImageType(bytes, match[1].toLowerCase()))
-        return json({ error: 'Poster must be a valid image under 512 KB.' }, 400);
+      if (bytes.length > 1024 * 1024 || !matchesImageType(bytes, match[1].toLowerCase()))
+        return json({ error: 'Poster must be a valid image under 1 MB.' }, 400);
       data.poster = b.poster;
     }
   }

@@ -5812,9 +5812,9 @@ h2, h3 { line-height: 1.15; }
       </label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;">
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File (Max 500 KB):</label>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File (Max 1 MB):</label>
           <input type="file" id="formPosterFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="font-size:13px;color:var(--muted);background:none;border:none;padding:0;">
-          <span style="font-size:11px;color:var(--y);display:block;margin-top:2px;font-weight:600;">JPG, PNG, WebP • Max 500 KB</span>
+          <span style="font-size:11px;color:var(--y);display:block;margin-top:2px;font-weight:600;">JPG, PNG, WebP • Max 1 MB</span>
         </div>
         <div>
           <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Or Image URL:</label>
@@ -5899,9 +5899,9 @@ h2, h3 { line-height: 1.15; }
       </label>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;">
         <div>
-          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File (Max 500 KB):</label>
+          <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Upload Image File (Max 1 MB):</label>
           <input type="file" id="dirImgFileInput" accept="image/png,image/jpeg,image/webp,image/gif" style="font-size:13px;color:var(--muted);background:none;border:none;padding:0;">
-          <span style="font-size:11px;color:var(--y);display:block;margin-top:2px;font-weight:600;">JPG, PNG, WebP • Max 500 KB</span>
+          <span style="font-size:11px;color:var(--y);display:block;margin-top:2px;font-weight:600;">JPG, PNG, WebP • Max 1 MB</span>
         </div>
         <div>
           <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Or Direct Image URL:</label>
@@ -7881,10 +7881,10 @@ $('dirItemCancelBtn').onclick = closeDirItemModal;
 $('dirImgFileInput').onchange = e => {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
-  const maxSizeBytes = 500 * 1024;
+  const maxSizeBytes = 1024 * 1024;
   if (file.size > maxSizeBytes) {
     const sizeKb = Math.round(file.size / 1024);
-    alert(`Selected image (${sizeKb} KB) exceeds the 500 KB limit.\nPlease select an image file under 500 KB.`);
+    alert(`Selected image (${sizeKb} KB) exceeds the 1 MB limit.\nPlease select an image file under 1 MB.`);
     e.target.value = '';
     return;
   }
@@ -8562,10 +8562,10 @@ if ($('formPosterFileInput')) {
   $('formPosterFileInput').onchange = e => {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
-    const maxSizeBytes = 500 * 1024;
+    const maxSizeBytes = 1024 * 1024;
     if (file.size > maxSizeBytes) {
       const sizeKb = Math.round(file.size / 1024);
-      alert(`Selected file (${sizeKb} KB) exceeds the 500 KB limit.\nPlease select an image file under 500 KB.`);
+      alert(`Selected file (${sizeKb} KB) exceeds the 1 MB limit.\nPlease select an image file under 1 MB.`);
       e.target.value = '';
       return;
     }

@@ -49,4 +49,4 @@ Shared links look like `nagpurkhabar.in/?e=<event-key>` and open that event dire
 - WhatsApp Channels have no posting API: keep using the Admin Desk "WhatsApp Broadcast" copy button.
 - View and share counts are indicative (a determined person can inflate them). Admins' own views and bots are skipped.
 - Food and Places CMS changes sync to Supabase (`directory_items`) so all visitors see updates immediately.
-- Posters uploaded as files are compressed client-side and stored inside the event/directory record; keep external poster URLs or compressed files under ~700 KB.
+- Posters uploaded as files are compressed client-side and stored inside the event/directory record; keep external poster URLs or compressed files under 1 MB.
