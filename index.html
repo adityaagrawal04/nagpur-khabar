@@ -9117,6 +9117,7 @@ $('shareWhatsAppWebBtn').onclick = () => {
 // =========================================================================
 let activeDetailEvent = null;
 let posterLoadVersion = 0;
+let detailReturnUrl = '';
 savedScrollY = 0;
 
 function openEventDetails(e, triggerEl, ev = null) {
@@ -9124,6 +9125,17 @@ function openEventDetails(e, triggerEl, ev = null) {
     if (ev.preventDefault) ev.preventDefault();
     if (ev.stopPropagation) ev.stopPropagation();
   }
+  // Save the route before opening so closing the dossier restores the page.
+  const requestedEventKey = new URLSearchParams(location.hash.replace(/^#/, '')).get('event');
+  const queryEventKey = new URLSearchParams(location.search).get('e');
+  const isDirectEventUrl = requestedEventKey === e.k || queryEventKey === e.k;
+  if (!isDirectEventUrl) {
+    detailReturnUrl = location.pathname + location.search + location.hash;
+    history.pushState({ nkEvent: e.k }, '', `#event=${encodeURIComponent(e.k)}`);
+  } else {
+    detailReturnUrl = location.pathname + location.search;
+  }
+
   // Save current exact scroll position to prevent ANY jumping to top
   savedScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
   activeDetailEvent = e;
@@ -9287,6 +9299,10 @@ function closeDetailDialog() {
   if (!dlg || !dlg.open) return;
   const targetY = savedScrollY;
   dlg.close();
+  if (detailReturnUrl) {
+    history.replaceState(history.state, '', detailReturnUrl);
+    detailReturnUrl = '';
+  }
 
   // Instant scroll lock to the clicked card
   window.scrollTo({ top: targetY, behavior: 'instant' });
@@ -9334,7 +9350,7 @@ attachBackdropClose($('shareDialog'), closeShareDialog);
 const getEventShareUrl = (event) => {
   const key = String(event && event.k || '').trim();
   return key
-    ? `https://nagpurkhabar.in/?e=${encodeURIComponent(key)}`
+    ? `https://nagpurkhabar.in/#event=${encodeURIComponent(key)}`
     : 'https://nagpurkhabar.in/#events';
 };
 
