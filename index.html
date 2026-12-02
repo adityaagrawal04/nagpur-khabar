@@ -2734,6 +2734,63 @@ dialog h2 {
   flex-direction: column;
   gap: 22px;
 }
+.dossier-overview {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.82fr) minmax(0, 1.18fr);
+  gap: 24px;
+  align-items: start;
+}
+.dossier-overview-details {
+  grid-column: 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.dossier-overview:not(.has-poster) .dossier-overview-details {
+  grid-column: 1 / -1;
+}
+.dossier-poster-frame {
+  width: 100%;
+  margin: 0 !important;
+  border: 1px solid rgba(245, 242, 233, 0.2) !important;
+  border-radius: 14px !important;
+  background: #171B16 !important;
+  overflow: hidden;
+  align-self: start;
+}
+.dossier-poster-frame img {
+  display: block;
+  width: 100%;
+  max-height: min(64vh, 520px) !important;
+  object-fit: contain;
+}
+.dossier-overview .dossier-matrix {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dossier-overview .dossier-actions {
+  gap: 9px;
+}
+@media (max-width: 700px) {
+  .dossier-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .dossier-overview-details,
+  .dossier-overview:not(.has-poster) .dossier-overview-details {
+    grid-column: 1;
+  }
+  .dossier-poster-frame {
+    max-width: 480px;
+    justify-self: center;
+  }
+  .dossier-poster-frame img {
+    max-height: 42vh !important;
+  }
+  .dossier-overview .dossier-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 
 .dossier-badge-row {
   display: flex;
@@ -5605,12 +5662,13 @@ h2, h3 { line-height: 1.15; }
 
     <!-- Main Dossier Content -->
     <div class="dossier-body">
-      <!-- Official Event Poster View (Displays uploaded artwork / flyer) -->
-      <div id="detPosterWrap" style="display:none;margin-bottom:20px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,0.14);box-shadow:0 12px 32px rgba(0,0,0,0.7);background:#0D0B14;text-align:center;">
-        <img id="detPosterImg" src="" alt="Official Event Poster" style="width:100%;max-height:460px;object-fit:contain;background:#0D0B14;display:block;">
-      </div>
-
-      <!-- Hero Event Title Block -->
+      <div class="dossier-overview">
+        <!-- Event poster -->
+        <div id="detPosterWrap" class="dossier-poster-frame" style="display:none;">
+          <img id="detPosterImg" src="" alt="Event poster">
+        </div>
+        <div class="dossier-overview-details">
+          <!-- Event title and summary -->
       <div class="dossier-hero">
         <div class="dossier-badge-row">
           <span class="dossier-date-badge" id="detDateBadge">📅 20 NOV • FRIDAY</span>
@@ -5681,13 +5739,14 @@ h2, h3 { line-height: 1.15; }
             <button type="button" id="calIcsBtn">Download .ICS (Apple/Outlook)</button>
           </div>
         </div>
+        </div>
       </div>
 
       <!-- Nagpur Khabar Curated Intel: The Lowdown & Pro Tips -->
       <div class="dossier-intel-box">
         <div class="intel-header">
           <span class="intel-icon">📝</span>
-          <h3>The City Lowdown</h3>
+          <h3>About this event</h3>
         </div>
         <p id="detDescription" class="intel-content"></p>
 
@@ -8984,8 +9043,10 @@ function openEventDetails(e, triggerEl, ev = null) {
     }).map(normalizePosterSource).filter((src, index, all) => isPosterSource(src) && all.indexOf(src) === index);
 
     const posterRequest = ++posterLoadVersion;
+    const posterOverview = posterWrap.closest('.dossier-overview');
     let posterSourceIndex = 0;
     posterWrap.style.display = 'none';
+    if (posterOverview) posterOverview.classList.remove('has-poster');
     posterImg.removeAttribute('src');
     posterImg.loading = 'eager';
     posterImg.alt = `${e.n || 'Event'} poster`;
@@ -8993,12 +9054,17 @@ function openEventDetails(e, triggerEl, ev = null) {
       if (posterRequest !== posterLoadVersion) return;
       if (posterSourceIndex >= posterSources.length) {
         posterWrap.style.display = 'none';
+        if (posterOverview) posterOverview.classList.remove('has-poster');
         posterImg.removeAttribute('src');
         return;
       }
       posterImg.src = posterSources[posterSourceIndex++];
     };
-    posterImg.onload = () => { if (posterRequest === posterLoadVersion) posterWrap.style.display = 'block'; };
+    posterImg.onload = () => {
+      if (posterRequest !== posterLoadVersion) return;
+      posterWrap.style.display = 'block';
+      if (posterOverview) posterOverview.classList.add('has-poster');
+    };
     posterImg.onerror = tryNextPoster;
     if (posterSources.length) tryNextPoster();
     else posterImg.removeAttribute('src');
