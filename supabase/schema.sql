@@ -28,6 +28,7 @@ begin
   return attempt_count <= 5;
 end $;
 revoke all on function consume_admin_login_attempt(text) from public, anon, authenticated;
+grant execute on function consume_admin_login_attempt(text) to service_role;
 
 create table if not exists events (
   id bigint generated always as identity primary key,
