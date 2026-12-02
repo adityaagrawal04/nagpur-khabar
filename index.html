@@ -6567,6 +6567,7 @@ const CC = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const safeUrl = u => /^(https?:\/\/|data:image\/(png|jpe?g|webp|gif);base64,)/i.test(String(u || '').trim()) ? String(u).trim() : '';
+const safeLink = u => { try { const url = new URL(String(u || '').trim()); return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : ''; } catch { return ''; } };
 const maps = s => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s + ' Nagpur');
 
 const now = new Date();
@@ -6814,8 +6815,9 @@ function renderEvents() {
     const p = parseDate(e.d);
     const catName = (EC[e.c] || 'Event').split(' ').slice(1).join(' ');
     const catColor = CC[e.c] || '#C4B5FD';
-    const ticketButton = e.u
-      ? `<a class="tk" href="${e.u}" target="_blank" rel="noopener">Book on ${e.pv || 'Official Site'} ↗</a>`
+    const ticketUrl = safeLink(e.u);
+    const ticketButton = ticketUrl
+      ? `<a class="tk" href="${esc(ticketUrl)}" target="_blank" rel="noopener">Book on ${esc(e.pv || 'Official Site')} ↗</a>`
       : `<a class="tk ghost" href="https://www.google.com/search?q=${encodeURIComponent(e.n + ' Nagpur tickets')}" target="_blank" rel="noopener">Find Info & Tickets ↗</a>`;
 
     return `
@@ -9024,8 +9026,9 @@ function openEventDetails(e, triggerEl, ev = null) {
   // Matrix Card 3: Host / Organiser
   const orgName = e.org || 'Nagpur Community Organisers';
   $('detOrgName').textContent = orgName;
-  if (e.u && (e.u.includes('oclf') || (!e.u.includes('district') && !e.u.includes('bookmyshow')))) {
-    $('detOrgLinkWrap').innerHTML = `<a href="${e.u}" target="_blank" rel="noopener" style="color:var(--o);font-size:13px;text-decoration:underline;">${e.u.replace(/^https?:\/\//, '').replace(/\/$/, '')} ↗</a>`;
+  const eventUrl = safeLink(e.u);
+  if (eventUrl && (eventUrl.includes('oclf') || (!eventUrl.includes('district') && !eventUrl.includes('bookmyshow')))) {
+    $('detOrgLinkWrap').innerHTML = `<a href="${esc(eventUrl)}" target="_blank" rel="noopener" style="color:var(--o);font-size:13px;text-decoration:underline;">${esc(eventUrl.replace(/^https?:\/\//, '').replace(/\/$/, ''))} ↗</a>`;
   } else {
     $('detOrgLinkWrap').innerHTML = '<span style="color:var(--muted);font-size:13px;">Curated for Nagpur Khabar</span>';
   }
@@ -9044,8 +9047,8 @@ function openEventDetails(e, triggerEl, ev = null) {
 
   // Booking / Registration Button
   const regBtn = $('detRegisterBtn');
-  if (e.u) {
-    regBtn.href = e.u;
+  if (safeLink(e.u)) {
+    regBtn.href = safeLink(e.u);
     regBtn.textContent = e.pv ? `⚡ Book Passes on ${e.pv} ↗` : '⚡ Register on Official Site ↗';
     regBtn.style.display = 'inline-flex';
   } else {
