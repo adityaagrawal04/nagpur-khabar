@@ -4121,7 +4121,109 @@ h2, h3 { line-height: 1.15; }
 }
 
 </style>
-</head>
+<style id="event-popup-editorial">
+.scene-dossier-dialog {
+  width: min(980px, calc(100vw - 28px)) !important;
+  max-height: min(92dvh, 900px) !important;
+  border: 1px solid #424b4b !important; border-radius: 18px !important;
+  background: #202629 !important; color: #f1f0e9 !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.42) !important;
+}
+.dossier-wrapper { min-height: 0; }
+.dossier-header-bar {
+  min-height: 62px; padding: 12px 20px;
+  background: #191f22 !important; border-bottom: 1px solid #394244 !important;
+}
+.dossier-logo-circle {
+  width: 30px; height: 30px; border-radius: 7px;
+  background: transparent !important; color: #f1f0e9 !important;
+  border: 1px solid #64716e !important; box-shadow: none !important;
+  font: 700 14px system-ui, sans-serif !important;
+}
+.dossier-title-main { font: 650 14px system-ui, sans-serif !important; letter-spacing: .07em; }
+.dossier-title-sub { font: 500 10px system-ui, sans-serif !important; letter-spacing: .1em; color: #aeb8b2 !important; }
+.dossier-live-pill { display: none !important; }
+.dossier-tags { padding-right: 42px; }
+.dossier-cat-pill {
+  padding: 0 !important; border: 0 !important; background: none !important;
+  color: #bbc6bf !important; font: 600 12px system-ui, sans-serif !important;
+}
+.dossier-close-btn {
+  top: 12px; right: 14px; width: 34px; height: 34px;
+  background: transparent !important; border: 1px solid #586260 !important;
+  box-shadow: none !important; font: 500 18px system-ui, sans-serif !important;
+}
+.dossier-close-btn:hover { transform: none !important; background: #2d3638 !important; }
+.dossier-body { padding: 24px clamp(18px, 3.6vw, 36px); gap: 24px; }
+.dossier-overview { grid-template-columns: minmax(240px, .78fr) minmax(0, 1.22fr); gap: 28px; }
+.dossier-overview-details { gap: 16px; }
+.dossier-poster-frame {
+  border-color: #465153 !important; border-radius: 10px !important;
+  background: #171d20 !important; box-shadow: none !important;
+}
+.dossier-poster-frame img { max-height: min(68vh, 560px) !important; }
+.dossier-badge-row { gap: 8px; margin-bottom: 12px; }
+.dossier-date-badge, .dossier-time-badge, .dossier-price-badge {
+  padding: 0; border: 0; border-radius: 0; background: none !important;
+  color: #b8c2bc !important; font: 550 12px system-ui, sans-serif !important; letter-spacing: .02em;
+}
+.dossier-date-badge::after, .dossier-time-badge::after { content: "·"; margin-left: 8px; color: #687371; }
+.dossier-title {
+  margin: 0 0 8px; color: #f4f2eb !important;
+  font: 650 clamp(27px, 3.3vw, 38px)/1.12 system-ui, sans-serif !important; letter-spacing: -.035em;
+}
+.dossier-subtitle { color: #b9c2bd !important; font: 400 15px/1.55 system-ui, sans-serif; }
+.dossier-overview .dossier-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.dossier-overview .matrix-card {
+  justify-content: flex-start; gap: 5px; min-width: 0; padding: 12px 0;
+  background: transparent !important; border: 0 !important; border-top: 1px solid #3b4547 !important;
+  border-radius: 0 !important; transform: none !important;
+}
+.dossier-overview .matrix-card:first-child { grid-column: 1 / -1; }
+.dossier-overview .matrix-label {
+  color: #9eaaa4 !important; font: 550 11px system-ui, sans-serif !important;
+  letter-spacing: .04em; text-transform: none; opacity: 1;
+}
+.dossier-overview .matrix-val { color: #f0efe8 !important; font: 600 15px/1.4 system-ui, sans-serif !important; }
+.dossier-overview .matrix-sub { color: #aeb8b2 !important; font: 400 13px/1.45 system-ui, sans-serif !important; }
+.dossier-overview .matrix-link { color: #f2a16e !important; font: 550 13px system-ui, sans-serif !important; }
+.dossier-overview .dossier-actions { gap: 8px; }
+.dossier-primary-btn, .dossier-secondary-btn {
+  min-height: 40px; padding: 9px 14px; border-radius: 8px;
+  box-shadow: none !important; transform: none !important; font: 600 13px system-ui, sans-serif !important;
+}
+.dossier-primary-btn { color: #191f22 !important; background: #f2a16e !important; border: 1px solid #f2a16e !important; }
+.dossier-primary-btn:hover { background: #ffb17f !important; }
+.dossier-secondary-btn { color: #e6e9e2 !important; background: transparent !important; border: 1px solid #596362 !important; }
+.dossier-secondary-btn:hover { color: #fff !important; background: #2a3335 !important; }
+#detPromoWrap {
+  background: #252d30 !important; border: 1px solid #596362 !important;
+  border-radius: 10px !important; box-shadow: none !important; margin: 0 !important; padding: 12px 14px !important;
+}
+.dossier-intel-box {
+  gap: 10px; padding: 20px 0 0; background: transparent !important;
+  border: 0 !important; border-top: 1px solid #3b4547 !important; border-radius: 0 !important;
+}
+.intel-icon, .intel-tips-grid { display: none !important; }
+.intel-header h3 { color: #f1f0e9 !important; font: 600 20px system-ui, sans-serif !important; letter-spacing: -.02em; }
+.intel-content { color: #c6cec8 !important; font: 400 15px/1.7 system-ui, sans-serif; }
+.dossier-footer-note { border-top: 1px solid #3b4547; padding-top: 18px; }
+.hotline-card { background: #252d30 !important; border: 1px solid #465153 !important; border-radius: 10px !important; padding: 14px 16px; }
+.hotline-card strong { color: #e8e9e1 !important; font: 600 14px system-ui, sans-serif !important; }
+.hotline-card p { color: #aeb8b2 !important; font: 400 13px/1.5 system-ui, sans-serif; }
+.hotline-btn { border-radius: 7px; padding: 7px 11px; font: 550 12px system-ui, sans-serif; }
+@media (max-width: 700px) {
+  .dossier-header-bar { padding: 10px 14px; }
+  .dossier-body { padding: 16px; gap: 20px; }
+  .dossier-overview { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .dossier-overview-details, .dossier-overview:not(.has-poster) .dossier-overview-details { grid-column: 1; }
+  .dossier-poster-frame { max-width: 100%; }
+  .dossier-poster-frame img { max-height: 42vh !important; }
+  .dossier-overview .dossier-matrix { grid-template-columns: minmax(0, 1fr); }
+  .dossier-overview .matrix-card:first-child { grid-column: 1; }
+  .dossier-primary-btn { width: 100%; justify-content: center; }
+}
+</style></head>
 <body>
 
 <canvas id="confetti-canvas"></canvas>
@@ -5648,15 +5750,14 @@ h2, h3 { line-height: 1.15; }
     <!-- Top Brand Ribbon -->
     <div class="dossier-header-bar">
       <div class="dossier-brand-badge">
-        <span class="dossier-logo-circle">0</span>
+        <span class="dossier-logo-circle">N</span>
         <div>
           <span class="dossier-title-main">NAGPUR KHABAR</span>
-          <span class="dossier-title-sub">EXCLUSIVE CITY SCENE DOSSIER • ZERO MILE</span>
+          <span class="dossier-title-sub">EVENT GUIDE · NAGPUR</span>
         </div>
       </div>
       <div class="dossier-tags">
-        <span class="dossier-live-pill" id="detStatusBadge">⚡ LIVE SCENE</span>
-        <span class="dossier-cat-pill" id="detCategoryPill">🎸 LIVE GIG</span>
+        <span class="dossier-cat-pill" id="detCategoryPill">Live music</span>
       </div>
     </div>
 
@@ -5671,9 +5772,9 @@ h2, h3 { line-height: 1.15; }
           <!-- Event title and summary -->
       <div class="dossier-hero">
         <div class="dossier-badge-row">
-          <span class="dossier-date-badge" id="detDateBadge">📅 20 NOV • FRIDAY</span>
-          <span class="dossier-time-badge" id="detTimeBadge">🕖 8:00 PM</span>
-          <span class="dossier-price-badge" id="detPriceBadge">₹499 ONWARDS</span>
+          <span class="dossier-date-badge" id="detDateBadge">20 NOV • FRIDAY</span>
+          <span class="dossier-time-badge" id="detTimeBadge">8:00 PM</span>
+          <span class="dossier-price-badge" id="detPriceBadge">₹499 onwards</span>
         </div>
         <h2 id="detTitle" class="dossier-title">Event Title</h2>
         <p id="detSubtitle" class="dossier-subtitle"></p>
@@ -5682,37 +5783,32 @@ h2, h3 { line-height: 1.15; }
       <!-- Quick Scene Intel Matrix (Ticket-stub / dossier cards) -->
       <div class="dossier-matrix">
         <div class="matrix-card">
-          <span class="matrix-label">📍 VENUE & NEIGHBORHOOD</span>
+          <span class="matrix-label">Venue</span>
           <div class="matrix-val" id="detVenue">Chitnavis Centre</div>
           <div class="matrix-sub" id="detAreaSub">Civil Lines, Nagpur</div>
           <a id="detMapLink" class="matrix-link" href="https://maps.google.com/?q=Nagpur" target="_blank" rel="noopener">Open in Google Maps ↗</a>
         </div>
 
         <div class="matrix-card">
-          <span class="matrix-label">🎟 ENTRY & BOOKING</span>
+          <span class="matrix-label">Entry</span>
           <div class="matrix-val" id="detPrice">Free Entry</div>
           <div class="matrix-sub" id="detTicketProvider">Direct Entry / Registration</div>
-          <span class="matrix-verified-tag">✓ VERIFIED BY CITY DESK</span>
+
         </div>
 
         <div class="matrix-card">
-          <span class="matrix-label">👤 HOST & CURATOR</span>
+          <span class="matrix-label">Organiser</span>
           <div class="matrix-val" id="detOrgName">Orange City Lit Fest</div>
           <div id="detOrgLinkWrap" class="matrix-sub"></div>
         </div>
 
-        <div class="matrix-card">
-          <span class="matrix-label">⚡ SCENE VIBE CHECK</span>
-          <div class="matrix-val" id="detVibeVal">Indie Cultural & Lit Gathering</div>
-          <div class="matrix-sub">Nagpur City Center</div>
-        </div>
       </div>
 
       <!-- Exclusive Promo / Referral Discount Banner (if available) -->
       <div id="detPromoWrap" style="display:none;background:#181329;border:2px solid var(--v);box-shadow:4px 4px 0 var(--v);border-radius:12px;padding:14px 18px;margin:16px 0;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
         <div>
           <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--v);text-transform:uppercase;letter-spacing:0.5px;">
-            <span>🏷</span> EXCLUSIVE REFERRAL DISCOUNT
+            EXCLUSIVE DISCOUNT
           </div>
           <div id="detDiscountDesc" style="font-size:15px;font-weight:700;color:#fff;margin-top:2px;">Special discount with Nagpur Khabar referral</div>
         </div>
@@ -5725,14 +5821,14 @@ h2, h3 { line-height: 1.15; }
       <!-- Action Command Center -->
       <div class="dossier-actions">
         <a id="detRegisterBtn" class="dossier-primary-btn" href="https://nagpurkhabar.in/#events" target="_blank" rel="noopener">
-          ⚡ Book Passes / Check Official Tickets ↗
+          Register / More info ↗
         </a>
         <button type="button" id="detShareBtn" class="dossier-secondary-btn">
-          📸 Share Flyer (WhatsApp & Insta)
+          Share event
         </button>
         <div class="cal-dropdown-wrap">
           <button type="button" id="detCalendarBtn" class="dossier-secondary-btn">
-            📅 Add to Calendar ▾
+            Add to calendar ▾
           </button>
           <div class="cal-menu" id="calMenu">
             <button type="button" id="calGoogleBtn">Google Calendar ↗</button>
@@ -5750,16 +5846,6 @@ h2, h3 { line-height: 1.15; }
         </div>
         <p id="detDescription" class="intel-content"></p>
 
-        <div class="intel-tips-grid">
-          <div class="tip-card">
-            <strong>🚗 Parking & Access</strong>
-            <p>Parking available at or near venue. For peak evening gigs, arriving 15–20 mins early is advised.</p>
-          </div>
-          <div class="tip-card">
-            <strong>👥 Crowd & Entry</strong>
-            <p>Keep your digital pass, BookMyShow/District QR ready on your phone for prompt check-in at the gate.</p>
-          </div>
-        </div>
       </div>
 
       <!-- Community Hotline & Notice -->
@@ -9074,15 +9160,15 @@ function openEventDetails(e, triggerEl, ev = null) {
   const weekday = new Date(e.d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase();
 
   // Badges & Categories
-  $('detDateBadge').textContent = `📅 ${formatDateDMY(e.d)} • ${weekday}`;
-  $('detTimeBadge').textContent = `🕖 ${e.t || 'TIME TBA'}`;
+  $('detDateBadge').textContent = `${formatDateDMY(e.d)} • ${weekday}`;
+  $('detTimeBadge').textContent = e.t || 'Time TBA';
   
   const isFree = (e.p || '').toLowerCase().includes('free') || !e.p;
-  $('detPriceBadge').textContent = isFree ? 'FREE ENTRY' : (e.p || 'ENTRY PASS').toUpperCase();
+  $('detPriceBadge').textContent = isFree ? 'Free entry' : (e.p || 'Entry pass');
   $('detPriceBadge').style.background = isFree ? '#A7F3D0' : '#BAE6FD';
   $('detPriceBadge').style.color = '#0D0B14';
 
-  $('detCategoryPill').textContent = EC[e.c] || '⚡ CITY SCENE';
+  $('detCategoryPill').textContent = (EC[e.c] || 'Event').replace(/^[^\p{L}\p{N}]+/u, '').trim();
 
   // Title & Subtitle
   $('detTitle').textContent = e.n;
@@ -9120,7 +9206,8 @@ function openEventDetails(e, triggerEl, ev = null) {
     e: '🛍️ Shopping Trails & Big Exhibits',
     f: '🎉 Festive City Celebrations'
   };
-  $('detVibeVal').textContent = vibeMap[e.c] || '✨ Central India Vibes';
+  const vibeVal = $('detVibeVal');
+  if (vibeVal) vibeVal.textContent = vibeMap[e.c] || 'Central India Vibes';
 
   // Booking / Registration Button
   const regBtn = $('detRegisterBtn');
