@@ -6586,6 +6586,13 @@ function recalculateMonths() {
   if (months.length === 0) months = [todayIso.slice(0, 7)];
   currentMonthIdx = Math.max(0, Math.min(currentMonthIdx, months.length - 1));
 }
+const isUnofficialNagpurReadsEvent = (event) => {
+  const name = String(event?.n || '').toLowerCase();
+  const details = String(event?.det || '').toLowerCase();
+  return name.includes('nagpur reads') && (name.includes('unofficial') || details.includes('unofficial'));
+};
+EV = EV.filter((event) => !isUnofficialNagpurReadsEvent(event));
+saveEventsToStorage();
 recalculateMonths();
 
 // Format helpers
