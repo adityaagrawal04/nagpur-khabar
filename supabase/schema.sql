@@ -121,4 +121,12 @@ revoke all on function replace_events(jsonb) from public, anon, authenticated;
 revoke all on function replace_directory(text, jsonb) from public, anon, authenticated;
 revoke all on function bump_stat(text, text) from public, anon, authenticated;
 
+-- Remove the unpublished/unauthorized Nagpur Reads unofficial editions requested for deletion.
+delete from events
+where lower(coalesce(data->>'n', '')) like '%nagpur reads%'
+  and (
+    lower(coalesce(data->>'n', '')) like '%unofficial%'
+    or lower(coalesce(data->>'det', '')) like '%unofficial%'
+  );
+
 insert into storage.buckets (id, name, public) values ('posters', 'posters', true) on conflict (id) do nothing;
