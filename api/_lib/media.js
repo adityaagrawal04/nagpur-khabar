@@ -1,4 +1,5 @@
 import { sb } from './db.js';
+import { matchesImageType } from './image.js';
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 export async function fetchMedia(id) {
   const t = process.env.WHATSAPP_TOKEN; if (!t || !id) return null;
@@ -8,6 +9,7 @@ export async function fetchMedia(id) {
   if (!ext || !meta.url || meta.file_size > 5e6) return null;
   const r = await fetch(meta.url, { headers: H }); if (!r.ok) return null;
   const buf = Buffer.from(await r.arrayBuffer());
+  if (buf.length > 5e6 || !matchesImageType(buf, meta.mime_type)) return null;
   const path = `wa/${Date.now()}-${id}.${ext}`;
   const { error } = await sb().storage.from('posters').upload(path, buf, { contentType: meta.mime_type });
   if (error) { console.error('upload', error.message); return null; }
