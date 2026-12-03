@@ -98,8 +98,14 @@ function formatDateDMY(d) {
         if (list.length) {
           const defaultPosters = new Map(DEFAULT_EVENTS.filter((e) => e.poster).map((e) => [e.k, e.poster]));
           const sharedEvents = list.map((e) => e.poster || !defaultPosters.has(e.k) ? e : { ...e, poster: defaultPosters.get(e.k) });
-          const wineFestival = DEFAULT_EVENTS.find((e) => e.k === '2026-12-05-13th-wine-food-festival');
-          if (wineFestival && !sharedEvents.some((e) => e.k === wineFestival.k)) sharedEvents.push(wineFestival);
+          const curatedFallbackKeys = [
+            '2026-12-05-13th-wine-food-festival',
+            '2026-12-06-community-run-grounds-for-play'
+          ];
+          for (const key of curatedFallbackKeys) {
+            const fallbackEvent = DEFAULT_EVENTS.find((e) => e.k === key);
+            if (fallbackEvent && !sharedEvents.some((e) => e.k === fallbackEvent.k)) sharedEvents.push(fallbackEvent);
+          }
           const isSame = EV.length === sharedEvents.length && EV.every((e, idx) => e.n === sharedEvents[idx].n && e.d === sharedEvents[idx].d && e.v === sharedEvents[idx].v && e.u === sharedEvents[idx].u && e.p === sharedEvents[idx].p && e.poster === sharedEvents[idx].poster);
           if (!isSame) {
             EV.length = 0; EV.push(...sharedEvents); EV.sort((a, b) => a.d.localeCompare(b.d));
